@@ -25,6 +25,7 @@ Rien pour l'instant.
 ## Ensuite
 
 - **Premier écran, liste + carte, avec de vraies données :** étape ① et pilules de jour faites le 2026-12-04, en test. Filtres d'âge et de type, mention « pour qui » et état « rien trouvé » faits le 2026-12-04, en test. L'étape ② est complète pour la V1 (le changement de lieu est sorti, DEC-18).
+- **Monter de version les actions GitHub** (`actions/checkout`, `setup-node`, `upload-pages-artifact`, `deploy-pages` dans `.github/workflows/site.yml`) : elles visent Node 20, déprécié sur les runners GitHub. Effort S.
 - **Doublons de la source :** fusionner les sorties de même titre, même lieu et même heure (« Format paysage » saisi deux fois). Effort S.
 - **Actions sur la liste et Mes favoris :** étape ③ (DEC-19), faite le 2026-12-04, en test.
 - **Ajout de sorties à la main :** un formulaire réservé à l'équipe pour les sorties repérées sur les réseaux sociaux, avec le lien du post comme source. Voir [`docs/spike-donnees.md`](spike-donnees.md). Effort M.
