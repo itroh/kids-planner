@@ -23,6 +23,7 @@ Un site web, mobile d'abord, qui montre en un seul endroit les sorties adaptées
 | Les étapes du parcours, les écrans, le lexique | [`docs/parcours.md`](docs/parcours.md) | vivant |
 | Les sources de données des sorties, leurs champs, leur volume | [`docs/spike-donnees.md`](docs/spike-donnees.md) | vivant, à chaque source ajoutée |
 | Quoi faire ensuite (le seul backlog) | [`docs/now.md`](docs/now.md) | vivant, revu chaque semaine |
+| Les lieux à surveiller chaque semaine et la consigne de l'agent | [`docs/veille.md`](docs/veille.md) | vivant, quand un lieu entre ou sort |
 | Ce qui est tranché, et pourquoi (DEC-xx) | [`docs/decisions.md`](docs/decisions.md) | vivant, ajout seul |
 
 **Un fait, une seule maison.** Ailleurs, mets un lien. Quand tu apprends quelque chose de durable (une décision, un piège, une priorité), écris-le dans le bon fichier du dépôt : c'est la seule mémoire que tous les agents partagent.
@@ -51,6 +52,7 @@ npm run check        # vérifier : types (svelte-check) et tests
 | Besoin | Fichier(s) |
 |---|---|
 | Les règles de tri des sorties (âges, 20 h, catégories, pilules) et la lecture des deux sources | `scripts/sorties.ts`, la seule source ; tests dans `scripts/sorties.test.ts` |
+| Les sorties ajoutées par la veille ou à la main | `donnees/sorties-ajoutees.json`, vérifié par `erreurAjout` (`scripts/sorties.ts`) et par un test |
 | Les sorties prêtes à afficher | `public/sorties.json`, produit par le script, jamais édité à la main |
 | Ce que l'écran montre d'une sortie (jours, horaires, âge, distance, tri) | `src/lib/affichage.ts`, testé dans `src/lib/affichage.test.ts` |
 | Les écrans | `src/App.svelte` (liste ; `#/favoris` ; `#/sortie/<id>` ouvre la liste sur une sortie), `src/SortieResume.svelte` (une sortie et ses actions), `src/Carte.svelte`, `src/MesFavoris.svelte`, `src/PourQui.svelte` |

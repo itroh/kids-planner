@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  commenceAvant20h, convientAuxAges, creneaux, depuisMetropole, depuisRegion, reservationExplicite, sansDoublons,
+  commenceAvant20h, convientAuxAges, creneaux, depuisAjout, depuisMetropole, depuisRegion, erreurAjout, reservationExplicite, sansDoublons,
 } from "./sorties.ts";
 
 test("âges : garde si au moins un enfant de 3 à 9 ans peut y aller (DEC-07)", () => {
@@ -123,4 +123,34 @@ test("métropole : marquée « enfants : non », une fête pour les familles pas
   assert.notEqual(depuisMetropole({ ...non, nom: "Marché de Noël de Carquefou" }), null);
   assert.equal(depuisMetropole({ ...non, nom: "Concert de Noël – Saison ONPL" }), null);
   assert.equal(depuisMetropole({ ...non, nom: "Conférence : la conserverie à Nantes, une histoire" }), null);
+});
+
+const ajout = {
+  titre: "Merlin, les nouvelles aventures", date: "2026-12-12", debut: "15:00", fin: "16:00",
+  lieu: "Théâtre 100 Noms", ville: "Nantes", lat: 47.2047, lon: -1.5622, ageMin: 5, ageMax: null,
+  pilule: "Spectacles", lienOrganisateur: "https://theatre100noms.com/",
+};
+
+test("ajouts : une sortie complète passe, avec son lien vers l'organisateur", () => {
+  assert.equal(erreurAjout(ajout), null);
+  const s = depuisAjout(ajout, ["2026-12-12"])!;
+  assert.equal(s.source, "ajout");
+  assert.equal(s.lienOrganisateur, "https://theatre100noms.com/");
+  assert.equal(depuisAjout(ajout, ["2026-12-13"]), null); // hors des jours couverts
+});
+
+test("ajouts : on refuse ce qui est incomplet ou hors règles", () => {
+  assert.match(erreurAjout({ ...ajout, lienOrganisateur: undefined })!, /lienOrganisateur/);
+  assert.match(erreurAjout({ ...ajout, date: "12/12/2026" })!, /date/);
+  assert.match(erreurAjout({ ...ajout, lat: 48.85, lon: 2.35 })!, /km/);
+  assert.match(erreurAjout({ ...ajout, pilule: "Concerts" })!, /pilule/);
+  assert.equal(depuisAjout({ ...ajout, ageMin: 12 }, ["2026-12-12"]), null); // DEC-07
+  assert.equal(depuisAjout({ ...ajout, debut: "20:30" }, ["2026-12-12"]), null); // DEC-13
+});
+
+test("ajouts : le fichier du dépôt est valide", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const ajouts = JSON.parse(await readFile("donnees/sorties-ajoutees.json", "utf8"));
+  assert.ok(Array.isArray(ajouts));
+  for (const a of ajouts) assert.equal(erreurAjout(a), null, `${a?.titre} : ${erreurAjout(a)}`);
 });

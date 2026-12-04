@@ -28,5 +28,5 @@ export const textes = {
   mesFavoris: "Mes favoris",
   aucunFavori: "Pas encore de favori. Dans la liste, touche le cœur d'une sortie pour la garder ici.",
   introuvable: "Cette sortie n'est plus dans la liste : elle est peut-être passée.",
-  sources: "Sources : agenda de Nantes Métropole (Licence Ouverte) ; Fêtes et manifestations en Pays de la Loire, réseau e-SPRIT (ODbL).",
+  sources: "Sources : agenda de Nantes Métropole (Licence Ouverte) ; Fêtes et manifestations en Pays de la Loire, réseau e-SPRIT (ODbL) ; programmes publiés par les lieux.",
 };

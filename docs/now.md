@@ -27,7 +27,8 @@ Dernière revue : 2026-12-04
 
 - **Premier écran, liste + carte, avec de vraies données :** étape ① et pilules de jour faites le 2026-12-04, en test. Filtres d'âge et de type, mention « pour qui » et état « rien trouvé » faits le 2026-12-04, en test. L'étape ② est complète pour la V1 (le changement de lieu est sorti, DEC-18).
 - **Actions sur la liste et Mes favoris :** étape ③ (DEC-19), faite le 2026-12-04, en test.
-- **Ajout de sorties à la main :** un formulaire réservé à l'équipe pour les sorties repérées sur les réseaux sociaux, avec le lien du post comme source. Voir [`docs/spike-donnees.md`](spike-donnees.md). Effort M.
+- **Veille des lieux (DEC-24) :** fichier `donnees/sorties-ajoutees.json` et consigne [`docs/veille.md`](veille.md) faits le 2026-12-04 ; l'agent tourne chaque lundi. À juger après 3 semaines : combien de sorties ajoutées, combien de pull requests refusées.
+- **Ajout de sorties à la main :** le fichier existe (DEC-24) ; reste un moyen simple de le remplir depuis le téléphone, pour les sorties repérées sur les réseaux sociaux. Effort S à M.
 - **Test du prototype avec 3 parents (H3) :** ils ouvrent une fiche en moins de 2 minutes ? Reprendre la liste « À tester » de [`docs/parcours.md`](parcours.md). Effort S.
 
 ## Plus tard, ou à trancher

@@ -10,6 +10,13 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-24 · 2026-12-04 · Veille des lieux par un agent chaque semaine, validée par une personne
+
+- **Décision :** les lieux qu'aucune source ouverte ne couvre (Théâtre 100 Noms, Stereolux, Muséum, musée Jules Verne, Machines de l'île, ciné-goûters) sont lus chaque lundi par un agent planifié. Il ajoute leurs sorties pour enfants dans `donnees/sorties-ajoutees.json` et ouvre une pull request ; une personne valide. Le script de la nuit fusionne ce fichier avec les deux sources (source « ajout »).
+- **Pourquoi :** la mesure du 2026-12-04 (`docs/spike-donnees.md`, section « Veille ») montre que ces lieux ne disent pas l'âge dans les agendas ouverts, ou n'y sont pas. Écrire un lecteur automatique par site serait fragile ; un agent qui lit comme un humain, avec une validation, reste simple et sans serveur (DEC-16). Les fusions passent par une personne pour garder la confiance dans la liste.
+- **Conséquences :** `docs/veille.md` (la liste des lieux et la consigne), `donnees/sorties-ajoutees.json`, `scripts/sorties.ts` (`erreurAjout`, `depuisAjout`), `src/textes.ts` (mention des sources). Le même fichier servira à l'ajout à la main.
+- **Source :** choix produit.
+
 ### DEC-23 · 2026-12-04 · Dans l'agenda métropole, les fêtes pour les familles passent même marquées « enfants : non »
 
 - **Décision :** une sortie de l'agenda métropole marquée « enfants : non » est gardée si son titre annonce une fête pour les familles (enfant, famille, kids, Noël, parade, manège), sauf concert, conférence, concours ou portes ouvertes. Les règles d'âge et de 20 h s'appliquent toujours. Complète la règle « Jeune public » de la Source 1.

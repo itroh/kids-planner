@@ -2,14 +2,14 @@
 // Les règles appliquées ici viennent de docs/decisions.md (DEC-07, DEC-09, DEC-13, DEC-14, DEC-15)
 // et les sources sont décrites dans docs/spike-donnees.md.
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { NANTES, distanceKm } from "../src/lib/geo.ts";
 
 export type Pilule = "Spectacles" | "Ateliers et jeux" | "Histoires" | "Expos et visites" | "Fêtes et marchés";
 
 export interface Sortie {
   id: string;
-  source: "metropole" | "region";
+  source: "metropole" | "region" | "ajout";
   titre: string;
   description: string | null;
   date: string; // AAAA-MM-JJ
@@ -38,6 +38,7 @@ const RAYON_KM = 70; // « 1 h de voiture », à vol d'oiseau (DEC-16)
 const HEURE_MAX = "20:00"; // rien qui commence à 20 h ou plus (DEC-13)
 const AGE_MIN = 3;
 const AGE_MAX = 9;
+const AJOUTS = "donnees/sorties-ajoutees.json";
 const NB_JOURS = 4; // aujourd'hui + 3 : le site garde de la marge si la mise à jour de la nuit échoue
 
 const METROPOLE_API =
@@ -285,6 +286,58 @@ export function depuisRegion(r: any, jours: string[]): Sortie[] {
   return sorties;
 }
 
+// ---------- source 3 : sorties ajoutées (veille des lieux, docs/veille.md) ----------
+
+const PILULES_VALIDES: (Pilule | null)[] = ["Spectacles", "Ateliers et jeux", "Histoires", "Expos et visites", "Fêtes et marchés", null];
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const HEURE = /^\d{2}:\d{2}$/;
+
+/** Ce qui ne va pas dans une sortie ajoutée, ou null si elle est complète. Le fichier est écrit par un agent : on vérifie tout. */
+export function erreurAjout(a: any): string | null {
+  if (!texte(a?.titre)) return "titre manquant";
+  if (typeof a.date !== "string" || !DATE.test(a.date)) return "date au format AAAA-MM-JJ attendue";
+  for (const h of ["debut", "fin"]) if (a[h] != null && !HEURE.test(a[h])) return `${h} au format HH:MM attendu`;
+  if (typeof a.lat !== "number" || typeof a.lon !== "number") return "lat et lon (nombres) attendus";
+  if (distanceKm(NANTES, { lat: a.lat, lon: a.lon }) > RAYON_KM) return `à plus de ${RAYON_KM} km de Nantes`;
+  if (!/^https:\/\//.test(a.lienOrganisateur ?? "")) return "lienOrganisateur (https://…) attendu : la source doit toujours être là";
+  for (const k of ["ageMin", "ageMax"]) if (a[k] != null && !Number.isInteger(a[k])) return `${k} entier ou null attendu`;
+  if (!PILULES_VALIDES.includes(a.pilule ?? null)) return `pilule inconnue : ${a.pilule}`;
+  return null;
+}
+
+export function depuisAjout(a: any, jours: string[]): Sortie | null {
+  if (erreurAjout(a) || !jours.includes(a.date)) return null;
+  const ageMin = a.ageMin ?? null;
+  const ageMax = a.ageMax ?? null;
+  if (!convientAuxAges(ageMin, ageMax) || !commenceAvant20h(a.debut ?? null)) return null;
+  return {
+    id: `a-${normaliser(a.titre)}-${a.date}-${a.debut ?? ""}`,
+    source: "ajout",
+    titre: texte(a.titre)!,
+    description: texte(a.description),
+    date: a.date,
+    debut: a.debut ?? null,
+    fin: a.fin ?? null,
+    lieu: texte(a.lieu),
+    adresse: texte(a.adresse),
+    ville: texte(a.ville),
+    lat: a.lat,
+    lon: a.lon,
+    ageMin,
+    ageMax,
+    pilule: a.pilule ?? null,
+    type: null,
+    gratuit: typeof a.gratuit === "boolean" ? a.gratuit : null,
+    prix: texte(a.prix),
+    reservation: typeof a.reservation === "boolean" ? a.reservation : null,
+    complet: null,
+    image: null,
+    lienSource: null,
+    lienOrganisateur: a.lienOrganisateur,
+    accesFauteuil: null,
+  };
+}
+
 // ---------- assemblage ----------
 
 /**
@@ -312,9 +365,17 @@ async function main() {
   const filtre = encodeURIComponent(`date>="${jours[0]}" and date<="${jours[jours.length - 1]}"`);
   const [metro, region] = await Promise.all([lireJson(`${METROPOLE_API}?where=${filtre}`), lireJson(REGION_API)]);
 
+  const ajouts: any[] = JSON.parse(await readFile(AJOUTS, "utf8"));
+  for (const a of ajouts) {
+    const e = erreurAjout(a);
+    if (e) console.warn(`Sortie ajoutée ignorée (${a?.titre ?? "sans titre"}) : ${e}`);
+  }
+
+  // Les sources ouvertes d'abord : en cas de doublon, sansDoublons garde leur fiche.
   const sorties = [
     ...metro.map(depuisMetropole).filter((s): s is Sortie => s !== null),
     ...region.flatMap((r) => depuisRegion(r, jours)),
+    ...ajouts.map((a) => depuisAjout(a, jours)).filter((s): s is Sortie => s !== null),
   ];
   const uniques = sansDoublons(sorties).sort(
     (a, b) => a.date.localeCompare(b.date) || (a.debut ?? "").localeCompare(b.debut ?? ""),
@@ -329,7 +390,7 @@ async function main() {
   console.log(`${uniques.length} sorties écrites dans public/sorties.json`);
   for (const j of jours) {
     const du = uniques.filter((s) => s.date === j);
-    console.log(`  ${j} : ${du.filter((s) => s.source === "metropole").length} métropole, ${du.filter((s) => s.source === "region").length} région`);
+    console.log(`  ${j} : ${du.filter((s) => s.source === "metropole").length} métropole, ${du.filter((s) => s.source === "region").length} région, ${du.filter((s) => s.source === "ajout").length} ajoutées`);
   }
 }
 
