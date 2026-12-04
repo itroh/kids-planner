@@ -8,13 +8,13 @@
 
 | Lieu | Quartier | Où lire le programme | Ce qu'on y cherche |
 |---|---|---|---|
-| Théâtre 100 Noms | Île de Nantes | https://theatre100noms.com/ | spectacles « jeune public » ou « en famille » |
+| Théâtre 100 Noms | Île de Nantes | https://theatre100noms.com/a-laffiche/categorie/en-famille/ (une page par séance) | spectacles « jeune public » ou « en famille » |
 | Stereolux | Île de Nantes | https://www.stereolux.org/ | séances jeune public, ateliers enfants |
 | Muséum de Nantes | Centre-ville | https://museum.nantesmetropole.fr/ | ateliers, visites et animations enfants, vacances scolaires |
 | Musée Jules Verne | Sainte-Anne | https://julesverne.nantesmetropole.fr/ | ateliers et visites enfants |
-| Les Machines de l'île | Île de Nantes | https://www.lesmachines-nantes.fr/ | animations datées pour enfants, pas l'ouverture habituelle |
-| Le Cinématographe | Centre-ville | https://www.lecinematographe.com/ | ciné-goûters, séances jeune public |
-| Katorza | Centre-ville | https://www.katorza.fr/ | ciné-goûters, séances jeune public |
+| Les Machines de l'île | Île de Nantes | https://www.lesmachines-nantes.fr/les-actualites (en décembre : /noel-aux-nefs) | animations datées pour enfants, pas l'ouverture habituelle |
+| Le Cinématographe | Centre-ville | https://www.lecinematographe.com/programmation/cinema-des-enfants et ses sous-pages (/premieres-seances, /pour-les-plus-grands) | ciné-goûters, séances jeune public |
+| Katorza | Centre-ville | https://www.katorza.fr/ (l'accueil n'est qu'un choix de ville : programme de Nantes `[à trouver]`) | ciné-goûters, séances jeune public |
 
 ## La marche à suivre
 
@@ -32,8 +32,13 @@
 - **Pas d'image.**
 - `lienOrganisateur` pointe vers la page de la sortie sur le site du lieu, sinon vers sa page programme.
 - Coordonnées : celles de l'adresse du lieu, par l'API Adresse (`https://api-adresse.data.gouv.fr/search/?q=<adresse>`).
-- `pilule` : une des 5 de DEC-15 (« Spectacles », « Ateliers et jeux », « Histoires », « Expos et visites », « Fêtes et marchés »), ou `null`.
+- `pilule` : une des 5 de DEC-15 (un film ou un ciné-goûter, c'est « Spectacles ») (« Spectacles », « Ateliers et jeux », « Histoires », « Expos et visites », « Fêtes et marchés »), ou `null`.
 - Ne touche à rien d'autre que `donnees/sorties-ajoutees.json`.
+
+## Dans l'environnement cloud
+
+- Lance le script avec `NODE_USE_ENV_PROXY=1 npm run sorties` : sans ça, Node ne passe pas par le proxy. La connexion aux portails ouverts est parfois instable : réessaie deux ou trois fois.
+- Stereolux, le Muséum et le musée Jules Verne ont renvoyé une erreur de certificat le 2026-12-04 : réessaie, et signale-les dans la pull request si ça persiste.
 
 ## Le format
 
