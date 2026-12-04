@@ -48,8 +48,6 @@ npm run check        # vérifier : types (svelte-check) et tests
 
 ## Où vivent les choses
 
-`[À remplir après le premier code : un tableau « besoin → fichier ». Une source par sujet.]`
-
 | Besoin | Fichier(s) |
 |---|---|
 | Les règles de tri des sorties (âges, 20 h, catégories, pilules) et la lecture des deux sources | `scripts/sorties.ts`, la seule source ; tests dans `scripts/sorties.test.ts` |
