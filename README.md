@@ -44,8 +44,6 @@ Volontairement hors de la V1 : planifier plus loin que 3 jours, les alertes, les
 
 Je tiens le produit : le problème, la cible, les priorités, les arbitrages, et je teste chaque itération. Claude Code écrit le code et met à jour la documentation à chaque session. La règle (DEC-12) : l'agent peut pousser seul une correction ou du texte, mais il me demande avant tout sujet structurant (stack, modèle de données, parcours, design).
 
-La documentation suit le [Starter pack du Product Builder](https://trackrecord.pm/starter-pack), par Florian Ardérighi (trackrecord.pm), sous licence CC BY 4.0 : une discovery, un brief produit et design, un parcours, une carte pour l'agent, un backlog et un journal des décisions.
-
 ## Prochaines étapes
 
 - les 5 entretiens avec des parents (H1) ;
