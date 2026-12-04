@@ -277,6 +277,26 @@ export function depuisRegion(r: any, jours: string[]): Sortie[] {
 
 // ---------- assemblage ----------
 
+/**
+ * Une même séance peut apparaître deux fois : même id, ou même jour, même heure, même endroit
+ * et un titre qui commence comme l'autre (« Format paysage » / « Format Paysage, un voyage inattendu »).
+ * On garde la première.
+ */
+export function sansDoublons(sorties: Sortie[]): Sortie[] {
+  const gardees: Sortie[] = [];
+  for (const s of sorties) {
+    const t = normaliser(s.titre);
+    const doublon = gardees.some((g) => {
+      if (g.id === s.id) return true;
+      if (g.date !== s.date || g.debut !== s.debut || g.lat !== s.lat || g.lon !== s.lon) return false;
+      const tg = normaliser(g.titre);
+      return t.startsWith(tg) || tg.startsWith(t);
+    });
+    if (!doublon) gardees.push(s);
+  }
+  return gardees;
+}
+
 async function main() {
   const jours = joursCouverts(new Date(), NB_JOURS);
   const filtre = encodeURIComponent(`date>="${jours[0]}" and date<="${jours[jours.length - 1]}"`);
@@ -286,8 +306,7 @@ async function main() {
     ...metro.map(depuisMetropole).filter((s): s is Sortie => s !== null),
     ...region.flatMap((r) => depuisRegion(r, jours)),
   ];
-  // Une même séance peut apparaître deux fois dans une source : on garde la première.
-  const uniques = [...new Map(sorties.map((s) => [s.id, s])).values()].sort(
+  const uniques = sansDoublons(sorties).sort(
     (a, b) => a.date.localeCompare(b.date) || (a.debut ?? "").localeCompare(b.debut ?? ""),
   );
 

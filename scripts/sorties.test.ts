@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  commenceAvant20h, convientAuxAges, creneaux, depuisMetropole, depuisRegion, reservationExplicite,
+  commenceAvant20h, convientAuxAges, creneaux, depuisMetropole, depuisRegion, reservationExplicite, sansDoublons,
 } from "./sorties.ts";
 
 test("âges : garde si au moins un enfant de 3 à 9 ans peut y aller (DEC-07)", () => {
@@ -102,4 +102,16 @@ test("métropole : avec plusieurs types, la pilule vient du plus précis", () =>
   assert.equal(p(["Exposition", "Marchés - Vide-grenier - Brocante", "Défilé - Parade"]), "Fêtes et marchés");
   assert.equal(p(["Contes - Lecture - Poésie", "Théâtre - Humour"]), "Spectacles");
   assert.equal(p(["Exposition", "Stage - Atelier - Activité à partager"]), "Ateliers et jeux");
+});
+
+test("doublons : même séance au même endroit, titre qui commence comme l'autre", () => {
+  const a = depuisMetropole(metro)!;
+  const b = { ...a, id: "m-autre", titre: a.titre.toUpperCase() + ", la suite" };
+  const ailleurs = { ...b, id: "m-ailleurs", lat: a.lat + 0.1 };
+  const plusTard = { ...b, id: "m-tard", debut: "18:00" };
+  const autreTitre = { ...b, id: "m-autre-titre", titre: "Tout autre chose" };
+  assert.deepEqual(
+    sansDoublons([a, b, { ...a }, ailleurs, plusTard, autreTitre]).map((s) => s.id),
+    [a.id, "m-ailleurs", "m-tard", "m-autre-titre"],
+  );
 });

@@ -24,7 +24,6 @@ Rien pour l'instant.
 ## Ensuite
 
 - **Premier écran, liste + carte, avec de vraies données :** étape ① et pilules de jour faites le 2026-12-04, en test. Filtres d'âge et de type, mention « pour qui » et état « rien trouvé » faits le 2026-12-04, en test. L'étape ② est complète pour la V1 (le changement de lieu est sorti, DEC-18).
-- **Doublons de la source :** fusionner les sorties de même titre, même lieu et même heure (« Format paysage » saisi deux fois). Effort S.
 - **Actions sur la liste et Mes favoris :** étape ③ (DEC-19), faite le 2026-12-04, en test.
 - **Ajout de sorties à la main :** un formulaire réservé à l'équipe pour les sorties repérées sur les réseaux sociaux, avec le lien du post comme source. Voir [`docs/spike-donnees.md`](spike-donnees.md). Effort M.
 - **Test du prototype avec 3 parents (H3) :** ils ouvrent une fiche en moins de 2 minutes ? Reprendre la liste « À tester » de [`docs/parcours.md`](parcours.md). Effort S.
