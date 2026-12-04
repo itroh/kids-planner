@@ -115,3 +115,12 @@ test("doublons : même séance au même endroit, titre qui commence comme l'autr
     [a.id, "m-ailleurs", "m-tard", "m-autre-titre"],
   );
 });
+
+test("métropole : marquée « enfants : non », une fête pour les familles passe (DEC-23)", () => {
+  const non = { ...metro, accueil_enfant: "non", precisions_public: "Tout public" };
+  assert.notEqual(depuisMetropole({ ...non, nom: "Kids Etc. – Le festival des familles" }), null);
+  assert.notEqual(depuisMetropole({ ...non, nom: "La Parade des oiseaux" }), null);
+  assert.notEqual(depuisMetropole({ ...non, nom: "Marché de Noël de Carquefou" }), null);
+  assert.equal(depuisMetropole({ ...non, nom: "Concert de Noël – Saison ONPL" }), null);
+  assert.equal(depuisMetropole({ ...non, nom: "Conférence : la conserverie à Nantes, une histoire" }), null);
+});

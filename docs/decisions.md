@@ -10,6 +10,13 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-23 · 2026-12-04 · Dans l'agenda métropole, les fêtes pour les familles passent même marquées « enfants : non »
+
+- **Décision :** une sortie de l'agenda métropole marquée « enfants : non » est gardée si son titre annonce une fête pour les familles (enfant, famille, kids, Noël, parade, manège), sauf concert, conférence, concours ou portes ouvertes. Les règles d'âge et de 20 h s'appliquent toujours. Complète la règle « Jeune public » de la Source 1.
+- **Pourquoi :** le premier relevé Instagram (DEC-22) a montré 5 sorties sur 18 présentes dans l'agenda mais écartées par ce marquage (Kids Etc, Parade des oiseaux, marchés de Noël). La liste de mots de DEC-17 était trop large ici : « histoire », « parent », « jeu » faisaient entrer des conférences et des groupes de parole.
+- **Conséquences :** `scripts/sorties.ts` (`titreAnnonceUneFete`), testé dans `scripts/sorties.test.ts`. Le 2026-12-04, 42 sorties de plus (249 → 291), surtout des marchés de Noël. Quelques cas limites (« Le Noël des commerçants ») : à revoir si la liste paraît moins fiable.
+- **Source :** relevé Instagram du 2026-12-04, voir `docs/spike-donnees.md`.
+
 ### DEC-22 · 2026-12-04 · Instagram : mesurer le trou avant de le combler
 
 - **Décision :** on ne lit pas Instagram automatiquement. On relève pendant une semaine les sorties vues en story, puis on mesure combien manquent dans nos sources avant de choisir comment les ajouter.

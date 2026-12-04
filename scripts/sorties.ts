@@ -98,6 +98,16 @@ export function titreParleDEnfants(titre: string): boolean {
   return MOTS_ENFANTS.test(titre.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase());
 }
 
+// DEC-23 : dans l'agenda métropole, une sortie marquée « enfants : non » passe si son titre annonce une fête
+// pour les familles. Liste plus courte que MOTS_ENFANTS : « histoire », « parent », « jeu » y font entrer des sorties pour adultes.
+const MOTS_FETES = /enfant|famil|kid|noel|parade|manege/;
+const MOTS_ADULTES = /concert|conference|concours|portes ouvertes/;
+
+export function titreAnnonceUneFete(titre: string): boolean {
+  const t = titre.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  return MOTS_FETES.test(t) && !MOTS_ADULTES.test(t);
+}
+
 // ---------- utilitaires ----------
 
 export function normaliser(s: string): string {
@@ -146,8 +156,8 @@ async function lireJson(url: string): Promise<any[]> {
 
 export function depuisMetropole(r: any): Sortie | null {
   const pub = texte(r.precisions_public) ?? "";
-  // Le marquage « enfants » de la source rate des sorties « Jeune public » : on les rattrape.
-  if (r.accueil_enfant !== "oui" && !/Jeune Public/i.test(pub)) return null;
+  // Le marquage « enfants » de la source rate des sorties « Jeune public », des fêtes de Noël, des parades (DEC-23) : on les rattrape.
+  if (r.accueil_enfant !== "oui" && !/Jeune Public/i.test(pub) && !titreAnnonceUneFete(r.nom ?? "")) return null;
   if (r.annule === "oui") return null;
   if (typeof r.latitude !== "number" || typeof r.longitude !== "number") return null;
   const ageMin = Number(pub.match(/Age minimum : (\d+)/)?.[1] ?? NaN);
