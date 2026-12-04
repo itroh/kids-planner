@@ -13,13 +13,15 @@ Dernière revue : 2026-12-04
 - [ ] Trouver 5 parents d'enfants de 3 à 9 ans (école, crèche) pour les entretiens H1.
 - [ ] Installer Node.js sur ton poste (nécessaire pour lancer le projet en local).
 
+- [ ] Relevé des stories, du 5 au 11 décembre : chaque fois qu'une story montre une sortie pour enfants, fais une capture et range-la dans un album « kids-planner ». Le 12, copie l'album dans le dossier `releve-stories/` du projet (DEC-22).
+
 ## Maintenant
 
 - **Entretiens parents (H1) :** vérifier que le problème est partagé au-delà du vécu personnel. Fait quand : 5 entretiens notés dans [`docs/discovery.md`](discovery.md) §4, et le verdict sur H1 (4 sur 5 décrivent une sortie ratée sans qu'on le leur souffle).
 
 ## En cours de mesure
 
-Rien pour l'instant.
+- **Relevé des stories Instagram (DEC-22) :** du 5 au 11 décembre. Ensuite, l'agent lit les captures de `releve-stories/`, vérifie chaque sortie dans les sources pour sa date, et note le résultat dans [`docs/spike-donnees.md`](spike-donnees.md). Seuil : si plus d'une sortie sur trois manque, on passe à la piste « demander aux comptes » ou à l'ajout à la main.
 
 ## Ensuite
 

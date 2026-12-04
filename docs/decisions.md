@@ -10,6 +10,13 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-22 · 2026-12-04 · Instagram : mesurer le trou avant de le combler
+
+- **Décision :** on ne lit pas Instagram automatiquement. On relève pendant une semaine les sorties vues en story, puis on mesure combien manquent dans nos sources avant de choisir comment les ajouter.
+- **Pourquoi :** les sorties y passent surtout en story (24 h), qu'aucune API de Meta ne donne, et le scraping est interdit. Brancher l'agrégat OpenAgenda n'ajoutait que 5 sorties sur 4 jours (voir `docs/spike-donnees.md`) : on ne sait pas encore ce qui manque vraiment.
+- **Conséquences :** `docs/now.md`. Les captures vont dans `releve-stories/`, ignoré par git : elles appartiennent à leurs auteurs et le dépôt est public (DEC-21).
+- **Source :** choix produit, sur la mesure du 2026-12-04.
+
 ### DEC-21 · 2026-12-04 · Hébergé sur GitHub Pages, pour un usage personnel d'abord
 
 - **Décision :** le dépôt devient public et le site est publié par GitHub Pages, via une action GitHub qui tourne à chaque push et chaque nuit vers 3 h. Remplace « Cloudflare Pages ou Netlify » de DEC-16.
