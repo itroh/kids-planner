@@ -93,6 +93,25 @@ Mesuré le 2026-12-04 sur les jours du 5 au 8 décembre, à moins de 70 km de Na
 - Le second trou, ce sont **les fêtes organisées par les communes** (Orvault et Basse-Goulaine sont pourtant dans la métropole) : elles vivent sur les sites des mairies et leurs applis `[à vérifier : Intramuros, PanneauPocket]`.
 - Le relevé continue jusqu'au 11 décembre ; un seul post, très orienté Noël, ne suffit pas à conclure.
 
+## Veille : lieux culturels du centre-ville et de l'île de Nantes
+
+Mesuré le 2026-12-04 sur deux mois (4 décembre au 4 février), dans l'agenda métropole (champ `lieu_quartier`) : 118 lieux, dont 34 avec au moins une sortie marquée pour enfants. Bien couverts : Théâtre La Cachette, Théâtre de Poche Graslin, Château des ducs, le lieu unique, musée Dobrée, Musée d'arts, Jardin des plantes, Angers Nantes Opéra.
+
+**Les trous :**
+
+| Lieu | Dans l'agenda métropole | Dans OpenAgenda | Pourquoi on le rate |
+|---|---|---|---|
+| Théâtre 100 Noms | 85 entrées, 0 marquée enfants | 10, sans âge | ses spectacles familiaux (« Merlin ») ne disent l'âge ni dans le marquage ni dans la description |
+| Stereolux | 12 entrées, 0 marquée enfants | 18, sans âge | même chose pour ses séances jeune public |
+| Muséum | absent | 2, sans âge | publie peu en agenda ouvert |
+| Musée Jules Verne | absent | 1, sans âge | idem |
+| Machines de l'île | un spectacle seulement | | lieu ouvert toute l'année, peu d'« événements » |
+| Cinématographe, Katorza (ciné-goûters) | 1 et 6 entrées, 0 enfants | absents | programme sur leur site seulement |
+
+**Lire l'âge dans la description** (« à partir de 6 ans ») : environ 5 sorties de plus sur deux mois à Nantes (ciné-concert au lieu unique, Noël aux Nefs). « Jeune public » et « en famille » dans une description sont trompeurs (« déconseillé au jeune public »).
+
+**Conclusion :** aucune source ouverte ne couvre ces lieux. La veille passe par leur site, à la main ou par un agent, avec un fichier de sorties ajoutées que le script de la nuit fusionne.
+
 ## Les types d'activité (pour le filtre de l'étape ②)
 
 Ceux de l'agenda métropole, tels qu'ils sortent sur les sorties pour enfants, du plus au moins fréquent : Exposition · Stage, atelier, activité à partager · Contes, lecture, poésie · Concert, musique · Théâtre, humour · Fête, festival · Visite, balade · Projection · Rencontre, forum · Marché, vide-grenier, brocante · Danse, performance, bal · Événement sportif · Défilé, parade · Conférence, débat · Jeux, jeux vidéo · Cirque, magie, marionnettes.
