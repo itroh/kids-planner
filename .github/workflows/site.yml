@@ -36,5 +36,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      # shortcut: deploy-pages@v5 ne voit pas toujours l'artefact juste après l'envoi (actions/deploy-pages#451) ; retirer l'attente quand le correctif (#455) sera publié.
+      - run: sleep 15
       - id: deploiement
         uses: actions/deploy-pages@v5
