@@ -32,7 +32,7 @@
 - **Pas d'image.**
 - `lienOrganisateur` pointe vers la page de la sortie sur le site du lieu, sinon vers sa page programme.
 - Coordonnées : celles de l'adresse du lieu, par l'API Adresse (`https://api-adresse.data.gouv.fr/search/?q=<adresse>`).
-- `pilule` : une des 5 de DEC-15 (un film ou un ciné-goûter, c'est « Spectacles ») (« Spectacles », « Ateliers et jeux », « Histoires », « Expos et visites », « Fêtes et marchés »), ou `null`.
+- `pilule` : une des 5 de DEC-15 (« Spectacles », « Ateliers et jeux », « Histoires », « Expos et visites », « Fêtes et marchés »), ou `null`. Un film ou un ciné-goûter, c'est « Spectacles ».
 - Ne touche à rien d'autre que `donnees/sorties-ajoutees.json`.
 
 ## Dans l'environnement cloud
