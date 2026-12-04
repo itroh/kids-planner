@@ -78,6 +78,21 @@ Mesuré le 2026-12-04 sur les jours du 5 au 8 décembre, à moins de 70 km de Na
 
 **Conclusion :** les sources ouvertes autour de Nantes semblent proches de la saturation. Les sorties vues en story sur Instagram viennent sans doute de lieux et d'associations qui ne publient dans aucun agenda ouvert `[à vérifier : relevé d'une semaine de stories]`.
 
+## Relevé Instagram (DEC-22)
+
+**Post @momesnantais du 2026-12-04, « Que le week-end commence ! » (18 sorties, 4 au 6 décembre).** Chaque sortie cherchée dans nos sorties publiées et dans les données brutes des deux sources :
+
+| Résultat | Nombre | Sorties |
+|---|---|---|
+| Publiées chez nous | 5 | Noël marsien (Saint-Mars-du-Désert), marché de Noël de la Toupie Magique, braderie Moulin Roty, marché de Noël de Mauves, animations de Noël à Pont-Château |
+| **Dans l'agenda métropole, mais écartées par notre filtre** (marquées « enfants : non ») | 5 | Kids Etc (« festival des familles »), Parade des oiseaux, Noël à Nantes Nord, marché de Noël de Carquefou, Magie de Noël à Saint-Aignan |
+| Absentes des deux sources | 8 | Noël enchanté (Orvault), Village de Noël (Basse-Goulaine), marchés de Noël de Saint-Julien-de-Concelles, de l'Espace de la Treille et de Châteaubriant, Festivités de Noël (commune non précisée), et deux sorties commerciales : magicien à la galerie Pôle Sud, Matin des héros chez UGC |
+
+**Ce que ça dit :**
+- Le premier trou est **notre filtre**, pas les sources : le marquage « enfants » de la métropole rate les fêtes de Noël et les parades (déjà noté plus haut, Source 1).
+- Le second trou, ce sont **les fêtes organisées par les communes** (Orvault et Basse-Goulaine sont pourtant dans la métropole) : elles vivent sur les sites des mairies et leurs applis `[à vérifier : Intramuros, PanneauPocket]`.
+- Le relevé continue jusqu'au 11 décembre ; un seul post, très orienté Noël, ne suffit pas à conclure.
+
 ## Les types d'activité (pour le filtre de l'étape ②)
 
 Ceux de l'agenda métropole, tels qu'ils sortent sur les sorties pour enfants, du plus au moins fréquent : Exposition · Stage, atelier, activité à partager · Contes, lecture, poésie · Concert, musique · Théâtre, humour · Fête, festival · Visite, balade · Projection · Rencontre, forum · Marché, vide-grenier, brocante · Danse, performance, bal · Événement sportif · Défilé, parade · Conférence, débat · Jeux, jeux vidéo · Cirque, magie, marionnettes.
