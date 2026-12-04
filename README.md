@@ -1,89 +1,61 @@
-# Le starter pack du Product Builder
+# kids-planner : les sorties pour enfants autour de Nantes
 
-**7 fichiers pour construire un produit avec une IA de code (Claude Code, Codex, Gemini CLI) sans qu'elle perde le fil.** Tu les remplis en conversation avec ton agent. Ensuite, il les relit à chaque session et les tient à jour.
+**Le site : [itroh.github.io/kids-planner](https://itroh.github.io/kids-planner/)**
 
-La page du pack, avec le replay du webinar : [trackrecord.pm/starter-pack](https://trackrecord.pm/starter-pack).
+Un mercredi, un samedi ou un jour de vacances, un parent se demande « on fait quoi aujourd'hui ? ». kids-planner montre sur une liste et une carte les sorties pour les enfants de 3 à 9 ans, aujourd'hui, demain et après-demain, à Nantes et jusqu'à une heure de route : lectures en médiathèque, ateliers au musée, spectacles, marchés de Noël.
 
-> Ce que l'IA ne peut pas lire n'existe pas.
+C'est un projet personnel. Je l'ai mené de bout en bout comme un produit : discovery, test des données, décisions, mise en ligne. Le code est écrit par Claude Code.
 
-## D'où vient ce pack
+## Le problème
 
-J'ai construit [Premier Envol](https://premierenvol.fr) avec Claude Code : un guide qui prend les futurs parents par la main pour faire garder leur enfant. Ce pack rassemble la méthode qui a tenu, dans l'ordre où je la reprendrais si je repartais de zéro.
+Les sorties pour enfants existent, mais elles sont éparpillées entre les sites des lieux, l'agenda de la métropole, Instagram et les groupes de parents. On les découvre souvent après coup, ou quand c'est déjà complet. C'est mon vécu de parent, et c'est l'hypothèse que je dois maintenant vérifier auprès d'autres parents.
 
-Il contient aussi la leçon de ce qui a cassé. Mon PRD n'avait pas bougé depuis juin : 31 commits plus tard, Claude codait d'après une version périmée. Je l'ai éclaté en fichiers vivants, un rôle par fichier. Un fait, une seule maison.
+Le job à accomplir : *« Quand un mercredi ou un week-end arrive sans programme, je veux voir d'un coup d'œil les sorties adaptées à l'âge de mes enfants près de chez moi, pour en choisir une en 2 minutes. »*
 
-## Les 7 fichiers, dans l'ordre
+## Ce que fait la V1
 
-| # | Fichier | Ce qu'il contient | Comment tu le remplis |
-|---|---|---|---|
-| 1 | [`docs/discovery.md`](docs/discovery.md) | le problème, la cible, les hypothèses, la métrique d'activation | ton agent t'interviewe |
-| 2 | [`PRODUCT.md`](PRODUCT.md) | pour qui, la personnalité, la voix | interview, ou `/impeccable init` |
-| 3 | [`DESIGN.md`](DESIGN.md) | couleurs, polices, composants | interview, ou impeccable |
-| 4 | [`docs/parcours.md`](docs/parcours.md) | les étapes et le ton, avant le code | interview, puis un challenge |
-| 5 | [`AGENTS.md`](AGENTS.md) | la carte : stack, règles, où est quoi | à partir des fichiers 1 à 4, complétée après le premier code |
-| 6 | [`docs/now.md`](docs/now.md) | le seul backlog | ton agent le tient à jour |
-| 7 | [`docs/decisions.md`](docs/decisions.md) | ce qui est tranché, et pourquoi | une entrée à chaque arbitrage |
+- les sorties des 3 prochains jours, sur une liste et une carte, triées par distance ;
+- des filtres par âge (3 à 9 ans) et par type, regroupés en 5 catégories : Spectacles, Ateliers et jeux, Histoires, Expos et visites, Fêtes et marchés ;
+- gratuit ou payant, complet ou non, lien vers l'organisateur ;
+- des favoris sans compte, enregistrés sur le téléphone.
 
-Chaque fichier commence par son mode d'emploi : à quoi il sert, quand le remplir, comment, quand le mettre à jour. Des exemples tirés de Premier Envol montrent le niveau de détail attendu.
+Volontairement hors de la V1 : planifier plus loin que 3 jours, les alertes, les comptes, la réservation intégrée.
 
-Tu as vu ma présentation ? La carte s'y appelait `CLAUDE.md`. Ici, elle s'appelle `AGENTS.md`, le format standard que lisent Codex, Cursor et la plupart des agents. `CLAUDE.md` et `GEMINI.md` tiennent en une ligne qui l'importe.
+## La démarche produit
 
-## Démarrer
+**Tester la donnée avant de coder.** Trois hypothèses structurent le projet ([discovery](docs/discovery.md)) :
 
-### Avec un agent de code (Claude Code, Codex, Gemini CLI, Cursor)
+| | Hypothèse | Où j'en suis |
+|---|---|---|
+| H1 | Les parents nantais vivent ce problème assez fort pour changer d'habitude | à tester : 5 entretiens avec des parents |
+| H2 | Les sorties pour enfants existent dans des sources exploitables | **validée** par un spike d'une journée |
+| H3 | Avec les filtres, on choisit une sortie en 2 minutes | à tester avec 3 parents |
 
-1. Récupère le pack : bouton **Use this template** en haut de cette page pour en faire ton propre dépôt, ou [télécharge le zip](https://github.com/floarderighi/starter-pack-product-builder/archive/refs/heads/main.zip).
-2. Ouvre le dossier dans ton outil.
-3. Écris : **Lis DEMARRER.md et lance-toi.**
+**Le spike données** ([détail](docs/spike-donnees.md)) a comparé cinq sources. L'agenda ouvert de Nantes Métropole donne 16 à 31 sorties pour enfants par mercredi ou jour de week-end, avec horaires, adresse, prix et même « complet ». Mais l'âge n'est précisé qu'une fois sur deux. Hors métropole, la base régionale a du volume, mais ni âge ni public. Instagram n'est pas exploitable automatiquement.
 
-Ton agent t'interviewe et remplit les 7 fichiers avec toi, un par un. Prévois une soirée, ou avance en plusieurs fois : tout ce qui est validé reste dans les fichiers. Pressé ? Demande le mode express.
+**Quelques décisions** (21 au total, [journal](docs/decisions.md)) :
 
-### Dans un simple chat (Claude.ai, ChatGPT, Gemini)
+- **Hors métropole, le titre doit parler d'enfants** (DEC-17). Le tri par catégorie laissait passer des marchés alimentaires et des domaines viticoles, ce qui ruine la confiance dans la liste. J'ai préféré une règle simple à un tri par IA. La couverture régionale baisse (79 sorties au lieu de 138 un samedi), mais la liste reste fiable.
+- **Pas d'écran fiche** (DEC-19). En testant, la fiche n'apportait presque rien par rapport à la liste. Les actions (y aller, partager, favori) sont sur la liste : un écran et un tap de moins.
+- **Un site statique, rafraîchi chaque nuit** (DEC-16). Quelques centaines de sorties, ni compte ni saisie : pas besoin de serveur ni de base de données.
+- **La métrique d'activation** (DEC-20) : le parent touche le bouton vers l'organisateur. C'est le geste qui montre qu'il passe à l'action.
 
-Joins les fichiers du pack à la conversation et écris la même phrase. L'assistant te rend chaque fichier rempli, que tu recopies dans ton dossier. Le jour où tu passes à un agent de code, tout est déjà prêt.
+## Comment je travaille avec l'agent
 
-### Sur un projet qui existe déjà
+Je tiens le produit : le problème, la cible, les priorités, les arbitrages, et je teste chaque itération. Claude Code écrit le code et met à jour la documentation à chaque session. La règle (DEC-12) : l'agent peut pousser seul une correction ou du texte, mais il me demande avant tout sujet structurant (stack, modèle de données, parcours, design).
 
-Copie les fichiers dans ton dépôt, sans écraser un `AGENTS.md` ou un `CLAUDE.md` existant (fusionne-les plutôt), puis écris : **Lis DEMARRER.md. Le projet existe déjà : pars du code et des docs, puis interviewe-moi sur ce qui manque.**
+La documentation suit le [Starter pack du Product Builder](https://trackrecord.pm/starter-pack), par Florian Ardérighi (trackrecord.pm), sous licence CC BY 4.0 : une discovery, un brief produit et design, un parcours, une carte pour l'agent, un backlog et un journal des décisions.
 
-## Compatibilité
+## Prochaines étapes
 
-| Outil | Ce qu'il lit à chaque session |
-|---|---|
-| Codex | `AGENTS.md` |
-| Claude Code | `CLAUDE.md`, qui importe `AGENTS.md` |
-| Gemini CLI | `GEMINI.md`, qui importe `AGENTS.md` |
-| Cursor et les autres agents compatibles | `AGENTS.md` |
-| Un chat (Claude.ai, ChatGPT, Gemini) | les fichiers que tu joins à la conversation |
+- les 5 entretiens avec des parents (H1) ;
+- brancher la mesure de l'activation ;
+- fusionner les doublons de la source.
 
-Une seule carte, donc : tu la modifies à un endroit, tous tes outils la voient.
+Le backlog complet est dans [`docs/now.md`](docs/now.md).
 
-## Comment le pack reste à jour
+## Données et technique
 
-Le travail de mise à jour revient à l'agent. En fin de session, il met à jour le bon fichier : la table « Contrat de maintenance » d'`AGENTS.md` lui dit lequel. Dans Claude Code, un hook le lui rappelle s'il a modifié du code sans toucher à la doc ([`.claude/hooks/doc-reminder.sh`](.claude/hooks/doc-reminder.sh), il a besoin de git). Les versions pour Gemini CLI et Codex arrivent dans la prochaine mise à jour du pack.
+Sources : [agenda des événements de Nantes Métropole](https://data.nantesmetropole.fr) (Licence Ouverte) et [fêtes et manifestations en Pays de la Loire](https://data.paysdelaloire.fr) (ODbL). Fonds de carte © contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
-Ta part : relire `docs/now.md` une fois par semaine, et `docs/decisions.md` quand un agent propose de revenir sur un choix.
-
-## 3 tips de Product Builder
-
-1. **Teste ta donnée avant de coder.** Pour Premier Envol, un spike d'une journée a montré que la donnée au cœur de l'idée de départ n'existait nulle part. Le produit a changé de cap avant la première ligne de code.
-2. **Briefe ton IA comme tu briefes un designer.** `PRODUCT.md`, `DESIGN.md`, et le skill [impeccable](https://github.com/pbakaus/impeccable) pour critiquer chaque écran important. C'est ce qui évite le design « fait par une IA » qui se repère en deux secondes : la police Inter partout, des dégradés violets.
-3. **Une métrique par canal d'acquisition.** Branche ta métrique d'activation dès le jour 1, puis lis-la canal par canal : tu sauras où mettre ton temps.
-
-## Et après : le niveau 2
-
-Quand le produit vit, certains fichiers se dédoublent. `discovery.md` devient `strategy.md`, le pourquoi qui change rarement. Chaque grosse feature reçoit sa spec. Des règles par zone (SEO, mesure, paiement) ne se chargent que quand l'agent touche les fichiers concernés, et un CHANGELOG se génère depuis les commits. Ce sera la v2 du pack : [suis-moi sur LinkedIn](https://www.linkedin.com/in/florian-arderighi/) pour la recevoir.
-
-## Qui l'a conçu
-
-Florian Ardérighi, 15 ans de Product, fondateur de [Track Record](https://trackrecord.pm) : des Product Managers, Builders et Ops freelance choisis sur leur palmarès.
-
-- Tu as construit quelque chose avec ce pack ? Montre-moi, [sur LinkedIn](https://www.linkedin.com/in/florian-arderighi/).
-- Tu es PM ou Product Builder freelance et tu travailles déjà comme ça ? Écris-moi : florian@trackrecord.pm.
-- Pour recruter des PM qui travaillent comme ça : [trackrecord.pm](https://trackrecord.pm).
-
-## Licence
-
-[CC BY 4.0](LICENSE) : tu peux copier, adapter et partager ce pack, y compris pour un usage commercial, en citant « Starter pack du Product Builder, par Florian Ardérighi (trackrecord.pm) ».
-
-v1.0 · octobre 2026
+Vite, Svelte et TypeScript, carte Leaflet. Un script lancé chaque nuit par GitHub Actions lit les deux sources et produit le fichier des sorties, puis le site est publié sur GitHub Pages.
