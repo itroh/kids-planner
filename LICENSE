@@ -1,10 +1,6 @@
-Starter pack du Product Builder
-Copyright (c) 2026 Florian Ardérighi, Track Record (https://trackrecord.pm)
+Licence
 
-Ce travail est mis à disposition sous licence Creative Commons Attribution 4.0 International (CC BY 4.0).
-Texte complet de la licence : https://creativecommons.org/licenses/by/4.0/legalcode.fr
+Code et contenus de ce dépôt : © 2026 itroh, tous droits réservés, sauf ce qui suit.
 
-Tu peux le copier, le modifier et le partager, y compris pour un usage commercial, à condition :
-- de citer « Starter pack du Product Builder, par Florian Ardérighi (trackrecord.pm) » ;
-- de mettre un lien vers la licence ;
-- d'indiquer si tu as fait des modifications.
+La structure de la documentation et ses textes de mode d'emploi (AGENTS.md, CLAUDE.md, GEMINI.md, DEMARRER.md, PRODUCT.md, DESIGN.md, le dossier docs/ et .claude/hooks/doc-reminder.sh) sont adaptés du « Starter pack du Product Builder, par Florian Ardérighi (trackrecord.pm) », sous licence CC BY 4.0 : https://creativecommons.org/licenses/by/4.0/legalcode.fr
+Ces fichiers ont été modifiés et complétés pour ce projet.
