@@ -13,7 +13,8 @@ Mesuré le 2026-12-04 (un vendredi), sur le samedi 5, le dimanche 6 et le mercre
 | **Fêtes et manifestations en Pays de la Loire** (`234400034_070-002_offre-touristique-fetes_et_manifestations-rpdl`, réseau e-SPRIT) | API ouverte, sans clé, sur [data.paysdelaloire.fr](https://data.paysdelaloire.fr) | toute la région, dont la Loire-Atlantique hors métropole | ODbL (citer la source, partager à l'identique) | quotidienne |
 | Agenda des bibliothèques de Nantes | API, même portail que la métropole | 61 entrées | Licence Ouverte | ses animations semblent déjà dans l'agenda métropole `[à vérifier : doublons]` |
 | Fêtes et manifestations en Loire-Atlantique (département) | même portail | dernière mise à jour en janvier 2024 | | **abandonnée** : plus à jour |
-| Comptes Instagram de parents (@plein_centre, @momesnantais) | aucune API | | | **pas exploitable** automatiquement ; reste une source d'inspiration |
+| Agrégat public OpenAgenda (`evenements-publics-openagenda`) | API ouverte, sans clé, sur [public.opendatasoft.com](https://public.opendatasoft.com) | toute la France, tous les agendas OpenAgenda (communes, quartiers, musées, associations) ; champs `age_min`, `age_max` | Licence Ouverte | quotidienne ; **peu de gain** : 5 sorties nouvelles sur 4 jours (mesure du 2026-12-04, voir plus bas) |
+| Comptes Instagram de parents (@plein_centre, @momesnantais) | aucune API ; les sorties y passent surtout en story (24 h) | | | **pas exploitable** automatiquement ; reste une source d'inspiration |
 
 ## Source 1 : l'agenda de Nantes Métropole
 
@@ -68,6 +69,14 @@ Exemples du samedi : atelier sensoriel à Villeneuve-en-Retz, rencontre avec le 
 
 - **Lecture automatique :** Meta ne donne pas d'accès libre aux publications et événements des comptes des autres. Le scraping est interdit par leurs conditions d'utilisation. L'API Instagram « Business Discovery » permet de lire les publications de comptes professionnels précis, depuis son propre compte professionnel `[à vérifier : conditions et limites actuelles]` ; il faudrait ensuite extraire date, lieu et âge d'un texte libre, ce qui est peu fiable.
 - **Piste réaliste :** l'ajout à la main. Quand une sortie repérée sur les réseaux n'est dans aucune source, on la saisit dans un petit formulaire réservé à l'équipe, avec le lien du post comme source.
+
+## Source candidate : l'agrégat OpenAgenda
+
+Mesuré le 2026-12-04 sur les jours du 5 au 8 décembre, à moins de 70 km de Nantes : 355 sorties, dont 116 avec un âge renseigné. En gardant celles dont l'âge vise des enfants de 3 à 9 ans, avec une séance avant 20 h : 26. **Seules 5 ne sont pas déjà dans nos sorties** (6 séances) : un conte musical au Conservatoire, une animation 4-6 ans au Château des ducs, un atelier peinture, deux spectacles tout-petits à Sallertaine et Sion-les-Mines.
+
+**Pourquoi si peu :** l'agenda de la métropole est lui-même un agenda OpenAgenda, et les agendas de quartier, de musées et d'associations y sont déjà repris. Sans âge renseigné, le reste est trop mélangé pour être trié par mots-clés (randonnées entre célibataires, concerts).
+
+**Conclusion :** les sources ouvertes autour de Nantes semblent proches de la saturation. Les sorties vues en story sur Instagram viennent sans doute de lieux et d'associations qui ne publient dans aucun agenda ouvert `[à vérifier : relevé d'une semaine de stories]`.
 
 ## Les types d'activité (pour le filtre de l'étape ②)
 
