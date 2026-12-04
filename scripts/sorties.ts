@@ -1,0 +1,312 @@
+// Récupère les sorties des deux sources ouvertes et produit public/sorties.json.
+// Les règles appliquées ici viennent de docs/decisions.md (DEC-07, DEC-09, DEC-13, DEC-14, DEC-15)
+// et les sources sont décrites dans docs/spike-donnees.md.
+
+import { mkdir, writeFile } from "node:fs/promises";
+import { NANTES, distanceKm } from "../src/lib/geo.ts";
+
+export type Pilule = "Spectacles" | "Ateliers et jeux" | "Histoires" | "Expos et visites" | "Fêtes et marchés";
+
+export interface Sortie {
+  id: string;
+  source: "metropole" | "region";
+  titre: string;
+  description: string | null;
+  date: string; // AAAA-MM-JJ
+  debut: string | null; // HH:MM
+  fin: string | null;
+  lieu: string | null;
+  adresse: string | null;
+  ville: string | null;
+  lat: number;
+  lon: number;
+  ageMin: number | null;
+  ageMax: number | null;
+  pilule: Pilule | null;
+  type: string | null; // le type tel que la source l'écrit
+  gratuit: boolean | null;
+  prix: string | null;
+  reservation: boolean | null; // true seulement si la source le dit en toutes lettres
+  complet: boolean | null;
+  image: string | null;
+  lienSource: string | null;
+  lienOrganisateur: string | null;
+  accesFauteuil: boolean | null;
+}
+
+const RAYON_KM = 70; // « 1 h de voiture », à vol d'oiseau (DEC-16)
+const HEURE_MAX = "20:00"; // rien qui commence à 20 h ou plus (DEC-13)
+const AGE_MIN = 3;
+const AGE_MAX = 9;
+const NB_JOURS = 4; // aujourd'hui + 3 : le site garde de la marge si la mise à jour de la nuit échoue
+
+const METROPOLE_API =
+  "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_agenda-evenements-nantes-metropole_v3/exports/json";
+const REGION_API =
+  "https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/234400034_070-002_offre-touristique-fetes_et_manifestations-rpdl/exports/json";
+
+// Les 24 communes de Nantes Métropole : couvertes par l'agenda métropolitain, donc ignorées dans la base régionale.
+const COMMUNES_METROPOLE = [
+  "Basse-Goulaine", "Bouaye", "Bouguenais", "Brains", "Carquefou", "Couëron", "Indre",
+  "La Chapelle-sur-Erdre", "La Montagne", "Le Pellerin", "Les Sorinières", "Mauves-sur-Loire",
+  "Nantes", "Orvault", "Rezé", "Saint-Aignan-Grandlieu", "Saint-Herblain", "Saint-Jean-de-Boiseau",
+  "Saint-Léger-les-Vignes", "Saint-Sébastien-sur-Loire", "Sainte-Luce-sur-Loire", "Sautron",
+  "Thouaré-sur-Loire", "Vertou",
+];
+
+// DEC-15 : les types des sources, regroupés en 5 pilules.
+// L'ordre compte : quand une sortie a plusieurs types, la pilule vient du premier type de cette liste,
+// du plus précis au plus vague (un marché de Noël noté aussi « Exposition » reste un marché).
+const PILULES: Record<string, Pilule> = {
+  "Marchés - Vide-grenier - Brocante": "Fêtes et marchés",
+  "Théâtre - Humour": "Spectacles",
+  "Cirque - Magie - Marionnettes": "Spectacles",
+  "Contes - Lecture - Poésie": "Histoires",
+  "Stage - Atelier - Activité à partager": "Ateliers et jeux",
+  "Jeux - Jeux vidéo": "Ateliers et jeux",
+  "Danse - Performance - Bal": "Spectacles",
+  "Concert - Musique": "Spectacles",
+  "Projection": "Spectacles",
+  "Fête - Festival": "Fêtes et marchés",
+  "Défilé - Parade": "Fêtes et marchés",
+  "Exposition": "Expos et visites",
+  "Visite - Balade": "Expos et visites",
+  // catégories de la base régionale (une seule par sortie)
+  "Spectacle": "Spectacles",
+  "Stages-Atelier-Jeux": "Ateliers et jeux",
+  "Contes et lectures": "Histoires",
+  "Visites et sorties à thèmes": "Expos et visites",
+  "Animations de Noël": "Fêtes et marchés",
+  "Marché": "Fêtes et marchés",
+  "Fêtes populaires": "Fêtes et marchés",
+};
+
+// DEC-14 : hors métropole, seules ces catégories sont gardées.
+const CATEGORIES_REGION = new Set([
+  "Animations de Noël", "Stages-Atelier-Jeux", "Contes et lectures", "Marché",
+  "Visites et sorties à thèmes", "Fêtes populaires", "Spectacle",
+]);
+
+// DEC-17 : la base régionale ne dit pas pour qui c'est. Ces catégories sont gardées entières…
+const CATEGORIES_REGION_ENTIERES = new Set(["Animations de Noël", "Contes et lectures", "Spectacle"]);
+// …les autres seulement si le titre parle d'enfants.
+// shortcut: liste de mots à la main, à remplacer par un tri par IA si la couverture régionale est trop maigre.
+const MOTS_ENFANTS =
+  /enfant|famil|parent|\d+\s*(a|-)\s*\d+\s*ans|\d+\s*ans|kid|junior|p'?tit|conte|histoire|pere noel|noel|manege|marionnette|cirque|magie|gouter|chasse aux|jeux?\b|ludique|ferme/;
+
+export function titreParleDEnfants(titre: string): boolean {
+  return MOTS_ENFANTS.test(titre.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase());
+}
+
+// ---------- utilitaires ----------
+
+export function normaliser(s: string): string {
+  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z]/g, "").toLowerCase();
+}
+const METROPOLE_NORM = new Set(COMMUNES_METROPOLE.map(normaliser));
+
+/** Les jours couverts, à l'heure de Paris, au format AAAA-MM-JJ. */
+export function joursCouverts(maintenant: Date, nb: number): string[] {
+  const fmt = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
+  const jours: string[] = [];
+  for (let i = 0; i < nb; i++) jours.push(fmt.format(new Date(maintenant.getTime() + i * 86_400_000)));
+  return jours;
+}
+
+/** DEC-07 : on garde si la sortie convient à au moins un enfant de 3 à 9 ans. Âge inconnu = gardée. */
+export function convientAuxAges(ageMin: number | null, ageMax: number | null): boolean {
+  if (ageMin !== null && ageMin > AGE_MAX) return false;
+  if (ageMax !== null && ageMax < AGE_MIN) return false;
+  return true;
+}
+
+export function commenceAvant20h(debut: string | null): boolean {
+  return debut === null || debut < HEURE_MAX;
+}
+
+/** Ne dit « réservation » que si le texte l'écrit explicitement ; sinon null (non précisé). */
+export function reservationExplicite(...textes: (string | null | undefined)[]): boolean | null {
+  const t = textes.filter(Boolean).join(" ").toLowerCase();
+  if (/sans (r[ée]servation|inscription)|entr[ée]e libre/.test(t)) return false;
+  if (/sur (r[ée]servation|inscription)|r[ée]servation (obligatoire|n[ée]cessaire|conseill[ée]e|indispensable)|inscription (obligatoire|n[ée]cessaire|conseill[ée]e|indispensable)/.test(t)) return true;
+  return null;
+}
+
+const ouiNon = (v: unknown): boolean | null => (v === "oui" ? true : v === "non" ? false : null);
+const texte = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
+const liste = (v: unknown): string[] => (Array.isArray(v) ? v : typeof v === "string" && v ? v.split(", ") : []);
+
+async function lireJson(url: string): Promise<any[]> {
+  const rep = await fetch(url);
+  if (!rep.ok) throw new Error(`${url} → HTTP ${rep.status}`);
+  return (await rep.json()) as any[];
+}
+
+// ---------- source 1 : Nantes Métropole ----------
+
+export function depuisMetropole(r: any): Sortie | null {
+  const pub = texte(r.precisions_public) ?? "";
+  // Le marquage « enfants » de la source rate des sorties « Jeune public » : on les rattrape.
+  if (r.accueil_enfant !== "oui" && !/Jeune Public/i.test(pub)) return null;
+  if (r.annule === "oui") return null;
+  if (typeof r.latitude !== "number" || typeof r.longitude !== "number") return null;
+  const ageMin = Number(pub.match(/Age minimum : (\d+)/)?.[1] ?? NaN);
+  const ageMaxBrut = Number(pub.match(/Age maximum : (\d+)/)?.[1] ?? NaN);
+  const aMin = Number.isNaN(ageMin) ? null : ageMin;
+  // « Age maximum : 99 » veut dire « pas de maximum ».
+  const aMax = Number.isNaN(ageMaxBrut) || ageMaxBrut >= 99 ? null : ageMaxBrut;
+  if (!convientAuxAges(aMin, aMax)) return null;
+  const debut = texte(r.heure_debut);
+  if (!commenceAvant20h(debut)) return null;
+  const types = liste(r.types_libelles);
+  const type = Object.keys(PILULES).find((t) => types.includes(t)) ?? types[0] ?? null;
+  return {
+    id: `m-${r.id_agenda_in ?? r.id_manif}`,
+    source: "metropole",
+    titre: texte(r.nom) ?? "Sans titre",
+    description: texte(r.description_evt),
+    date: r.date,
+    debut,
+    fin: texte(r.heure_fin),
+    lieu: texte(r.lieu),
+    adresse: texte(r.adresse),
+    ville: texte(r.ville),
+    lat: r.latitude,
+    lon: r.longitude,
+    ageMin: aMin,
+    ageMax: aMax,
+    pilule: type ? PILULES[type] ?? null : null,
+    type,
+    gratuit: ouiNon(r.gratuit),
+    prix: texte(r.precisions_tarifs_evt),
+    reservation: reservationExplicite(r.description_evt, r.precisions_tarifs_evt, r.info_suppl_evt),
+    complet: ouiNon(r.complet),
+    image: texte(r.media_url),
+    lienSource: texte(r.lien_agenda),
+    lienOrganisateur: texte(r.url_site),
+    accesFauteuil: ouiNon(r.h_moteur),
+  };
+}
+
+// ---------- source 2 : Pays de la Loire ----------
+
+export interface Creneau {
+  du: string;
+  au: string;
+  debut: string | null;
+  fin: string | null;
+  joursSemaine: number[] | null; // 0 = dimanche ; null = tous les jours de la période
+}
+
+const JOURS_SEMAINE = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const LONGUE_PERIODE_JOURS = 31;
+
+/**
+ * « 19/12/2026||19/12/2026||14:00||16:00||||,… » → créneaux.
+ * Les rendez-vous récurrents (un marché « du 01/01/2019 au 31/12/2030 ») donnent leur jour
+ * en texte libre après les heures (« Jeudi de 16h à 20h ») : on le lit, et si une longue
+ * période ne dit pas quel jour, on l'écarte plutôt que de l'afficher tous les jours.
+ */
+export function creneaux(granule: string | null): Creneau[] {
+  if (!granule) return [];
+  const iso = (d: string) => {
+    const m = d.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+  };
+  return granule.split(",").flatMap((p) => {
+    const f = p.split("||");
+    const du = iso(f[0] ?? "");
+    const au = iso(f[1] ?? "");
+    if (!du || !au) return [];
+    const precision = f.slice(4).join(" ").toLowerCase();
+    const nommes = JOURS_SEMAINE.flatMap((j, i) => (precision.includes(j) ? [i] : []));
+    const longue = (Date.parse(au) - Date.parse(du)) / 86_400_000 > LONGUE_PERIODE_JOURS;
+    if (longue && nommes.length === 0) return [];
+    const heure = precision.match(/(\d{1,2})\s*h\s*(\d{2})?/);
+    const debut = texte(f[2]) ?? (heure ? `${heure[1]!.padStart(2, "0")}:${heure[2] ?? "00"}` : null);
+    return [{ du, au, debut, fin: texte(f[3]), joursSemaine: nommes.length ? nommes : null }];
+  });
+}
+
+function jourSemaine(jour: string): number {
+  return new Date(`${jour}T12:00:00Z`).getUTCDay();
+}
+
+export function depuisRegion(r: any, jours: string[]): Sortie[] {
+  if (!CATEGORIES_REGION.has(r.categorie)) return [];
+  if (!CATEGORIES_REGION_ENTIERES.has(r.categorie) && !titreParleDEnfants(r.nomoffre ?? "")) return [];
+  if (r.commune && METROPOLE_NORM.has(normaliser(r.commune))) return [];
+  if (typeof r.latitude !== "number" || typeof r.longitude !== "number") return [];
+  if (distanceKm(NANTES, { lat: r.latitude, lon: r.longitude }) > RAYON_KM) return [];
+  const sorties: Sortie[] = [];
+  const base = `r-${normaliser(r.nomoffre ?? "")}-${r.codeinseecommune ?? ""}`;
+  for (const c of creneaux(r.ouverturegranule)) {
+    for (const jour of jours) {
+      if (jour < c.du || jour > c.au || !commenceAvant20h(c.debut)) continue;
+      if (c.joursSemaine && !c.joursSemaine.includes(jourSemaine(jour))) continue;
+      sorties.push({
+        id: `${base}-${jour}-${c.debut ?? ""}`,
+        source: "region",
+        titre: texte(r.nomoffre) ?? "Sans titre",
+        description: null,
+        date: jour,
+        debut: c.debut,
+        fin: c.fin,
+        lieu: texte(r.adresse1),
+        adresse: [r.adresse1, r.adresse2, r.codepostal].map(texte).filter(Boolean).join(", ") || null,
+        ville: texte(r.commune),
+        lat: r.latitude,
+        lon: r.longitude,
+        ageMin: null,
+        ageMax: null,
+        pilule: PILULES[r.categorie] ?? null,
+        type: texte(r.categorie),
+        gratuit: ouiNon(r.tarifgratuit),
+        prix: texte(r.tarifs),
+        reservation: reservationExplicite(r.tarifs),
+        complet: null,
+        image: null,
+        lienSource: null,
+        lienOrganisateur: texte(r.commweb),
+        accesFauteuil: null,
+      });
+    }
+  }
+  return sorties;
+}
+
+// ---------- assemblage ----------
+
+async function main() {
+  const jours = joursCouverts(new Date(), NB_JOURS);
+  const filtre = encodeURIComponent(`date>="${jours[0]}" and date<="${jours[jours.length - 1]}"`);
+  const [metro, region] = await Promise.all([lireJson(`${METROPOLE_API}?where=${filtre}`), lireJson(REGION_API)]);
+
+  const sorties = [
+    ...metro.map(depuisMetropole).filter((s): s is Sortie => s !== null),
+    ...region.flatMap((r) => depuisRegion(r, jours)),
+  ];
+  // Une même séance peut apparaître deux fois dans une source : on garde la première.
+  const uniques = [...new Map(sorties.map((s) => [s.id, s])).values()].sort(
+    (a, b) => a.date.localeCompare(b.date) || (a.debut ?? "").localeCompare(b.debut ?? ""),
+  );
+
+  await mkdir("public", { recursive: true });
+  await writeFile(
+    "public/sorties.json",
+    JSON.stringify({ genereLe: new Date().toISOString(), jours, sorties: uniques }),
+  );
+
+  console.log(`${uniques.length} sorties écrites dans public/sorties.json`);
+  for (const j of jours) {
+    const du = uniques.filter((s) => s.date === j);
+    console.log(`  ${j} : ${du.filter((s) => s.source === "metropole").length} métropole, ${du.filter((s) => s.source === "region").length} région`);
+  }
+}
+
+if (import.meta.main) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

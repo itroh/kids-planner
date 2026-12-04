@@ -1,0 +1,40 @@
+# Récupère les sorties, vérifie, construit et publie le site sur GitHub Pages (DEC-16).
+name: Site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 2 * * *" # 2 h UTC = 3 h à Paris en hiver, 4 h en été
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run sorties
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploiement
+        uses: actions/deploy-pages@v4

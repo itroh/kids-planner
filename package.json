@@ -1,0 +1,25 @@
+{
+  "name": "kids-planner",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "sorties": "node scripts/sorties.ts",
+    "test": "node --test",
+    "check": "svelte-check --tsconfig ./tsconfig.json && node --test"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^24.0.0",
+    "leaflet": "^1.9.4",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.1"
+  }
+}

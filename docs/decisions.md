@@ -1,0 +1,158 @@
+# Journal des décisions
+
+> **Fichier 7 sur 7 · ce qui est tranché, et pourquoi.**
+> **À quoi il sert :** qu'aucun agent ne défasse en silence un choix déjà fait, et que personne ne rejoue les mêmes débats.
+> **Quand le remplir :** à la fin de la première session, ton agent y consigne les choix faits pendant l'interview. Ensuite, à chaque arbitrage.
+> **Comment :** une décision = une entrée datée, la plus récente en haut. On ne réécrit jamais une entrée : on en ajoute une nouvelle (« Remplace DEC-xx ») et on marque l'ancienne « remplacée ».
+> **Quand le mettre à jour :** chaque fois que tu tranches, que ce soit sur le produit, le design ou la technique. En ajout seul.
+
+Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) · **Source**.
+
+---
+
+### DEC-21 · 2026-12-04 · Hébergé sur GitHub Pages, pour un usage personnel d'abord
+
+- **Décision :** le dépôt devient public et le site est publié par GitHub Pages, via une action GitHub qui tourne à chaque push et chaque nuit vers 3 h. Remplace « Cloudflare Pages ou Netlify » de DEC-16.
+- **Pourquoi :** dans un premier temps, l'usage est personnel. GitHub Pages est gratuit pour un dépôt public et évite un compte de plus. Pour la même raison, la mesure GoatCounter et un fournisseur de fonds de carte passent à plus tard.
+- **Conséquences :** `.github/workflows/site.yml`, `AGENTS.md`, `docs/now.md`. GitHub suspend les actions programmées d'un dépôt public après 60 jours sans activité : un push ou un lancement à la main les relance.
+- **Source :** choix produit.
+
+### DEC-20 · 2026-12-04 · L'activation, c'est toucher le bouton principal
+
+- **Décision :** le parent est activé quand il touche le bouton principal d'une sortie (« Site de l'organisateur » ou « Voir sur l'agenda »). Remplace « ouvre la fiche », devenu caduc avec DEC-19.
+- **Pourquoi :** c'est le geste qui montre qu'il passe à l'action (réserver, vérifier). Un favori ou un partage n'est pas encore une décision.
+- **Conséquences :** `docs/discovery.md` (§5 H3, §7), `PRODUCT.md`. La mesure (GoatCounter, DEC-16) devra compter ce clic.
+- **Source :** choix produit.
+
+### DEC-19 · 2026-12-04 · Pas d'écran fiche : les actions sont sur la liste
+
+- **Décision :** l'écran fiche disparaît. Sur chaque sortie de la liste : le bouton vers l'organisateur, et trois pictogrammes discrets (Y aller, Partager, Favori). « Ajouter à mon agenda » est retiré pour l'instant. Modifie DEC-11.
+- **Pourquoi :** en testant, la fiche apportait peu par rapport à la liste ; un écran de moins, c'est un tap de moins.
+- **Conséquences :** `docs/parcours.md` (étapes ③ et ④ fusionnées, Mes favoris), `DESIGN.md`. Un lien partagé ou un favori ouvre la liste sur le bon jour, la sortie encadrée. La métrique d'activation (« ouvre la fiche ») est à redéfinir dans `docs/discovery.md` et `PRODUCT.md`.
+- **Source :** test du premier écran.
+
+### DEC-18 · 2026-12-04 · Pas de changement de lieu en V1
+
+- **Décision :** le champ « Ville ou code postal » sort de la V1. Avec la géolocalisation, la liste est triée autour du parent ; sans, autour de Nantes. Modifie DEC-06 ; le géocodage par l'API Adresse sort de DEC-16.
+- **Pourquoi :** choix produit, pour alléger la V1.
+- **Conséquences :** `docs/parcours.md` (étapes ① et ②, « Ce qui n'est pas dans le parcours »), `AGENTS.md`, « Plus tard » dans `docs/now.md`.
+- **Source :** retour sur le premier écran.
+
+### DEC-17 · 2026-12-04 · Hors métropole, le titre doit parler d'enfants
+
+- **Décision :** dans la base régionale, Animations de Noël, Contes et lectures et Spectacle restent gardées entières. Les autres catégories de DEC-14 ne passent que si le titre parle d'enfants (une liste de mots dans `scripts/sorties.ts`). Complète DEC-14.
+- **Pourquoi :** le tri par catégorie laissait passer des marchés alimentaires, des domaines viticoles et des ateliers pour adultes, ce qui ruine la confiance dans la liste. Le tri par IA (option B, environ 1 $ puis quelques centimes par nuit) a été écarté pour l'instant : la règle est simple et prévisible.
+- **Conséquences :** samedi 5 décembre, 79 sorties régionales au lieu de 138. On rate les sorties dont le titre est neutre. À revoir si la couverture régionale paraît trop maigre.
+- **Source :** inspection des données générées par le script.
+
+### DEC-16 · 2026-12-04 · Un site statique, rafraîchi une fois par nuit
+
+- **Décision :** un script TypeScript, lancé par GitHub Actions chaque nuit vers 3 h (heure de Paris), lit les deux sources et produit `sorties.json`. Le site est en Vite + Svelte (TypeScript), avec la carte Leaflet et les fonds OpenStreetMap, et il est hébergé gratuitement (Cloudflare Pages ou Netlify). Le géocodage passe par l'API Adresse de l'État, les favoris sont stockés dans le navigateur, et GoatCounter mesure l'activation. Le rayon « 1 h de voiture » est calculé comme 70 km à vol d'oiseau.
+- **Pourquoi :** quelques centaines de sorties, ni compte ni saisie en V1 : il n'y a pas besoin de serveur ni de base. Une mise à jour par nuit suffit.
+- **Conséquences :** le statut « complet » peut avoir jusqu'à un jour de retard ; la fiche renvoie toujours vers la source pour vérifier. Le formulaire d'ajout à la main demandera un stockage, qu'on tranchera le moment venu. L'alternative Next.js + base de données est écartée pour la V1. `AGENTS.md`, section Stack.
+- **Source :** proposition de l'agent, validée en session.
+
+### DEC-15 · 2026-12-04 · Le filtre de type tient en 5 pilules
+
+- **Décision :** Spectacles · Ateliers et jeux · Histoires · Expos et visites · Fêtes et marchés. Les types rares n'ont pas de pilule.
+- **Pourquoi :** les sources ont une vingtaine de types, trop pour un téléphone tenu d'une main.
+- **Conséquences :** correspondance dans `docs/spike-donnees.md`, filtre dans `docs/parcours.md` étape ②.
+- **Source :** spike données H2.
+
+### DEC-14 · 2026-12-04 · Hors métropole, on trie par catégorie
+
+- **Décision :** de la base régionale, on garde seulement les catégories Animations de Noël, Stages-Atelier-Jeux, Contes et lectures, Marché, Visites et sorties à thèmes, Fêtes populaires et Spectacle.
+- **Pourquoi :** la source ne dit ni l'âge ni le public ; la catégorie est le seul indice fiable pour ne pas montrer des sorties pour adultes.
+- **Conséquences :** `docs/spike-donnees.md`. Spectacle (garde) et Exposition (écarte) sont à revoir au vu des résultats.
+- **Source :** spike données H2.
+
+### DEC-13 · 2026-12-04 · Deux sources pour la V1, et rien après 20 h
+
+- **Décision :** la V1 lit l'agenda de Nantes Métropole et la base régionale des Pays de la Loire (pour le reste du rayon d'1 h). Une sortie qui commence à 20 h ou plus n'est jamais montrée.
+- **Pourquoi :** la promesse couvre Nantes et jusqu'à 1 h autour ; la source métropolitaine seule ne la tient pas. Les sorties du soir ne concernent pas des enfants de 3 à 9 ans.
+- **Conséquences :** les sorties régionales n'ont ni âge ni description : elles s'affichent « Âge non précisé », et il faut choisir quelles catégories garder. `docs/spike-donnees.md`, `docs/discovery.md` §8, `docs/parcours.md` étape ①.
+- **Source :** spike données H2.
+
+### DEC-12 · 2026-12-04 · Pousser sur main seulement pour les sujets non structurants
+
+- **Décision :** l'agent peut pousser sur `main` pour la doc, le texte ou une petite correction. Pour un sujet structurant (stack, modèle de données, parcours, design), il demande avant. Chaque itération est testée par une personne avant d'être considérée comme finie.
+- **Pourquoi :** garder la main sur ce qui engage le produit, sans freiner le reste.
+- **Conséquences :** `AGENTS.md`, section « Comment tu travailles avec moi ».
+- **Source :** interview starter pack, fichier 5.
+
+### DEC-11 · 2026-12-04 · Sur la fiche, l'organisateur est l'action principale
+
+- **Décision :** « Voir sur le site de l'organisateur » est le seul bouton principal de la fiche. Itinéraire, agenda, partage et favori sont des pictogrammes.
+- **Pourquoi :** au moment de décider, la vraie question est « reste-t-il de la place ? », et seule la source y répond.
+- **Conséquences :** `docs/parcours.md`, étape ④ ; chaque pictogramme a un nom pour les lecteurs d'écran.
+- **Source :** challenge du parcours (parent pressé, sur téléphone).
+
+### DEC-10 · 2026-12-04 · Des favoris sans compte, enregistrés sur l'appareil
+
+- **Décision :** on peut garder une sortie en favori et la retirer, sans compte. Un écran « Mes favoris » les regroupe. Modifie DEC-02, qui excluait les favoris.
+- **Pourquoi :** le besoin « je garde ça pour plus tard » existe, et le stockage local ne demande pas de compte.
+- **Conséquences :** `docs/parcours.md` (étape ④ et écran « Mes favoris »), périmètre dans `docs/discovery.md`. Les favoris ne passent pas d'un appareil à l'autre.
+- **Source :** interview starter pack, fichier 4.
+
+### DEC-09 · 2026-12-04 · La liste montre ce qui est encore possible, et repart à zéro à chaque visite
+
+- **Décision :** les sorties terminées disparaissent ; celles en cours restent, avec leur heure de fin. Les filtres ne sont pas gardés d'une visite à l'autre.
+- **Pourquoi :** une sortie finie fait perdre du temps et fait douter de la liste. Mémoriser les filtres n'est pas nécessaire en V1.
+- **Conséquences :** `docs/parcours.md`, étape ① et « Ce qui n'est pas dans le parcours ».
+- **Source :** interview et challenge du parcours.
+
+### DEC-08 · 2026-12-04 · La V1 couvre les 3 prochains jours
+
+- **Décision :** des pilules « Aujourd'hui · Demain · Après-demain », sans sélecteur de date. Remplace la formule « le jour et le week-end » de DEC-02.
+- **Pourquoi :** la V1 vise la dernière minute ; le besoin porte surtout sur le mercredi et le week-end. Planifier à l'avance, quel que soit le jour, reste la direction à terme.
+- **Conséquences :** `docs/parcours.md` étape ②, périmètre dans `docs/discovery.md`, « Plus tard » dans `docs/now.md`.
+- **Source :** interview starter pack, fichier 4.
+
+### DEC-07 · 2026-12-04 · Avec plusieurs enfants, on montre ce qui convient à au moins un
+
+- **Décision :** on coche les âges des enfants. Une sortie apparaît si elle convient à au moins un enfant, avec une courte liste par âge (« 6 ans ✓ · 3 ans ✗ », en icônes, l'âge toujours écrit). Une sortie sans âge connu reste dans la liste avec l'étiquette « Âge non précisé ».
+- **Pourquoi :** une fratrie d'âges éloignés ne trouverait presque rien si on exigeait « pour tous ». Cacher l'âge inconnu ferait rater des sorties tout public, comme un marché de Noël.
+- **Conséquences :** `docs/parcours.md`, étape ②.
+- **Source :** interview starter pack, fichier 4, et challenge du parcours.
+
+### DEC-06 · 2026-12-04 · Zéro question avant la liste
+
+- **Décision :** on arrive directement sur les sorties du jour autour de soi. Sans géolocalisation, on centre sur Nantes, avec un champ « Ville ou code postal » pour changer.
+- **Pourquoi :** le parent est pressé, sur son téléphone ; la promesse est de choisir en 2 minutes.
+- **Conséquences :** `docs/parcours.md`, étape ①.
+- **Source :** interview starter pack, fichier 4.
+
+### DEC-05 · 2026-11-30 · Le programme de saison, en vert jardin
+
+- **Décision :** vert jardin (#0F4C3A) et rose bonbon (#FF8FB8) sur blanc ; Bricolage Grotesque pour les titres, Atkinson Hyperlegible pour le texte ; plat et aéré ; la carte en haut, la liste dessous.
+- **Pourquoi :** sobre, et l'envie vient du contenu. La palette encre + vermillon a été rejetée, jugée trop proche des couleurs de Claude.
+- **Conséquences :** `DESIGN.md`.
+- **Source :** interview starter pack, fichier 3, et une maquette.
+
+### DEC-04 · 2026-11-30 · Tutoiement, sobre, les faits d'abord
+
+- **Décision :** tutoiement partout ; phrases courtes ; quand, où, pour quel âge et combien avant tout le reste.
+- **Pourquoi :** le parent veut décider vite ; l'envie vient de la sortie, pas du ton.
+- **Conséquences :** `PRODUCT.md`, lexique de `docs/parcours.md`.
+- **Source :** interview starter pack, fichier 2.
+
+### DEC-03 · 2026-11-30 · Aucune sortie sponsorisée
+
+- **Décision :** aucune mise en avant payée. L'ordre suit la date, la distance et l'âge.
+- **Pourquoi :** le site pub ou sponsorisé fait partie des anti-références ; la confiance dans la liste est le produit.
+- **Conséquences :** `PRODUCT.md` (Positioning, Principles), `DESIGN.md` (Don'ts).
+- **Source :** interview starter pack, fichier 2.
+
+### DEC-02 · 2026-11-30 · La V1 vise la dernière minute
+
+- **Décision :** dedans, les sorties à venir avec date, horaires, adresse, distance, carte, filtres par âge et type, prix et réservation. Dehors : l'anticipation et les alertes, les comptes et les favoris, la réservation intégrée, les avis. *Modifiée par DEC-08 (les 3 prochains jours) et DEC-10 (favoris sans compte).*
+- **Pourquoi :** le moment fort est « on fait quoi aujourd'hui ? ». Ça laisse de côté, pour l'instant, la douleur « c'est déjà complet ».
+- **Conséquences :** `docs/discovery.md` §8.
+- **Source :** interview starter pack, fichier 1.
+
+### DEC-01 · 2026-11-30 · Cible : les parents d'enfants de 3 à 9 ans, à Nantes et jusqu'à 1 h autour
+
+- **Décision :** tout arbitrage se tranche en faveur de ces parents. Hors cible : les parents d'ados de 12 ans et plus, et les organisateurs (pas d'espace pour publier en V1).
+- **Pourquoi :** c'est l'âge où ateliers, lectures et visites deviennent possibles, et c'est le vécu à l'origine du projet.
+- **Conséquences :** `docs/discovery.md` §2, `PRODUCT.md`.
+- **Source :** interview starter pack, fichier 1.

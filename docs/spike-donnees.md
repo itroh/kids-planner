@@ -1,0 +1,84 @@
+# Spike données (H2) : les sorties pour enfants autour de Nantes
+
+> **À quoi il sert :** garder la trace du test H2 de [`docs/discovery.md`](discovery.md) : quelles sources existent, ce qu'elles contiennent, combien de sorties elles donnent. Les conclusions vivent dans discovery ; ce fichier garde le détail.
+> **Quand le mettre à jour :** quand une source est ajoutée, abandonnée ou change de format.
+
+Mesuré le 2026-12-04 (un vendredi), sur le samedi 5, le dimanche 6 et le mercredi 9 décembre 2026.
+
+## Les sources
+
+| Source | Accès | Couverture | Licence | Mise à jour |
+|---|---|---|---|---|
+| **Agenda des événements de Nantes Métropole** (`244400404_agenda-evenements-nantes-metropole_v3`) | API ouverte, sans clé, sur [data.nantesmetropole.fr](https://data.nantesmetropole.fr) | Nantes et les communes de la métropole | Licence Ouverte | toutes les heures |
+| **Fêtes et manifestations en Pays de la Loire** (`234400034_070-002_offre-touristique-fetes_et_manifestations-rpdl`, réseau e-SPRIT) | API ouverte, sans clé, sur [data.paysdelaloire.fr](https://data.paysdelaloire.fr) | toute la région, dont la Loire-Atlantique hors métropole | ODbL (citer la source, partager à l'identique) | quotidienne |
+| Agenda des bibliothèques de Nantes | API, même portail que la métropole | 61 entrées | Licence Ouverte | ses animations semblent déjà dans l'agenda métropole `[à vérifier : doublons]` |
+| Fêtes et manifestations en Loire-Atlantique (département) | même portail | dernière mise à jour en janvier 2024 | | **abandonnée** : plus à jour |
+| Comptes Instagram de parents (@plein_centre, @momesnantais) | aucune API | | | **pas exploitable** automatiquement ; reste une source d'inspiration |
+
+## Source 1 : l'agenda de Nantes Métropole
+
+**Le volume.** Sur les 5 jours mesurés, 464 entrées, dont 104 marquées « Pour enfants -12 ans ». En gardant ce qui convient à au moins un enfant de 3 à 9 ans et qui commence avant 20 h (DEC-13), sorties distinctes :
+
+| Jour | Sorties pour enfants (3-9 ans, avant 20 h) |
+|---|---|
+| Samedi 5 | 31 |
+| Dimanche 6 | 16 |
+| Mercredi 9 | 22 |
+| Lundi 7, mardi 8 (pour mémoire) | 5 chacun |
+
+Exemples du samedi : animation 4-6 ans au Château des ducs, lecture en musique 5-9 ans à la médiathèque Luce Courville, spectacle « Antoine et les étoiles » 2-8 ans au Théâtre La Cachette, marché de Noël de Mauves, atelier parent-enfant bilingue.
+
+**Les champs, remplis sur les 104 sorties pour enfants :**
+
+| Ce dont le parcours a besoin | Champ | Rempli |
+|---|---|---|
+| Date, heure de début et de fin | `date`, `heure_debut`, `heure_fin` | 100 % |
+| Adresse et position (carte, distance) | `adresse`, `latitude`, `longitude` | 100 % |
+| Pour enfants ou non | `accueil_enfant` | 100 % |
+| Âge conseillé | `precisions_public` (« Age minimum : 4 et Age maximum : 6 ») | 56 % donnent un âge exploitable ; le reste dit « Jeune public » ou « Tout public » |
+| Type d'activité | `types_libelles` | 100 %, 16 types (voir plus bas) |
+| Gratuit | `gratuit` | 100 % (49 gratuites, 55 payantes) |
+| Précisions sur le prix | `precisions_tarifs_evt` | 74 % |
+| Image | `media_url` | 99 % |
+| Lien vers la fiche source | `lien_agenda` | 100 % ; `url_site` (site de l'organisateur) 52 % |
+| **Complet** | `complet` | 100 % (4 sorties complètes ce samedi) |
+| Annulé, reporté | `annule`, `reporte` | 100 % |
+| Accès fauteuil, autres handicaps | `h_moteur`, `h_visuel`… | 100 % |
+| Réservation nécessaire | aucun champ | à déduire du texte : 44 sur 104 en parlent |
+
+**Les limites :**
+- **Le marquage « enfants » n'est pas parfait.** 10 sorties marquées « non » visent pourtant « En famille » ou « Jeune public » (deux marchés de Noël, par exemple). À l'inverse, des concerts à 21 h sont marqués « oui ». Il faudra croiser le champ avec l'âge, l'heure et le public.
+- **Il couvre seulement la métropole**, pas la promesse « jusqu'à 1 h de voiture ».
+
+## Source 2 : les manifestations des Pays de la Loire
+
+**Le volume.** 1 723 manifestations à moins de 70 km de Nantes (à vol d'oiseau). Sur les jours mesurés, hors métropole et avant 20 h, toutes manifestations confondues (pour enfants ou non) : 263 le samedi 5, 195 le dimanche 6, 171 le mercredi 9. Les catégories les plus présentes : animations de Noël, ateliers, expositions, marchés, concerts, contes et lectures.
+
+**Les limites, fortes :**
+- **Aucune information d'âge ni de public** (le champ « public concerné » est vide partout). Impossible de savoir, sans lire, si c'est pour des enfants.
+- **Pas de description** : le nom, la catégorie, l'adresse, les horaires, le tarif, un lien. Rien pour donner envie sur la fiche.
+- Les dates sont dans un champ texte à découper (`19/12/2026||19/12/2026||14:00||16:00`).
+- Pas de champ « complet ».
+
+Exemples du samedi : atelier sensoriel à Villeneuve-en-Retz, rencontre avec le Père Noël à Guérande, animations de Noël à Ancenis, mais aussi Téléthon, concerts et conférences pour adultes.
+
+**Comment l'utiliser (DEC-13) :** il faut écarter ce qui n'est pas pour des enfants sans information d'âge. On garde les catégories Animations de Noël, Stages-Atelier-Jeux, Contes et lectures, Marché, Visites et sorties à thèmes, Fêtes populaires, Spectacle ; on écarte les autres, dont Concert, Conférence, Théâtre, Exposition et les manifestations sans catégorie (DEC-14). Spectacle et Exposition sont les cas limites, à revoir au vu des résultats. Ce tri ne suffisait pas : il laissait passer des marchés alimentaires, des portes ouvertes de domaines viticoles et des ateliers pour adultes. Depuis DEC-17, seules les catégories Animations de Noël, Contes et lectures et Spectacle sont gardées entières ; pour les autres, le titre doit parler d'enfants (« enfant », « famille », « 3-10 ans », « Père Noël », « conte », « manège »…). Résultat le samedi 5 décembre : 79 sorties régionales au lieu de 138. Un tri par IA reste possible plus tard : environ 1 $ pour un premier tri complet, quelques centimes par nuit ensuite (estimation du 2026-12-04). Toutes ces sorties s'affichent « Âge non précisé ».
+
+## Les réseaux sociaux (Instagram, Facebook)
+
+- **Lecture automatique :** Meta ne donne pas d'accès libre aux publications et événements des comptes des autres. Le scraping est interdit par leurs conditions d'utilisation. L'API Instagram « Business Discovery » permet de lire les publications de comptes professionnels précis, depuis son propre compte professionnel `[à vérifier : conditions et limites actuelles]` ; il faudrait ensuite extraire date, lieu et âge d'un texte libre, ce qui est peu fiable.
+- **Piste réaliste :** l'ajout à la main. Quand une sortie repérée sur les réseaux n'est dans aucune source, on la saisit dans un petit formulaire réservé à l'équipe, avec le lien du post comme source.
+
+## Les types d'activité (pour le filtre de l'étape ②)
+
+Ceux de l'agenda métropole, tels qu'ils sortent sur les sorties pour enfants, du plus au moins fréquent : Exposition · Stage, atelier, activité à partager · Contes, lecture, poésie · Concert, musique · Théâtre, humour · Fête, festival · Visite, balade · Projection · Rencontre, forum · Marché, vide-grenier, brocante · Danse, performance, bal · Événement sportif · Défilé, parade · Conférence, débat · Jeux, jeux vidéo · Cirque, magie, marionnettes.
+
+Regroupés en 5 pilules (DEC-15). Les types sans pilule (rencontres, sport, conférences) ne s'affichent que si aucun type n'est choisi.
+
+| Pilule | Types de l'agenda métropole | Catégories de la base régionale |
+|---|---|---|
+| Spectacles | Théâtre, humour · Cirque, magie, marionnettes · Danse, performance, bal · Concert, musique · Projection | Spectacle |
+| Ateliers et jeux | Stage, atelier, activité à partager · Jeux, jeux vidéo | Stages-Atelier-Jeux |
+| Histoires | Contes, lecture, poésie | Contes et lectures |
+| Expos et visites | Exposition · Visite, balade | Visites et sorties à thèmes |
+| Fêtes et marchés | Fête, festival · Défilé, parade · Marchés, vide-grenier, brocante | Animations de Noël · Marché · Fêtes populaires |

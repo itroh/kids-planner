@@ -1,0 +1,105 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  commenceAvant20h, convientAuxAges, creneaux, depuisMetropole, depuisRegion, reservationExplicite,
+} from "./sorties.ts";
+
+test("âges : garde si au moins un enfant de 3 à 9 ans peut y aller (DEC-07)", () => {
+  assert.equal(convientAuxAges(4, 6), true);
+  assert.equal(convientAuxAges(null, null), true); // âge inconnu : gardée, « Âge non précisé »
+  assert.equal(convientAuxAges(10, null), false);
+  assert.equal(convientAuxAges(null, 2), false);
+  assert.equal(convientAuxAges(9, 12), true);
+});
+
+test("rien qui commence à 20 h ou plus (DEC-13)", () => {
+  assert.equal(commenceAvant20h("19:59"), true);
+  assert.equal(commenceAvant20h("20:00"), false);
+  assert.equal(commenceAvant20h(null), true);
+});
+
+test("réservation : seulement si c'est écrit", () => {
+  assert.equal(reservationExplicite("Gratuit, sur inscription au 02…"), true);
+  assert.equal(reservationExplicite("Entrée libre"), false);
+  assert.equal(reservationExplicite("Un spectacle plein de poésie"), null);
+});
+
+const metro = {
+  id_agenda_in: "1_0", nom: "Lecture en musique", accueil_enfant: "oui", annule: "non",
+  precisions_public: "Jeune Public - Age minimum : 5 et Age maximum : 9", heure_debut: "11:00", heure_fin: "12:00",
+  latitude: 47.2, longitude: -1.5, date: "2026-12-05", types_libelles: ["Contes - Lecture - Poésie"],
+  gratuit: "oui", complet: "non", h_moteur: "oui",
+};
+
+test("métropole : sortie pour enfants convertie, pilule Histoires", () => {
+  const s = depuisMetropole(metro)!;
+  assert.equal(s.pilule, "Histoires");
+  assert.deepEqual([s.ageMin, s.ageMax, s.gratuit, s.complet], [5, 9, true, false]);
+});
+
+test("métropole : « Age maximum : 99 » veut dire sans maximum", () => {
+  const s = depuisMetropole({ ...metro, precisions_public: "Tout public - Age minimum : 3 et Age maximum : 99" })!;
+  assert.equal(s.ageMax, null);
+});
+
+test("métropole : écarte les sorties annulées, du soir ou pour les plus grands", () => {
+  assert.equal(depuisMetropole({ ...metro, annule: "oui" }), null);
+  assert.equal(depuisMetropole({ ...metro, heure_debut: "20:30" }), null);
+  assert.equal(depuisMetropole({ ...metro, precisions_public: "Tout public - Age minimum : 10 et Age maximum : 99" }), null);
+});
+
+test("métropole : rattrape « Jeune Public » même si le marquage enfants dit non", () => {
+  assert.notEqual(depuisMetropole({ ...metro, accueil_enfant: "non", precisions_public: "Jeune Public, Tout public" }), null);
+  assert.equal(depuisMetropole({ ...metro, accueil_enfant: "non", precisions_public: "Adulte" }), null);
+});
+
+test("région : découpe des créneaux", () => {
+  assert.deepEqual(creneaux("19/12/2026||20/12/2026||14:00||16:00||||"), [
+    { du: "2026-12-19", au: "2026-12-20", debut: "14:00", fin: "16:00", joursSemaine: null },
+  ]);
+});
+
+test("région : un marché récurrent ne sort que le jour indiqué", () => {
+  const marche = { ...region, categorie: "Marché", ouverturegranule: "01/01/2019||31/12/2030||||||Jeudi de 16h à 20h  ||" };
+  // 2026-12-03 est un jeudi, 2026-12-05 un samedi
+  const s = depuisRegion(marche, ["2026-12-03", "2026-12-05"]);
+  assert.deepEqual(s.map((x) => [x.date, x.debut]), [["2026-12-03", "16:00"]]);
+});
+
+test("région : une longue période sans jour précisé est écartée", () => {
+  assert.deepEqual(creneaux("01/01/2019||31/12/2030||||||||"), []);
+});
+
+const region = {
+  nomoffre: "A la rencontre du Père Noël", categorie: "Animations de Noël", commune: "GUERANDE",
+  latitude: 47.33, longitude: -2.43, ouverturegranule: "05/12/2026||06/12/2026||14:00||18:00||||", tarifgratuit: "oui",
+};
+
+test("région : une sortie par jour couvert, pilule Fêtes et marchés", () => {
+  const s = depuisRegion(region, ["2026-12-05", "2026-12-06", "2026-12-07"]);
+  assert.equal(s.length, 2);
+  assert.equal(s[0]!.pilule, "Fêtes et marchés");
+  assert.equal(s[0]!.ageMin, null);
+});
+
+test("région : écarte les catégories non gardées, la métropole et le trop loin", () => {
+  const jours = ["2026-12-05"];
+  assert.equal(depuisRegion({ ...region, categorie: "Concert" }, jours).length, 0);
+  assert.equal(depuisRegion({ ...region, commune: "REZE" }, jours).length, 0);
+  assert.equal(depuisRegion({ ...region, latitude: 48.5 }, jours).length, 0);
+});
+
+test("région : hors catégories entières, le titre doit parler d'enfants (DEC-17)", () => {
+  const jours = ["2026-12-05"];
+  assert.equal(depuisRegion({ ...region, categorie: "Stages-Atelier-Jeux", nomoffre: "Atelier créatif 3-10 ans" }, jours).length, 1);
+  assert.equal(depuisRegion({ ...region, categorie: "Stages-Atelier-Jeux", nomoffre: "Atelier cosmétique : rouge à lèvres" }, jours).length, 0);
+  assert.equal(depuisRegion({ ...region, categorie: "Marché", nomoffre: "Marché de Vallet" }, jours).length, 0);
+  assert.equal(depuisRegion({ ...region, categorie: "Spectacle", nomoffre: "Gala de danse" }, jours).length, 1);
+});
+
+test("métropole : avec plusieurs types, la pilule vient du plus précis", () => {
+  const p = (types: string[]) => depuisMetropole({ ...metro, types_libelles: types })!.pilule;
+  assert.equal(p(["Exposition", "Marchés - Vide-grenier - Brocante", "Défilé - Parade"]), "Fêtes et marchés");
+  assert.equal(p(["Contes - Lecture - Poésie", "Théâtre - Humour"]), "Spectacles");
+  assert.equal(p(["Exposition", "Stage - Atelier - Activité à partager"]), "Ateliers et jeux");
+});
