@@ -36,13 +36,15 @@ create index sorties_date on public.sorties (date);
 
 alter table public.sorties enable row level security;
 
--- Tout le monde lit les sorties actives ; la personne connectée lit aussi les inactives, pour les réactiver.
+-- Tout le monde lit les sorties actives ; la gérante lit aussi les inactives, pour les réactiver.
 create policy "lire" on public.sorties for select to anon, authenticated
-  using (statut = 'actif' or auth.role() = 'authenticated');
+  using (statut = 'actif' or auth.uid() = '1aa73a0a-595a-4a09-9305-ee2209d284ee');
 
--- Seule une personne connectée modifie, et seulement le statut et la correction.
--- Les inscriptions sont fermées (Authentication > Sign In / Providers) : la seule personne connectée possible est la gérante.
-create policy "corriger" on public.sorties for update to authenticated using (true) with check (true);
+-- Seule la gérante modifie, et seulement le statut et la correction. Son identifiant de compte, pas son e-mail
+-- (le dépôt est public). Les inscriptions sont aussi fermées (Authentication > Sign In / Providers).
+create policy "corriger" on public.sorties for update to authenticated
+  using (auth.uid() = '1aa73a0a-595a-4a09-9305-ee2209d284ee')
+  with check (auth.uid() = '1aa73a0a-595a-4a09-9305-ee2209d284ee');
 
 grant select on public.sorties to anon, authenticated;
 grant update (statut, corrige) on public.sorties to authenticated;

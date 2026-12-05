@@ -10,6 +10,13 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-27 · 2026-12-05 · Seul le compte de la gérante modifie la base
+
+- **Décision :** les règles de la base réservent la modification et la lecture des sorties masquées à un compte précis (son identifiant), plus à « toute personne connectée ». Les inscriptions restent fermées.
+- **Pourquoi :** l'essai du 2026-12-05 a montré que les inscriptions étaient encore ouvertes ; n'importe qui pouvait créer un compte et masquer des sorties. Deux protections valent mieux qu'un réglage qu'on peut rouvrir par erreur.
+- **Conséquences :** `supabase/schema.sql`, `supabase/2026-12-05-gerante.sql` (déjà appliqué). Ajouter une autre personne qui gère = ajouter son identifiant aux deux règles. Vérifié le 2026-12-05 : inscription refusée, autre compte sans effet, sorties masquées invisibles.
+- **Source :** essai de protection du 2026-12-05.
+
 ### DEC-26 · 2026-12-05 · Les sorties vivent dans une base Supabase, avec un statut actif ou inactif
 
 - **Décision :** les sorties sont rangées dans une base PostgreSQL hébergée par Supabase (offre gratuite, région Europe). Le script de la nuit y ajoute ou met à jour les sorties, retire celles que les sources ne donnent plus et celles qui sont passées ; il ne touche jamais au `statut` (`actif` ou `inactif`) ni à la correction d'âge (`corrige`). Le site lit les sorties actives. La gérante se connecte par e-mail et mot de passe ; connectée, elle corrige l'âge, masque une sortie (statut `inactif`) ou la réaffiche, pour tout le monde. Les inscriptions sont fermées : son compte, créé à la main, est le seul. `public/sorties.json` reste produit, pour la consigne de veille.
