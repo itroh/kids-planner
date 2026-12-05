@@ -1,6 +1,6 @@
 # kids-planner : les sorties pour enfants autour de Nantes
 
-**Le site : [kids-planner.pages.dev](https://kids-planner.pages.dev/)**, réservé aux personnes invitées (code reçu par e-mail).
+**Le site : [kids-planner-3xa.pages.dev](https://kids-planner-3xa.pages.dev/)**, réservé aux personnes invitées (code reçu par e-mail).
 
 Un mercredi, un samedi ou un jour de vacances, un parent se demande « on fait quoi aujourd'hui ? ». kids-planner montre sur une liste et une carte les sorties pour les enfants de 3 à 9 ans, aujourd'hui, demain et après-demain, à Nantes et jusqu'à une heure de route : lectures en médiathèque, ateliers au musée, spectacles, marchés de Noël.
 

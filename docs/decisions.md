@@ -12,7 +12,7 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ### DEC-29 · 2026-12-05 · Le site passe sur Cloudflare Pages, réservé aux personnes invitées
 
-- **Décision :** le site est publié sur Cloudflare Pages (`kids-planner.pages.dev`) et protégé par Cloudflare Access : avant toute page, il faut saisir un code reçu par e-mail, et seules les adresses de la liste sont acceptées. GitHub Pages est arrêté.
+- **Décision :** le site est publié sur Cloudflare Pages (`kids-planner-3xa.pages.dev`) et protégé par Cloudflare Access : avant toute page, il faut saisir un code reçu par e-mail, et seules les adresses de la liste sont acceptées. GitHub Pages est arrêté.
 - **Pourquoi :** GitHub Pages est public pour quiconque a le lien ; la balise `noindex` empêche seulement le référencement. Access protège toutes les pages et tous les fichiers (dont `sorties.json`) sans changer le code de l'appli, et reste gratuit jusqu'à 50 personnes. Netlify demande un abonnement pour un mot de passe ; une connexion Supabase aurait laissé la page et `sorties.json` publics.
 - **Conséquences :** `.github/workflows/site.yml` (`wrangler pages deploy`, secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`), `AGENTS.md`, `README.md`. Le workflow crée le projet Pages à son premier passage. Réglages hors dépôt : le jeton, l'application Access et sa liste d'e-mails (ajouter un parent = ajouter son adresse). Limites acceptées : le dépôt reste public, et la base Supabase répond toujours en lecture aux sorties actives avec la clé publique, qui est dans le dépôt. Ce sont des sorties publiques, sans données personnelles. Remplace DEC-21.
 - **Source :** demande du 2026-12-05.
