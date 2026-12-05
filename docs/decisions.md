@@ -10,6 +10,15 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-29 · 2026-12-05 · Le site passe sur Cloudflare Pages, réservé aux personnes invitées
+
+- **Décision :** le site est publié sur Cloudflare Pages (`kids-planner.pages.dev`) et protégé par Cloudflare Access : avant toute page, il faut saisir un code reçu par e-mail, et seules les adresses de la liste sont acceptées. GitHub Pages est arrêté.
+- **Pourquoi :** GitHub Pages est public pour quiconque a le lien ; la balise `noindex` empêche seulement le référencement. Access protège toutes les pages et tous les fichiers (dont `sorties.json`) sans changer le code de l'appli, et reste gratuit jusqu'à 50 personnes. Netlify demande un abonnement pour un mot de passe ; une connexion Supabase aurait laissé la page et `sorties.json` publics.
+- **Conséquences :** `.github/workflows/site.yml` (`wrangler pages deploy`, secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`), `AGENTS.md`, `README.md`. Le workflow crée le projet Pages à son premier passage. Réglages hors dépôt : le jeton, l'application Access et sa liste d'e-mails (ajouter un parent = ajouter son adresse). Limites acceptées : le dépôt reste public, et la base Supabase répond toujours en lecture aux sorties actives avec la clé publique, qui est dans le dépôt. Ce sont des sorties publiques, sans données personnelles. Remplace DEC-21.
+- **Source :** demande du 2026-12-05.
+
+---
+
 ### DEC-28 · 2026-12-05 · Ajouter des sorties en envoyant des captures, publiées sans validation
 
 - **Décision :** connectée, la gérante envoie une ou plusieurs captures depuis « Ajouter des sorties ». Elles vont dans un stockage Supabase privé ; chaque envoi ajoute une ligne à la table `envois`, dont un webhook lance la tâche planifiée « kids-planner · captures ». La tâche lit les images avec un compte robot (lecture et suppression des captures, rien sur les sorties), vérifie chez l'organisateur, ajoute les sorties à `donnees/sorties-ajoutees.json` avec un id fixe et **pousse sur `main` sans pull request**. Chaque capture reçoit un état (publiée, publiée à revoir, écartée, illisible) et un motif, que la gérante voit dans « Mes envois ». Une sortie à revoir est publiée pour tous, mais seule la gérante voit l'étiquette « À revoir » ; « C'est bon » la lève.
@@ -61,7 +70,7 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 - **Conséquences :** `docs/now.md`. Les captures vont dans `releve-stories/`, ignoré par git : elles appartiennent à leurs auteurs et le dépôt est public (DEC-21).
 - **Source :** choix produit, sur la mesure du 2026-12-04.
 
-### DEC-21 · 2026-12-04 · Hébergé sur GitHub Pages, pour un usage personnel d'abord
+### DEC-21 · 2026-12-04 · Hébergé sur GitHub Pages, pour un usage personnel d'abord · *remplacée par DEC-29*
 
 - **Décision :** le dépôt devient public et le site est publié par GitHub Pages, via une action GitHub qui tourne à chaque push et chaque nuit vers 3 h. Remplace « Cloudflare Pages ou Netlify » de DEC-16.
 - **Pourquoi :** dans un premier temps, l'usage est personnel. GitHub Pages est gratuit pour un dépôt public et évite un compte de plus. Pour la même raison, la mesure GoatCounter et un fournisseur de fonds de carte passent à plus tard.

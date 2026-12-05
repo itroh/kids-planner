@@ -30,6 +30,7 @@ Dernière revue : 2026-12-04
 - **Actions sur la liste et Mes favoris :** étape ③ (DEC-19), faite le 2026-12-04, en test.
 - **Veille des lieux (DEC-24) :** fichier `donnees/sorties-ajoutees.json` et consigne [`docs/veille.md`](veille.md) faits le 2026-12-04 ; l'agent tourne chaque lundi à 7 h (tâche planifiée « kids-planner · veille des lieux »). Premier passage le 2026-12-04 : 8 sorties, fusionnées. Restent illisibles depuis le cloud : Stereolux, Muséum, musée Jules Verne (certificat) ; programme Katorza à trouver. À juger après 3 semaines : combien de sorties ajoutées, combien de pull requests refusées.
 - **Ajout de sorties par capture (DEC-28) :** code fait le 2026-12-05 ; reste la mise en place côté Supabase et cloud, puis un essai de bout en bout. À juger après 3 semaines : nombre de captures, part publiée sans revue, part illisible (au-delà d'une sur trois à revoir, la lecture ne fait pas gagner de temps).
+- **Accès réservé (DEC-29) :** workflow passé sur Cloudflare Pages le 2026-12-05 ; reste les réglages Cloudflare (jeton, Access), puis l'arrêt de GitHub Pages.
 - **Test du prototype avec 3 parents (H3) :** ils ouvrent une fiche en moins de 2 minutes ? Reprendre la liste « À tester » de [`docs/parcours.md`](parcours.md). Effort S.
 
 ## Plus tard, ou à trancher
@@ -42,7 +43,6 @@ Dernière revue : 2026-12-04
 - Un fournisseur de fonds de carte à la place des tuiles OpenStreetMap, quand le trafic dépassera l'usage personnel.
 - Des comptes, pour retrouver ses favoris sur tous ses appareils.
 - L'accès PMR et poussette, si les sources le renseignent.
-- Héberger ailleurs avec une protection par mot de passe (par ex. Cloudflare Pages + Access, ou Netlify) : GitHub Pages est public pour quiconque a le lien, la balise `noindex` empêche seulement le référencement.
 - Un vrai nom pour le produit.
 
 ## Questions ouvertes
