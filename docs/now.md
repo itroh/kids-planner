@@ -42,6 +42,7 @@ Dernière revue : 2026-12-04
 - Un fournisseur de fonds de carte à la place des tuiles OpenStreetMap, quand le trafic dépassera l'usage personnel.
 - Des comptes, pour retrouver ses favoris sur tous ses appareils.
 - L'accès PMR et poussette, si les sources le renseignent.
+- Héberger ailleurs avec une protection par mot de passe (par ex. Cloudflare Pages + Access, ou Netlify) : GitHub Pages est public pour quiconque a le lien, la balise `noindex` empêche seulement le référencement.
 - Un vrai nom pour le produit.
 
 ## Questions ouvertes
