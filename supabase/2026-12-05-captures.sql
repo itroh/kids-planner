@@ -1,5 +1,5 @@
 -- Captures envoyées depuis l'appli (DEC-28). À coller une fois dans Supabase > SQL Editor,
--- APRÈS avoir créé le compte robot (Authentication > Users > Add user) et remplacé ROBOT_UID par son identifiant (partout, 5 fois).
+-- APRÈS avoir créé le compte robot (Authentication > Users > Add user) et remplacé  713c2a3e-e26d-4296-9d87-8989212f468b par son identifiant (partout, 5 fois).
 -- Gérante : 1aa73a0a-595a-4a09-9305-ee2209d284ee. Robot : la tâche planifiée qui lit les captures ; elle ne touche jamais aux sorties.
 
 -- Le stockage des images, privé.
@@ -9,9 +9,9 @@ create policy "captures : la gérante" on storage.objects for all to authenticat
   using (bucket_id = 'captures' and auth.uid() = '1aa73a0a-595a-4a09-9305-ee2209d284ee')
   with check (bucket_id = 'captures' and auth.uid() = '1aa73a0a-595a-4a09-9305-ee2209d284ee');
 create policy "captures : le robot lit" on storage.objects for select to authenticated
-  using (bucket_id = 'captures' and auth.uid() = 'ROBOT_UID');
+  using (bucket_id = 'captures' and auth.uid() = ' 713c2a3e-e26d-4296-9d87-8989212f468b');
 create policy "captures : le robot supprime" on storage.objects for delete to authenticated
-  using (bucket_id = 'captures' and auth.uid() = 'ROBOT_UID');
+  using (bucket_id = 'captures' and auth.uid() = ' 713c2a3e-e26d-4296-9d87-8989212f468b');
 
 -- Une ligne par capture : ce que la tâche en a fait.
 create table public.captures (
@@ -27,9 +27,9 @@ alter table public.captures enable row level security;
 create policy "gérante" on public.captures for all to authenticated
   using (auth.uid() = '1aa73a0a-595a-4a09-9305-ee2209d284ee')
   with check (auth.uid() = '1aa73a0a-595a-4a09-9305-ee2209d284ee');
-create policy "robot lit" on public.captures for select to authenticated using (auth.uid() = 'ROBOT_UID');
+create policy "robot lit" on public.captures for select to authenticated using (auth.uid() = ' 713c2a3e-e26d-4296-9d87-8989212f468b');
 create policy "robot note" on public.captures for update to authenticated
-  using (auth.uid() = 'ROBOT_UID') with check (auth.uid() = 'ROBOT_UID');
+  using (auth.uid() = ' 713c2a3e-e26d-4296-9d87-8989212f468b') with check (auth.uid() = ' 713c2a3e-e26d-4296-9d87-8989212f468b');
 grant select, insert, update, delete on public.captures to authenticated;
 
 -- Une ligne par envoi : son ajout lance la tâche (webhook « lancer la tâche », réglé dans Database > Webhooks).
