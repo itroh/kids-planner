@@ -10,6 +10,20 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-26 · 2026-12-05 · Les sorties vivent dans une base Supabase, avec un statut actif ou inactif
+
+- **Décision :** les sorties sont rangées dans une base PostgreSQL hébergée par Supabase (offre gratuite, région Europe). Le script de la nuit y ajoute ou met à jour les sorties, retire celles que les sources ne donnent plus et celles qui sont passées ; il ne touche jamais au `statut` (`actif` ou `inactif`) ni à la correction d'âge (`corrige`). Le site lit les sorties actives. La gérante se connecte par e-mail et mot de passe ; connectée, elle corrige l'âge, masque une sortie (statut `inactif`) ou la réaffiche, pour tout le monde. Les inscriptions sont fermées : son compte, créé à la main, est le seul. `public/sorties.json` reste produit, pour la consigne de veille.
+- **Pourquoi :** les corrections doivent valoir sur tous les appareils et survivre au passage de la nuit. Supabase s'appelle depuis le navigateur, sans serveur à écrire. Le dépôt est public : aucune adresse e-mail dans le code, c'est la fermeture des inscriptions qui réserve l'écriture.
+- **Conséquences :** remplace DEC-16 sur le point « sans base » et remplace DEC-25 (stockage local). `supabase/schema.sql` (table, règles d'accès), `src/lib/base.ts`, `src/lib/corrections.ts`, `scripts/sorties.ts` (`rangerDansLaBase`), `src/App.svelte` (connexion, `#/masquees`), `.github/workflows/site.yml` (secret `SUPABASE_SECRET_KEY`). Si Supabase est indisponible, la liste ne se charge pas.
+- **Source :** demande du 2026-12-05.
+
+### DEC-25 · 2026-12-05 · Corriger l'âge ou masquer une sortie, sur l'appareil · *remplacée par DEC-26*
+
+- **Décision :** sur chaque sortie, un pictogramme « Modifier ou signaler » ouvre l'âge minimum et l'âge maximum (modifiables, « non précisé » possible) et un bouton « Ne convient pas : masquer ». Les corrections vivent dans le stockage local, comme les favoris, et s'appliquent aussitôt à la liste, aux filtres et à la carte.
+- **Pourquoi :** une seule utilisatrice pour l'instant, qui veut corriger à la volée. Pas de serveur (DEC-16), donc pas d'envoi.
+- **Conséquences :** `src/lib/corrections.ts` (testé), `src/SortieResume.svelte`, `src/App.svelte`, `src/textes.ts`. Les corrections ne passent pas d'un appareil à l'autre ; aucun moyen encore de réafficher une sortie masquée. Quand d'autres parents viendront, remonter les corrections dans `donnees/` (piste « Signaler » de `docs/now.md`).
+- **Source :** demande du 2026-12-05.
+
 ### DEC-24 · 2026-12-04 · Veille des lieux par un agent chaque semaine, validée par une personne
 
 - **Décision :** les lieux qu'aucune source ouverte ne couvre (Théâtre 100 Noms, Stereolux, Muséum, musée Jules Verne, Machines de l'île, ciné-goûters) sont lus chaque lundi par un agent planifié. Il ajoute leurs sorties pour enfants dans `donnees/sorties-ajoutees.json` et ouvre une pull request ; une personne valide. Le script de la nuit fusionne ce fichier avec les deux sources (source « ajout »).

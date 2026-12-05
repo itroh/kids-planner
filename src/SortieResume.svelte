@@ -1,15 +1,20 @@
 <script lang="ts">
   import PourQui from "./PourQui.svelte";
   import { age, distance, horaire, type SortieAffichee } from "./lib/affichage.ts";
+  import type { Correction } from "./lib/corrections.ts";
   import { textes } from "./textes.ts";
 
   let {
-    s, aujourdhui, heure, ages, choisie, favori, basculerFavori,
+    s, aujourdhui, heure, ages, choisie, favori, basculerFavori, corriger,
   }: {
     s: SortieAffichee; aujourdhui: string; heure: string; ages: number[]; choisie: boolean; favori: boolean; basculerFavori: () => void;
+    corriger?: (c: Correction) => void; // seulement quand la gérante est connectée
   } = $props();
 
   let copie = $state(false);
+  let edition = $state(false);
+  const AGES_POSSIBLES = Array.from({ length: 13 }, (_, i) => i);
+  const versAge = (v: string) => (v === "" ? null : Number(v));
 
   const lien = $derived(
     s.lienOrganisateur ? { href: s.lienOrganisateur, texte: textes.voirOrganisateur }
@@ -55,6 +60,11 @@
       <button onclick={partager} aria-label={textes.partager} title={textes.partager}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" /></svg>
       </button>
+      {#if corriger}
+      <button onclick={() => (edition = !edition)} aria-expanded={edition} aria-label={textes.modifier} title={textes.modifier}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></svg>
+      </button>
+      {/if}
       <button
         onclick={basculerFavori}
         aria-pressed={favori}
@@ -66,6 +76,26 @@
     </span>
   </div>
   {#if copie}<p class="discret" role="status">{textes.lienCopie}</p>{/if}
+  {#if edition && corriger}
+    <div class="edition">
+      <label>
+        {textes.ageMinimum}
+        <select value={s.ageMin ?? ""} onchange={(e) => corriger({ ageMin: versAge(e.currentTarget.value) })}>
+          <option value="">{textes.nonPrecise}</option>
+          {#each AGES_POSSIBLES as a (a)}<option value={a}>{textes.ageEnfant(a)}</option>{/each}
+        </select>
+      </label>
+      <label>
+        {textes.ageMaximum}
+        <select value={s.ageMax ?? ""} onchange={(e) => corriger({ ageMax: versAge(e.currentTarget.value) })}>
+          <option value="">{textes.nonPrecise}</option>
+          {#each AGES_POSSIBLES as a (a)}<option value={a}>{textes.ageEnfant(a)}</option>{/each}
+        </select>
+      </label>
+      <button class="secondaire" onclick={() => corriger({ masquee: true })}>{textes.masquer}</button>
+      <button class="secondaire" onclick={() => (edition = false)}>{textes.fermer}</button>
+    </div>
+  {/if}
 </article>
 
 <style>
@@ -191,5 +221,34 @@
   .discret {
     margin: 0;
     color: #4a5f57;
+  }
+  .edition {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: end;
+  }
+  .edition label {
+    display: grid;
+    gap: 4px;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+  .edition select,
+  .secondaire {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 2px solid #0f4c3a;
+    background: #fff;
+    color: #0f4c3a;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .edition select:focus-visible,
+  .secondaire:focus-visible {
+    outline: 3px solid #ff8fb8;
+    outline-offset: 2px;
   }
 </style>

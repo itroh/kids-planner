@@ -1,9 +1,11 @@
-// Récupère les sorties des deux sources ouvertes et produit public/sorties.json.
+// Récupère les sorties des deux sources ouvertes, produit public/sorties.json et, avec la clé secrète, les range dans la base (DEC-26).
 // Les règles appliquées ici viennent de docs/decisions.md (DEC-07, DEC-09, DEC-13, DEC-14, DEC-15)
 // et les sources sont décrites dans docs/spike-donnees.md.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createClient } from "@supabase/supabase-js";
 import { NANTES, distanceKm } from "../src/lib/geo.ts";
+import { SUPABASE_URL } from "../src/lib/base.ts";
 
 export type Pilule = "Spectacles" | "Ateliers et jeux" | "Histoires" | "Expos et visites" | "Fêtes et marchés";
 
@@ -388,10 +390,27 @@ async function main() {
   );
 
   console.log(`${uniques.length} sorties écrites dans public/sorties.json`);
+  if (process.env.SUPABASE_SECRET_KEY) await rangerDansLaBase(uniques, jours[0]!);
+  else console.log("Pas de SUPABASE_SECRET_KEY : la base n'est pas mise à jour.");
   for (const j of jours) {
     const du = uniques.filter((s) => s.date === j);
     console.log(`  ${j} : ${du.filter((s) => s.source === "metropole").length} métropole, ${du.filter((s) => s.source === "region").length} région, ${du.filter((s) => s.source === "ajout").length} ajoutées`);
   }
+}
+
+/** Ajoute ou met à jour les sorties sans toucher au statut ni à la correction, puis retire celles que les sources ne donnent plus. */
+async function rangerDansLaBase(sorties: Sortie[], aujourdhui: string) {
+  const base = createClient(SUPABASE_URL, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
+  const vuLe = new Date().toISOString();
+  for (let i = 0; i < sorties.length; i += 500) {
+    const { error } = await base.from("sorties").upsert(sorties.slice(i, i + 500).map((s) => ({ ...s, vuLe })));
+    if (error) throw new Error(`Base : envoi refusé (${error.message})`);
+  }
+  // Une sortie à venir absente de ce passage a été retirée par sa source ; une sortie passée ne sert plus (les favoris gardent leur copie).
+  const retirees = await base.from("sorties").delete().gte("date", aujourdhui).lt("vuLe", vuLe);
+  const passees = await base.from("sorties").delete().lt("date", aujourdhui);
+  if (retirees.error || passees.error) throw new Error(`Base : nettoyage refusé (${(retirees.error ?? passees.error)!.message})`);
+  console.log(`${sorties.length} sorties rangées dans la base`);
 }
 
 if (import.meta.main) {

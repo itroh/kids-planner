@@ -30,17 +30,17 @@ Un site web, mobile d'abord, qui montre en un seul endroit les sorties adaptées
 
 ## Stack et commandes
 
-Site statique, sans serveur ni base (DEC-16) :
-- **Données :** un script TypeScript, lancé chaque nuit vers 3 h par GitHub Actions, lit l'agenda de Nantes Métropole et la base régionale, applique les règles (3-9 ans, avant 20 h, catégories, 5 pilules) et produit `sorties.json`. Les sources sont décrites dans [`docs/spike-donnees.md`](docs/spike-donnees.md).
-- **Site :** Vite + Svelte en TypeScript ; carte Leaflet + OpenStreetMap ; favoris en stockage local.
+Site statique, sans serveur ; les sorties vivent dans une base Supabase (DEC-16, DEC-26) :
+- **Données :** un script TypeScript, lancé chaque nuit vers 3 h par GitHub Actions, lit l'agenda de Nantes Métropole et la base régionale, applique les règles (3-9 ans, avant 20 h, catégories, 5 pilules), produit `sorties.json` et range les sorties dans la base (avec le secret `SUPABASE_SECRET_KEY`). Les sources sont décrites dans [`docs/spike-donnees.md`](docs/spike-donnees.md).
+- **Site :** Vite + Svelte en TypeScript ; lit la base Supabase ; carte Leaflet + OpenStreetMap ; favoris en stockage local. La gérante se connecte (« Gérer les sorties ») pour corriger l'âge et masquer une sortie.
 - **Hébergement :** GitHub Pages (DEC-21). `.github/workflows/site.yml` vérifie, récupère les sorties, construit et publie à chaque push sur `main` et chaque nuit vers 3 h. **Mesure :** GoatCounter, plus tard.
 
 Node.js 24 ou plus.
 
 ```bash
 npm install          # installer les dépendances
-npm run sorties      # récupérer les sorties dans public/sorties.json (non versionné)
-npm run dev          # lancer le site en local (http://localhost:5173), après npm run sorties
+npm run sorties      # récupérer les sorties dans public/sorties.json (non versionné) ; avec SUPABASE_SECRET_KEY dans .env, aussi dans la base
+npm run dev          # lancer le site en local (http://localhost:5173) ; il lit la base
 npm run build        # construire le site dans dist/
 npm run check        # vérifier : types (svelte-check) et tests
 ```
@@ -53,10 +53,11 @@ npm run check        # vérifier : types (svelte-check) et tests
 |---|---|
 | Les règles de tri des sorties (âges, 20 h, catégories, pilules) et la lecture des deux sources | `scripts/sorties.ts`, la seule source ; tests dans `scripts/sorties.test.ts` |
 | Les sorties ajoutées par la veille ou à la main | `donnees/sorties-ajoutees.json`, vérifié par `erreurAjout` (`scripts/sorties.ts`) et par un test |
-| Les sorties prêtes à afficher | `public/sorties.json`, produit par le script, jamais édité à la main |
+| Les sorties prêtes à afficher | la table `sorties` de Supabase (schéma et règles d'accès : `supabase/schema.sql`), remplie par le script ; `public/sorties.json` en copie pour la veille, jamais édité à la main |
 | Ce que l'écran montre d'une sortie (jours, horaires, âge, distance, tri) | `src/lib/affichage.ts`, testé dans `src/lib/affichage.test.ts` |
-| Les écrans | `src/App.svelte` (liste ; `#/favoris` ; `#/sortie/<id>` ouvre la liste sur une sortie), `src/SortieResume.svelte` (une sortie et ses actions), `src/Carte.svelte`, `src/MesFavoris.svelte`, `src/PourQui.svelte` |
+| Les écrans | `src/App.svelte` (liste ; `#/favoris` ; `#/masquees` ; `#/sortie/<id>` ouvre la liste sur une sortie), `src/SortieResume.svelte` (une sortie et ses actions), `src/Carte.svelte`, `src/MesFavoris.svelte`, `src/PourQui.svelte` |
 | Les favoris (stockage local) | `src/lib/favoris.ts`, testé dans `src/lib/favoris.test.ts` |
+| Les corrections d'âge et le statut actif / inactif (DEC-26) | colonnes `corrige` et `statut` de la base ; `src/lib/corrections.ts`, testé dans `src/lib/corrections.test.ts` ; connexion dans `src/lib/base.ts` |
 | Les textes de l'interface | `src/textes.ts` |
 
 ## Conventions non négociables
