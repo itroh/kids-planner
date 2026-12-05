@@ -293,10 +293,12 @@ export function depuisRegion(r: any, jours: string[]): Sortie[] {
 const PILULES_VALIDES: (Pilule | null)[] = ["Spectacles", "Ateliers et jeux", "Histoires", "Expos et visites", "Fêtes et marchés", null];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const HEURE = /^\d{2}:\d{2}$/;
+const ID_AJOUT = /^[a-z0-9-]+$/;
 
 /** Ce qui ne va pas dans une sortie ajoutée, ou null si elle est complète. Le fichier est écrit par un agent : on vérifie tout. */
 export function erreurAjout(a: any): string | null {
   if (!texte(a?.titre)) return "titre manquant";
+  if (a.id != null && (typeof a.id !== "string" || !ID_AJOUT.test(a.id))) return "id en minuscules, chiffres et tirets attendu";
   if (typeof a.date !== "string" || !DATE.test(a.date)) return "date au format AAAA-MM-JJ attendue";
   for (const h of ["debut", "fin"]) if (a[h] != null && !HEURE.test(a[h])) return `${h} au format HH:MM attendu`;
   if (typeof a.lat !== "number" || typeof a.lon !== "number") return "lat et lon (nombres) attendus";
@@ -313,7 +315,8 @@ export function depuisAjout(a: any, jours: string[]): Sortie | null {
   const ageMax = a.ageMax ?? null;
   if (!convientAuxAges(ageMin, ageMax) || !commenceAvant20h(a.debut ?? null)) return null;
   return {
-    id: `a-${normaliser(a.titre)}-${a.date}-${a.debut ?? ""}`,
+    // Un id fixe (ajouts par capture, DEC-28) survit à une correction du titre ou de l'heure.
+    id: a.id ? `a-${a.id}` : `a-${normaliser(a.titre)}-${a.date}-${a.debut ?? ""}`,
     source: "ajout",
     titre: texte(a.titre)!,
     description: texte(a.description),

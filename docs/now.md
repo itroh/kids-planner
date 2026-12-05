@@ -13,7 +13,8 @@ Dernière revue : 2026-12-04
 - [ ] Trouver 5 parents d'enfants de 3 à 9 ans (école, crèche) pour les entretiens H1.
 - [ ] Installer Node.js sur ton poste (nécessaire pour lancer le projet en local).
 
-- [ ] Relevé des stories, du 5 au 11 décembre : chaque fois qu'une story montre une sortie pour enfants, fais une capture et range-la dans un album « kids-planner ». Le 12, copie l'album dans le dossier `releve-stories/` du projet (DEC-22).
+- [ ] Relevé des stories, du 5 au 11 décembre : chaque fois qu'une story montre une sortie pour enfants, fais une capture et envoie-la depuis « Ajouter des sorties » (DEC-28). Le 12, l'agent compte dans la table `captures` (DEC-22).
+- [ ] Mettre en place l'ajout par capture (DEC-28) : coller `supabase/2026-12-05-captures.sql`, créer le compte robot, le webhook et les réglages de l'environnement cloud (étapes données en session le 2026-12-05).
 
 ## Maintenant
 
@@ -28,7 +29,7 @@ Dernière revue : 2026-12-04
 - **Premier écran, liste + carte, avec de vraies données :** étape ① et pilules de jour faites le 2026-12-04, en test. Filtres d'âge et de type, mention « pour qui » et état « rien trouvé » faits le 2026-12-04, en test. L'étape ② est complète pour la V1 (le changement de lieu est sorti, DEC-18).
 - **Actions sur la liste et Mes favoris :** étape ③ (DEC-19), faite le 2026-12-04, en test.
 - **Veille des lieux (DEC-24) :** fichier `donnees/sorties-ajoutees.json` et consigne [`docs/veille.md`](veille.md) faits le 2026-12-04 ; l'agent tourne chaque lundi à 7 h (tâche planifiée « kids-planner · veille des lieux »). Premier passage le 2026-12-04 : 8 sorties, fusionnées. Restent illisibles depuis le cloud : Stereolux, Muséum, musée Jules Verne (certificat) ; programme Katorza à trouver. À juger après 3 semaines : combien de sorties ajoutées, combien de pull requests refusées.
-- **Ajout de sorties à la main :** le fichier existe (DEC-24) ; reste un moyen simple de le remplir depuis le téléphone, pour les sorties repérées sur les réseaux sociaux. Effort S à M.
+- **Ajout de sorties par capture (DEC-28) :** code fait le 2026-12-05 ; reste la mise en place côté Supabase et cloud, puis un essai de bout en bout. À juger après 3 semaines : nombre de captures, part publiée sans revue, part illisible (au-delà d'une sur trois à revoir, la lecture ne fait pas gagner de temps).
 - **Test du prototype avec 3 parents (H3) :** ils ouvrent une fiche en moins de 2 minutes ? Reprendre la liste « À tester » de [`docs/parcours.md`](parcours.md). Effort S.
 
 ## Plus tard, ou à trancher

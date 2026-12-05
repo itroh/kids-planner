@@ -63,6 +63,7 @@ Construits sur le premier écran (`src/`). Le focus clavier est toujours un cont
 - **Carte** (`Carte.svelte`) : environ un tiers de l'écran (180 à 360 px), coins de 14 px, des ronds verts cerclés de blanc pour les sorties. Toucher un rond fait défiler jusqu'à la sortie.
 
 - **Puce de filtre** (âges de 3 à 9 ans, 5 types) : sur fond blanc, sous l'en-tête ; pilule à contour vert de 2 px, 44 px de haut ; choisie, fond vert et texte blanc. Une rangée par filtre, qui défile à l'horizontale.
+- **Étiquette « À revoir »** (vue de la gérante seule, DEC-28) : une étiquette comme les autres, filet en pointillés et texte gras, sans couleur nouvelle ; le motif suit en petit.
 - **Pour qui** : avec au moins deux âges choisis, une ligne « 6 ans ✓ · 3 ans ✗ » sous les étiquettes, avec des icônes dessinées (pas d'emoji). Oui : vert et gras ; non : gris, normal. L'âge est toujours écrit.
 - **Rien trouvé** : la phrase, puis « Voir demain » (bouton plein) et « Tout voir » (bouton à contour).
 

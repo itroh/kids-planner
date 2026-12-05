@@ -50,3 +50,6 @@ grant select on public.sorties to anon, authenticated;
 grant update (statut, corrige) on public.sorties to authenticated;
 -- Le script de la nuit écrit avec la clé secrète : elle passe outre ces règles, mais il lui faut les droits sur la table.
 grant all on public.sorties to service_role;
+
+-- Captures envoyées depuis l'appli (DEC-28) : stockage « captures », tables captures et envois,
+-- règles de la gérante et du compte robot. Le détail est dans supabase/2026-12-05-captures.sql.

@@ -5,10 +5,11 @@
   import { textes } from "./textes.ts";
 
   let {
-    s, aujourdhui, heure, ages, choisie, favori, basculerFavori, corriger,
+    s, aujourdhui, heure, ages, choisie, favori, basculerFavori, corriger, aRevoir,
   }: {
     s: SortieAffichee; aujourdhui: string; heure: string; ages: number[]; choisie: boolean; favori: boolean; basculerFavori: () => void;
     corriger?: (c: Correction) => void; // seulement quand la gérante est connectée
+    aRevoir?: string; // le motif, quand une capture a été publiée avec un doute (DEC-28) ; vu seulement par la gérante
   } = $props();
 
   let copie = $state(false);
@@ -47,7 +48,9 @@
     {#if s.gratuit}<li class="gratuit">{textes.gratuit}</li>{/if}
     {#if s.reservation}<li>{textes.reservation}</li>{/if}
     {#if s.complet}<li class="complet">{textes.complet}</li>{/if}
+    {#if aRevoir !== undefined}<li class="a-revoir"><a href="#/envois">{textes.aRevoir}</a></li>{/if}
   </ul>
+  {#if aRevoir}<p class="discret">{aRevoir}</p>{/if}
   <PourQui {s} {ages} />
   {#if s.description}<p class="description">{s.description}</p>{/if}
 
@@ -150,6 +153,13 @@
     border-color: #ff8fb8;
     color: #2a0d18;
     font-weight: 700;
+  }
+  .etiquettes .a-revoir {
+    border-style: dashed;
+    font-weight: 700;
+  }
+  .etiquettes .a-revoir a {
+    color: inherit;
   }
   .etiquettes .complet {
     background: #0f2a22;

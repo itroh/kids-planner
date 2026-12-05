@@ -2,11 +2,13 @@
   import type { Sortie } from "../scripts/sorties.ts";
   import { tick } from "svelte";
   import Carte from "./Carte.svelte";
+  import MesEnvois from "./MesEnvois.svelte";
   import MesFavoris from "./MesFavoris.svelte";
   import SortieResume from "./SortieResume.svelte";
   import * as favorisStockes from "./lib/favoris.ts";
   import { createClient } from "@supabase/supabase-js";
   import { SUPABASE_CLE_PUBLIQUE, SUPABASE_URL } from "./lib/base.ts";
+  import { motifsARevoir, type Capture } from "./lib/captures.ts";
   import { appliquer, type Correction, type SortieEnBase } from "./lib/corrections.ts";
   import { dateLongue, filtrer, heureDeParis, sortiesDuJour, troisJours } from "./lib/affichage.ts";
   import { NANTES, type Point } from "./lib/geo.ts";
@@ -33,12 +35,27 @@
   let motDePasse = $state("");
   let erreurConnexion = $state<string | null>(null);
   let enConnexion = $state(false);
-  base.auth.getSession().then(({ data }) => (connectee = !!data.session));
+  let captures = $state<Capture[]>([]);
+  base.auth.getSession().then(({ data }) => {
+    connectee = !!data.session;
+    if (connectee) chargerCaptures();
+  });
   base.auth.onAuthStateChange((_, session) => {
     const avant = connectee;
     connectee = !!session;
-    if (avant !== connectee) charger(); // les sorties masquées ne se lisent que connectée
+    if (avant !== connectee) {
+      charger(); // les sorties masquées ne se lisent que connectée
+      chargerCaptures();
+    }
   });
+
+  // DEC-28 : les captures envoyées et ce que la tâche en a fait ; réservées à la gérante.
+  async function chargerCaptures() {
+    if (!connectee) return void (captures = []);
+    const { data } = await base.from("captures").select("*").order("envoyeeLe", { ascending: false }).limit(100);
+    captures = (data ?? []) as Capture[];
+  }
+  const aRevoir = $derived(motifsARevoir(captures));
 
   async function connecter(e: SubmitEvent) {
     e.preventDefault();
@@ -71,7 +88,7 @@
     route = location.hash;
     requestAnimationFrame(() => scrollTo(0, ecran === "liste" ? scrollListe : 0));
   });
-  const ecran = $derived(route === "#/favoris" ? "favoris" : route === "#/masquees" ? "masquees" : "liste");
+  const ecran = $derived(route === "#/favoris" ? "favoris" : route === "#/masquees" ? "masquees" : route === "#/envois" ? "envois" : "liste");
 
   $effect(() => {
     if (!route.startsWith("#/sortie/") || sorties === null) return;
@@ -125,6 +142,7 @@
 <header>
   <div class="barre">
     {#if connectee}
+      <a href="#/envois">{textes.lienAjouter(aRevoir.size)}</a>
       <a href="#/masquees">{textes.sortiesMasquees} ({masquees.length})</a>
       <button class="lien" onclick={() => base.auth.signOut()}>{textes.deconnecter}</button>
     {:else}
@@ -152,6 +170,10 @@
 {#if ecran === "favoris"}
   <main>
     <MesFavoris {favoris} aujourdhui={jours[0]!} {heure} retirer={basculerFavori} />
+  </main>
+{:else if ecran === "envois" && connectee}
+  <main>
+    <MesEnvois {base} {captures} recharger={chargerCaptures} />
   </main>
 {:else if ecran === "masquees"}
   <main>
@@ -218,6 +240,7 @@
             favori={favoris.some((f) => f.id === s.id)}
             basculerFavori={() => basculerFavori(s)}
             corriger={connectee ? (c) => corriger(s.id, c) : undefined}
+            aRevoir={aRevoir.get(s.id)}
           /></li>
       {/each}
     </ol>

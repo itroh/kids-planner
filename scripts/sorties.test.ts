@@ -137,6 +137,7 @@ test("ajouts : une sortie complète passe, avec son lien vers l'organisateur", (
   assert.equal(s.source, "ajout");
   assert.equal(s.lienOrganisateur, "https://theatre100noms.com/");
   assert.equal(depuisAjout(ajout, ["2026-12-13"]), null); // hors des jours couverts
+  assert.equal(depuisAjout({ ...ajout, id: "c-3f2a9b1c-1" }, ["2026-12-12"])!.id, "a-c-3f2a9b1c-1"); // DEC-28
 });
 
 test("ajouts : on refuse ce qui est incomplet ou hors règles", () => {
@@ -144,6 +145,7 @@ test("ajouts : on refuse ce qui est incomplet ou hors règles", () => {
   assert.match(erreurAjout({ ...ajout, date: "12/12/2026" })!, /date/);
   assert.match(erreurAjout({ ...ajout, lat: 48.85, lon: 2.35 })!, /km/);
   assert.match(erreurAjout({ ...ajout, pilule: "Concerts" })!, /pilule/);
+  assert.match(erreurAjout({ ...ajout, id: "Avec Espace" })!, /id/);
   assert.equal(depuisAjout({ ...ajout, ageMin: 12 }, ["2026-12-12"]), null); // DEC-07
   assert.equal(depuisAjout({ ...ajout, debut: "20:30" }, ["2026-12-12"]), null); // DEC-13
 });
@@ -153,4 +155,6 @@ test("ajouts : le fichier du dépôt est valide", async () => {
   const ajouts = JSON.parse(await readFile("donnees/sorties-ajoutees.json", "utf8"));
   assert.ok(Array.isArray(ajouts));
   for (const a of ajouts) assert.equal(erreurAjout(a), null, `${a?.titre} : ${erreurAjout(a)}`);
+  const ids = ajouts.filter((a: any) => a.id).map((a: any) => a.id);
+  assert.equal(new Set(ids).size, ids.length, "deux ajouts ont le même id");
 });

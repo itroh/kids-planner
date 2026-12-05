@@ -32,7 +32,7 @@ Un site web, mobile d'abord, qui montre en un seul endroit les sorties adaptées
 
 Site statique, sans serveur ; les sorties vivent dans une base Supabase (DEC-16, DEC-26) :
 - **Données :** un script TypeScript, lancé chaque nuit vers 3 h par GitHub Actions, lit l'agenda de Nantes Métropole et la base régionale, applique les règles (3-9 ans, avant 20 h, catégories, 5 pilules), produit `sorties.json` et range les sorties dans la base (avec le secret `SUPABASE_SECRET_KEY`). Les sources sont décrites dans [`docs/spike-donnees.md`](docs/spike-donnees.md).
-- **Site :** Vite + Svelte en TypeScript ; lit la base Supabase ; carte Leaflet + OpenStreetMap ; favoris en stockage local. La gérante se connecte (« Gérer les sorties ») pour corriger l'âge et masquer une sortie.
+- **Site :** Vite + Svelte en TypeScript ; lit la base Supabase ; carte Leaflet + OpenStreetMap ; favoris en stockage local. La gérante se connecte (« Gérer les sorties ») pour corriger l'âge, masquer une sortie et envoyer des captures de sorties (DEC-28).
 - **Hébergement :** GitHub Pages (DEC-21). `.github/workflows/site.yml` vérifie, récupère les sorties, construit et publie à chaque push sur `main` et chaque nuit vers 3 h. **Mesure :** GoatCounter, plus tard.
 
 Node.js 24 ou plus.
@@ -53,6 +53,7 @@ npm run check        # vérifier : types (svelte-check) et tests
 |---|---|
 | Les règles de tri des sorties (âges, 20 h, catégories, pilules) et la lecture des deux sources | `scripts/sorties.ts`, la seule source ; tests dans `scripts/sorties.test.ts` |
 | Les sorties ajoutées par la veille ou à la main | `donnees/sorties-ajoutees.json`, vérifié par `erreurAjout` (`scripts/sorties.ts`) et par un test |
+| Les captures envoyées depuis l'appli (DEC-28) | `src/MesEnvois.svelte` (`#/envois`), tables `captures` et `envois` (`supabase/2026-12-05-captures.sql`), `scripts/captures.ts` (`npm run captures`, compte robot) ; la consigne de la tâche dans `docs/veille.md` |
 | Les sorties prêtes à afficher | la table `sorties` de Supabase (schéma et règles d'accès : `supabase/schema.sql`), remplie par le script ; `public/sorties.json` en copie pour la veille, jamais édité à la main |
 | Ce que l'écran montre d'une sortie (jours, horaires, âge, distance, tri) | `src/lib/affichage.ts`, testé dans `src/lib/affichage.test.ts` |
 | Les écrans | `src/App.svelte` (liste ; `#/favoris` ; `#/masquees` ; `#/sortie/<id>` ouvre la liste sur une sortie), `src/SortieResume.svelte` (une sortie et ses actions), `src/Carte.svelte`, `src/MesFavoris.svelte`, `src/PourQui.svelte` |
