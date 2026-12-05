@@ -29,7 +29,6 @@ Dernière revue : 2026-12-04
 - **Actions sur la liste et Mes favoris :** étape ③ (DEC-19), faite le 2026-12-04, en test.
 - **Veille des lieux (DEC-24) :** fichier `donnees/sorties-ajoutees.json` et consigne [`docs/veille.md`](veille.md) faits le 2026-12-04 ; l'agent tourne chaque lundi à 7 h (tâche planifiée « kids-planner · veille des lieux »). Premier passage le 2026-12-04 : 8 sorties, fusionnées. Restent illisibles depuis le cloud : Stereolux, Muséum, musée Jules Verne (certificat) ; programme Katorza à trouver. À juger après 3 semaines : combien de sorties ajoutées, combien de pull requests refusées.
 - **Ajout de sorties à la main :** le fichier existe (DEC-24) ; reste un moyen simple de le remplir depuis le téléphone, pour les sorties repérées sur les réseaux sociaux. Effort S à M.
-- **Base Supabase et statut actif / inactif (DEC-26) :** fait et recetté le 2026-12-05 sur la branche `base-supabase` (base créée, inscriptions fermées, secret GitHub en place, connexion en haut de page). Reste : fusion dans `main`.
 - **Test du prototype avec 3 parents (H3) :** ils ouvrent une fiche en moins de 2 minutes ? Reprendre la liste « À tester » de [`docs/parcours.md`](parcours.md). Effort S.
 
 ## Plus tard, ou à trancher
