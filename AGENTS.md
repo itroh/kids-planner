@@ -1,4 +1,4 @@
-# AGENTS.md : kids-planner (nom de travail)
+# AGENTS.md : Pousse dehors
 
 > **Fichier 5 sur 7 · la carte.**
 > **À quoi il sert :** c'est le seul fichier que tous les agents lisent à chaque session (Codex directement, Claude Code par `CLAUDE.md`, Gemini CLI par `GEMINI.md`). Il dit ce qui est toujours vrai et où trouver le reste.
@@ -60,7 +60,7 @@ npm run check        # vérifier : types (svelte-check) et tests
 | Les favoris (stockage local) | `src/lib/favoris.ts`, testé dans `src/lib/favoris.test.ts` |
 | Les corrections d'âge et le statut actif / inactif (DEC-26) | colonnes `corrige` et `statut` de la base ; `src/lib/corrections.ts`, testé dans `src/lib/corrections.test.ts` ; connexion dans `src/lib/base.ts` |
 | Les textes de l'interface | `src/textes.ts` |
-| Le logo, le favicon et l'icône d'écran d'accueil (DEC-32) | `public/` (copiés tels quels par Vite), liés dans `index.html` |
+| Le logo, le favicon et l'icône d'écran d'accueil (DEC-33) | `public/` (copiés tels quels par Vite), liés dans `index.html` |
 
 ## Conventions non négociables
 

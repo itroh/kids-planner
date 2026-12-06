@@ -1,9 +1,9 @@
 ---
-name: "kids-planner"
+name: "Pousse dehors"
 description: "Un programme de saison en vert jardin : sobre, aéré, où le contenu des sorties donne envie."
 ---
 
-# Design System: kids-planner
+# Design System: Pousse dehors
 
 > **Fichier 3 sur 7 · couleurs, polices, composants.**
 > **À quoi il sert :** dire à l'IA à quoi ressemble ton produit, pour qu'elle arrête de produire le design par défaut que tout le monde reconnaît (la police Inter partout, des dégradés violets). Briefe ton IA comme tu briefes un designer.
@@ -74,7 +74,7 @@ Première intention, testée sur une maquette :
 - **Fiche de sortie :** date et horaires en tête, avec la distance ; le titre en Bricolage ; les étiquettes (âge, type, gratuit) ; deux lignes de description ; un bouton « Voir la fiche ».
 - **Bouton principal :** une pilule vert jardin avec le texte en blanc, d'au moins 44 px de haut.
 
-## Logo (DEC-32)
+## Logo (DEC-33)
 
 - **Symbole :** « la pousse dehors » : une pousse blanche à deux feuilles sur un sol en arc, un soleil rose à rayons, sur une tuile vert jardin (coins de 8 sur 32). Sur fond blanc, la pousse et le sol passent en vert jardin.
 - **Fichiers :** `public/logo.svg` (tuile, détaillée), `public/logo-symbole.svg` (sur blanc), `public/favicon.svg` (sans rayons ni nervures), `public/apple-touch-icon.png` (180 px, carré plein : iOS arrondit lui-même).

@@ -10,12 +10,23 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
-### DEC-32 · 2026-12-06 · Le logo : « la pousse dehors »
+### DEC-33 · 2026-12-06 · Le logo : « la pousse dehors »
 
 - **Décision :** le symbole de l'appli est une pousse blanche à deux feuilles, qui sort d'un sol en arc, avec un soleil rose à rayons, sur une tuile vert jardin aux coins arrondis. Vert jardin #0F4C3A, rose bonbon #FF8FB8, blanc : aucune couleur ajoutée. En petit (favicon), les rayons et les nervures des feuilles disparaissent. Il devient le favicon et l'icône d'écran d'accueil du téléphone.
-- **Pourquoi :** il met en image le nom choisi, « Pousse dehors » (les enfants qui grandissent, et le « dehors ! » des parents), et reste lisible de l'icône à l'onglet. Pistes écartées : épingle, chemin, arche, pouce dessiné, empreinte digitale.
-- **Conséquences :** `public/` (favicon.svg, apple-touch-icon.png, logo.svg, logo-symbole.svg), `index.html`, `DESIGN.md` (Logo). Le renommage de l'appli en « Pousse dehors » reste à faire, avec sa propre entrée.
+- **Pourquoi :** il met en image le nom choisi, « Pousse dehors » (DEC-32) : les enfants qui grandissent, et le « dehors ! » des parents ;, et reste lisible de l'icône à l'onglet. Pistes écartées : épingle, chemin, arche, pouce dessiné, empreinte digitale.
+- **Conséquences :** `public/` (favicon.svg, apple-touch-icon.png, logo.svg, logo-symbole.svg), `index.html`, `DESIGN.md` (Logo).
 - **Source :** séance logo avec Hortense, planches de pistes v1 à v7.
+
+---
+
+### DEC-32 · 2026-12-06 · Le produit s'appelle « Pousse dehors »
+
+- **Décision :** « kids-planner » reste le nom technique ; le nom visible devient « Pousse dehors » : titre de l'onglet, README, en-têtes des docs. Le nom technique ne bouge pas : `package.json`, projet Cloudflare et son URL `kids-planner-3xa.pages.dev`, clé `kids-planner:favoris` (la changer effacerait les favoris), tâches planifiées. L'en-tête de l'appli garde « On fait quoi aujourd'hui ? ».
+- **Pourquoi :** le nom va avec le logo « la pousse » : une pousse sort de terre, comme l'enfant qui grandit et qui sort. À l'oral, il fait aussi entendre « pouce ! » (la pause dans le jeu) et le « dehors ! » des parents. Les noms plus imagés ou plus descriptifs proposés avant n'ont pas plu. Projet personnel et non commercial : pas de domaine ni de dépôt de marque pour l'instant.
+- **Conséquences :** `index.html` (`<title>`), `README.md`, `AGENTS.md`, `DESIGN.md`, `docs/discovery.md`, `docs/parcours.md`, `docs/now.md`.
+- **Source :** choix d'Hortense en session le 2026-12-06.
+
+---
 
 ### DEC-31 · 2026-12-06 · Moins de hauteur : en-tête compact, filtres sur une ligne
 
