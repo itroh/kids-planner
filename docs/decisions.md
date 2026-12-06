@@ -19,7 +19,7 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
-### DEC-35 · 2026-12-06 · « Pousse dehors » partout, nouvelle adresse, site ouvert
+### DEC-35 · 2026-12-06 · « Pousse dehors » partout, nouvelle adresse, site ouvert · *remplacée en partie par DEC-36 (nom du dépôt)*
 
 - **Décision :** le nom technique devient aussi « pousse-dehors » : `package.json`, projet Cloudflare Pages, clé des favoris, tâches planifiées. Un projet Pages ne se renomme pas : un nouveau projet `pousse-dehors` donne une nouvelle adresse. L'ancien projet `kids-planner` reçoit à chaque passage une page qui redirige tout vers la nouvelle adresse (301), en gardant les liens `#/sortie/<id>`. Cloudflare Access est retiré : le site est ouvert à qui a l'adresse, toujours en noindex. Le dépôt GitHub garde son nom `kids-planner`. Remplace DEC-32 sur le point « nom technique », et DEC-29 sur l'accès réservé.
 - **Pourquoi :** Hortense veut ne plus voir « kids-planner » (2026-12-06). Les favoris vivent dans le navigateur, par adresse de site : ceux de l'ancienne adresse sont perdus. Perte acceptée, car un favori tombe de toute façon après sa date et le site ne montre que 3 jours. Le dépôt garde son nom pour ne pas casser les tâches planifiées et l'environnement cloud.
@@ -46,7 +46,7 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
-### DEC-32 · 2026-12-06 · Le produit s'appelle « Pousse dehors »
+### DEC-32 · 2026-12-06 · Le produit s'appelle « Pousse dehors » · *remplacée en partie par DEC-35 (nom technique)*
 
 - **Décision :** « kids-planner » reste le nom technique ; le nom visible devient « Pousse dehors » : titre de l'onglet, README, en-têtes des docs. Le nom technique ne bouge pas : `package.json`, projet Cloudflare et son URL `kids-planner-3xa.pages.dev`, clé `kids-planner:favoris` (la changer effacerait les favoris), tâches planifiées. L'en-tête de l'appli garde « On fait quoi aujourd'hui ? ».
 - **Pourquoi :** le nom va avec le logo « la pousse » : une pousse sort de terre, comme l'enfant qui grandit et qui sort. À l'oral, il fait aussi entendre « pouce ! » (la pause dans le jeu) et le « dehors ! » des parents. Les noms plus imagés ou plus descriptifs proposés avant n'ont pas plu. Projet personnel et non commercial : pas de domaine ni de dépôt de marque pour l'instant.
@@ -73,7 +73,7 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
-### DEC-29 · 2026-12-05 · Le site passe sur Cloudflare Pages, réservé aux personnes invitées
+### DEC-29 · 2026-12-05 · Le site passe sur Cloudflare Pages, réservé aux personnes invitées · *remplacée en partie par DEC-35 (accès ouvert)*
 
 - **Décision :** le site est publié sur Cloudflare Pages (`kids-planner-3xa.pages.dev`) et protégé par Cloudflare Access : avant toute page, il faut saisir un code reçu par e-mail, et seules les adresses de la liste sont acceptées. GitHub Pages est arrêté.
 - **Pourquoi :** GitHub Pages est public pour quiconque a le lien ; la balise `noindex` empêche seulement le référencement. Access protège toutes les pages et tous les fichiers (dont `sorties.json`) sans changer le code de l'appli, et reste gratuit jusqu'à 50 personnes. Netlify demande un abonnement pour un mot de passe ; une connexion Supabase aurait laissé la page et `sorties.json` publics.

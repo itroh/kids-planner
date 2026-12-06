@@ -1,6 +1,6 @@
 # Pousse dehors : les sorties pour enfants autour de Nantes
 
-**Le site : [pousse-dehors.pages.dev](https://pousse-dehors.pages.dev/)** (adresse à confirmer au premier déploiement), ouvert sans connexion et non référencé.
+**Le site : [pousse-dehors.pages.dev](https://pousse-dehors.pages.dev/)**, ouvert sans connexion et non référencé.
 
 Un mercredi, un samedi ou un jour de vacances, un parent se demande « on fait quoi aujourd'hui ? ». Pousse dehors montre sur une liste et une carte les sorties pour les enfants de 3 à 9 ans, aujourd'hui, demain et après-demain, à Nantes et jusqu'à une heure de route : lectures en médiathèque, ateliers au musée, spectacles, marchés de Noël.
 
@@ -33,11 +33,11 @@ Volontairement hors de la V1 : planifier plus loin que 3 jours, les alertes, les
 
 **Le spike données** ([détail](docs/spike-donnees.md)) a comparé cinq sources. L'agenda ouvert de Nantes Métropole donne 16 à 31 sorties pour enfants par mercredi ou jour de week-end, avec horaires, adresse, prix et même « complet ». Mais l'âge n'est précisé qu'une fois sur deux. Hors métropole, la base régionale a du volume, mais ni âge ni public. Instagram n'est pas exploitable automatiquement.
 
-**Quelques décisions** (21 au total, [journal](docs/decisions.md)) :
+**Quelques décisions** (36 au total, [journal](docs/decisions.md)) :
 
 - **Hors métropole, le titre doit parler d'enfants** (DEC-17). Le tri par catégorie laissait passer des marchés alimentaires et des domaines viticoles, ce qui ruine la confiance dans la liste. J'ai préféré une règle simple à un tri par IA. La couverture régionale baisse (79 sorties au lieu de 138 un samedi), mais la liste reste fiable.
 - **Pas d'écran fiche** (DEC-19). En testant, la fiche n'apportait presque rien par rapport à la liste. Les actions (y aller, partager, favori) sont sur la liste : un écran et un tap de moins.
-- **Un site statique, rafraîchi chaque nuit** (DEC-16). Quelques centaines de sorties, ni compte ni saisie : pas besoin de serveur ni de base de données.
+- **Un site statique, rafraîchi chaque nuit** (DEC-16). Quelques centaines de sorties, ni compte ni saisie : pas besoin de serveur. Les sorties ont ensuite rejoint une base Supabase pour que je puisse les corriger depuis l'appli (DEC-26).
 - **La métrique d'activation** (DEC-20) : le parent touche le bouton vers l'organisateur. C'est le geste qui montre qu'il passe à l'action.
 
 ## Comment je travaille avec l'agent
@@ -55,4 +55,4 @@ Le backlog complet est dans [`docs/now.md`](docs/now.md).
 
 Sources : [agenda des événements de Nantes Métropole](https://data.nantesmetropole.fr) (Licence Ouverte) et [fêtes et manifestations en Pays de la Loire](https://data.paysdelaloire.fr) (ODbL). Fonds de carte © contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
-Vite, Svelte et TypeScript, carte Leaflet. Un script lancé chaque nuit par GitHub Actions lit les deux sources et produit le fichier des sorties, puis le site est publié sur Cloudflare Pages.
+Vite, Svelte et TypeScript, carte Leaflet. Un script lancé chaque nuit par GitHub Actions lit les deux sources et range les sorties dans une base Supabase, puis le site est publié sur Cloudflare Pages.
