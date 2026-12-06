@@ -74,6 +74,19 @@ Première intention, testée sur une maquette :
 - **Fiche de sortie :** date et horaires en tête, avec la distance ; le titre en Bricolage ; les étiquettes (âge, type, gratuit) ; deux lignes de description ; un bouton « Voir la fiche ».
 - **Bouton principal :** une pilule vert jardin avec le texte en blanc, d'au moins 44 px de haut.
 
+## Refonte DEC-30 (2026-12-05)
+
+Ce qui remplace ou complète les composants ci-dessus :
+
+- **En-tête :** vert plein, pastille « Autour de toi », titre « On fait quoi aujourd'hui ? » (Bricolage 800, ~34 px) avec une étoile rose, choix du jour **segmenté** (fond blanc translucide, jour choisi en blanc plein).
+- **Connexion :** déconnectée, un picto silhouette rond (44 px, blanc translucide) en haut à droite de l'en-tête mène au formulaire.
+- **Feuille :** le contenu est posé sur une feuille blanche aux coins de 28 px, qui remonte de 28 px sur l'en-tête.
+- **Résumé de sortie :** coins de 22 px ; en tête une **tuile** de 44 px (coins 14 px) teintée selon la pilule avec son pictogramme, puis l'horaire et la distance l'un sous l'autre. Bouton principal « Voir » + mappemonde.
+- **Teintes des pilules** (fonds seulement, texte vert dessus) : Histoires #D9EDE3, Ateliers et jeux #FFE3EE, Spectacles #E7E4F7, Expos et visites #E6EFCF, Fêtes et marchés #F7EAD6, sans pilule #E6EEEA. Le type reste toujours écrit.
+- **Barre d'onglets :** pilule #0F2A22 flottante en bas (64 px), icône au-dessus du libellé ; onglet actif sur fond blanc. Compteurs : rose plein pour les favoris, pointillés pour « à revoir ».
+- **Carte dépliée :** plein écran ; points ronds cerclés de blanc, teintés selon la pilule ; le point choisi grossit et passe en vert. Le résumé choisi flotte en bas, au-dessus des onglets.
+- **Panneau de correction :** remonte du bas (coins 28 px), fond assombri ; âges en pastilles qu'on fait défiler.
+
 ## Do's and Don'ts
 
 Les « Don't » de départ sont les marqueurs du design fait par une IA : garde-les, sauf raison précise.

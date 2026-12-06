@@ -10,6 +10,15 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-30 · 2026-12-05 · Refonte de l'interface : onglets en bas, carte dépliée, feuille blanche
+
+- **Décision :** même charte (vert jardin, rose bonbon, Bricolage et Atkinson), rendue plus vivante. En-tête vert avec « On fait quoi aujourd'hui ? » et un choix du jour segmenté ; une feuille blanche aux coins arrondis remonte dessus. Barre d'onglets flottante en bas : Sorties, Carte, Favoris, et Gérer pour la gérante connectée. La carte est repliée en bandeau dans la liste ; dépliée (`#/carte`), elle prend l'écran et une sortie touchée s'y affiche avec le même résumé et les mêmes actions que dans la liste. Le bouton principal devient « Voir » avec une mappemonde (le nom complet reste lu par les lecteurs d'écran). Chaque pilule a une teinte pâle et un pictogramme, sur la tuile de la sortie et sur son point de carte ; le type reste écrit en étiquette. Le crayon de la gérante ouvre un panneau qui remonte du bas (âges en pastilles, « Masquer », « Fermer »), le même partout. La gestion (envois et sorties masquées) devient un onglet ; la connexion passe par un picto (silhouette) en haut à droite de l'en-tête, visible seulement déconnectée.
+- **Pourquoi :** l'interface laissait à désirer (retour du 2026-12-05). La carte dépliée est plus utile que la carte coincée au-dessus de la liste, et la barre du bas se manie d'une main. Pas d'écran fiche (DEC-19 tient toujours).
+- **Conséquences :** `src/App.svelte`, `src/Onglets.svelte`, `src/Correction.svelte`, `src/Carte.svelte`, `src/SortieResume.svelte`, `src/lib/pilules.ts`, `src/textes.ts`, `DESIGN.md`, `docs/parcours.md`. Maquette : canevas « Kids Planner — refonte UI » sur claude.ai. Le titre de l'en-tête ne change pas avec le jour choisi.
+- **Source :** maquette validée en session le 2026-12-05.
+
+---
+
 ### DEC-29 · 2026-12-05 · Le site passe sur Cloudflare Pages, réservé aux personnes invitées
 
 - **Décision :** le site est publié sur Cloudflare Pages (`kids-planner-3xa.pages.dev`) et protégé par Cloudflare Access : avant toute page, il faut saisir un code reçu par e-mail, et seules les adresses de la liste sont acceptées. GitHub Pages est arrêté.

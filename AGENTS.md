@@ -56,7 +56,7 @@ npm run check        # vérifier : types (svelte-check) et tests
 | Les captures envoyées depuis l'appli (DEC-28) | `src/MesEnvois.svelte` (`#/envois`), tables `captures` et `envois` (`supabase/2026-12-05-captures.sql`), `scripts/captures.ts` (`npm run captures`, compte robot) ; la consigne de la tâche dans `docs/veille.md` |
 | Les sorties prêtes à afficher | la table `sorties` de Supabase (schéma et règles d'accès : `supabase/schema.sql`), remplie par le script ; `public/sorties.json` en copie pour la veille, jamais édité à la main |
 | Ce que l'écran montre d'une sortie (jours, horaires, âge, distance, tri) | `src/lib/affichage.ts`, testé dans `src/lib/affichage.test.ts` |
-| Les écrans | `src/App.svelte` (liste ; `#/favoris` ; `#/masquees` ; `#/sortie/<id>` ouvre la liste sur une sortie), `src/SortieResume.svelte` (une sortie et ses actions), `src/Carte.svelte`, `src/MesFavoris.svelte`, `src/PourQui.svelte` |
+| Les écrans | `src/App.svelte` (liste ; `#/carte` ; `#/favoris` ; `#/gerer`, `#/envois`, `#/masquees` ; `#/sortie/<id>` ouvre la liste sur une sortie), `src/Onglets.svelte` (barre du bas), `src/SortieResume.svelte` (une sortie et ses actions), `src/Correction.svelte` (panneau du crayon), `src/Carte.svelte` (repliée ou dépliée), `src/MesFavoris.svelte`, `src/PourQui.svelte` ; teintes des pilules dans `src/lib/pilules.ts` |
 | Les favoris (stockage local) | `src/lib/favoris.ts`, testé dans `src/lib/favoris.test.ts` |
 | Les corrections d'âge et le statut actif / inactif (DEC-26) | colonnes `corrige` et `statut` de la base ; `src/lib/corrections.ts`, testé dans `src/lib/corrections.test.ts` ; connexion dans `src/lib/base.ts` |
 | Les textes de l'interface | `src/textes.ts` |

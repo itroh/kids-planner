@@ -70,8 +70,8 @@
   });
 </script>
 
-<a class="retour" href="#/">{textes.retour}</a>
-<h1>{textes.ajouterSorties}</h1>
+<section class="ajout">
+<h2>{textes.ajouterSorties}</h2>
 <p class="info">{textes.ajouterExplication}</p>
 
 <label class="bouton choisir" class:occupe={progression}>
@@ -94,6 +94,7 @@
   <p class="info" role="alert">{textes.lancementRate}</p>
   <button class="bouton secondaire" onclick={() => lancer(0)}>{textes.relancer}</button>
 {/if}
+</section>
 
 <h2>{textes.mesEnvois}</h2>
 {#if captures.length === 0}<p class="info">{textes.aucunEnvoi}</p>{/if}
@@ -113,7 +114,6 @@
 </ol>
 
 <style>
-  h1,
   h2 {
     font-family: "Bricolage Grotesque", sans-serif;
     font-weight: 800;
@@ -123,12 +123,13 @@
     margin: 0;
     color: #4a5f57;
   }
-  .retour {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    color: #0f4c3a;
-    font-weight: 700;
+  .ajout {
+    display: grid;
+    gap: 10px;
+    padding: 18px;
+    border: 2px dashed #9dbdb0;
+    border-radius: 22px;
+    background: #f2f7f4;
   }
   .bouton {
     min-height: 44px;
@@ -176,7 +177,7 @@
     gap: 12px;
     align-items: flex-start;
     border: 1px solid #d5e2dc;
-    border-radius: 14px;
+    border-radius: 22px;
     padding: 12px;
   }
   .envoi img {

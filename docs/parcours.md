@@ -24,13 +24,13 @@
 ① On fait quoi aujourd'hui ?  →  ② Pour mes enfants  →  ③ Celle-là a l'air chouette, on y va
 ```
 
-Le parcours tient sur deux écrans : la liste (avec la carte) et « Mes favoris ». On n'est jamais « perdu » : depuis Mes favoris, un retour ramène à la liste avec les mêmes filtres. À chaque nouvelle visite, on repart sans filtre.
+Le parcours tient sur trois onglets, en bas de l'écran (DEC-30) : Sorties (la liste, avec la carte repliée), Carte (la carte dépliée) et Favoris. On n'est jamais « perdu » : les onglets ramènent à la liste avec les mêmes filtres. À chaque nouvelle visite, on repart sans filtre.
 
 ## ① On fait quoi aujourd'hui ?
 
 - **But :** voir tout de suite ce qui existe aujourd'hui autour de soi, sans rien remplir.
 - **On demande :** rien. Le navigateur propose la géolocalisation ; si le parent refuse ou si elle échoue, on centre sur Nantes et on affiche « Autour de Nantes ». Changer de lieu n'est pas dans la V1 (DEC-18).
-- **On renvoie :** la carte en haut, la liste dessous, les sorties du jour. Celles qui ont déjà commencé restent, avec leur horaire de fin (« Jusqu'à 17 h ») ; celles qui sont terminées disparaissent. Une sortie qui commence à 20 h ou plus n'apparaît jamais. Chaque sortie montre l'horaire, la distance, l'âge conseillé, le type, et les étiquettes « Gratuit » ou « Réservation nécessaire ».
+- **On renvoie :** la carte repliée en haut, la liste dessous, les sorties du jour. Toucher la carte (ou l'onglet Carte) la déplie : chaque point ouvre la sortie, avec le même résumé et les mêmes actions que dans la liste. Celles qui ont déjà commencé restent, avec leur horaire de fin (« Jusqu'à 17 h ») ; celles qui sont terminées disparaissent. Une sortie qui commence à 20 h ou plus n'apparaît jamais. Chaque sortie montre l'horaire, la distance, l'âge conseillé, le type, et les étiquettes « Gratuit » ou « Réservation nécessaire ».
 - **Mots bannis :** « géolocalisation », « événement », « programmation », « jeune public ».
 - **Sortie :** une sortie attire l'œil (→ ③), ou le parent veut affiner (→ ②).
 
@@ -53,7 +53,7 @@ Il n'y a pas d'écran fiche (DEC-19) : tout se passe dans la liste.
 - **But :** passer de « ça me plaît » à « c'est calé », sans quitter la liste.
 - **On demande :** un tap sur l'action voulue, directement sur la sortie.
 - **On renvoie :** quatre actions sur chaque sortie. Une seule est un bouton ; les trois autres sont des pictogrammes discrets, chacun avec un nom lisible par les lecteurs d'écran :
-  - **« Site de l'organisateur »** (bouton) : pour réserver ou vérifier s'il reste de la place. Si la source n'a pas de site d'organisateur, le bouton devient « Voir sur l'agenda » et mène à la page de l'agenda de la métropole ; sans aucun lien, pas de bouton.
+  - **« Voir »** (bouton, avec une mappemonde ; lu « Site de l'organisateur ») : pour réserver ou vérifier s'il reste de la place. Si la source n'a pas de site d'organisateur, le bouton mène, sous le même libellé, à « Voir sur l'agenda » et mène à la page de l'agenda de la métropole ; sans aucun lien, pas de bouton.
   - **« Y aller »** : ouvre l'itinéraire dans l'appli de plans du téléphone (lien universel Google Maps).
   - **« Partager »** : SMS, WhatsApp, etc. Le lien ouvre la liste sur le bon jour, la sortie encadrée.
   - **« Garder en favori »** : sans compte, enregistré sur l'appareil. Un second tap retire le favori. Un favori dont la date est passée disparaît tout seul.
@@ -64,7 +64,7 @@ Il n'y a pas d'écran fiche (DEC-19) : tout se passe dans la liste.
 
 Ce n'est pas une étape du parcours : c'est un écran à part, pour retrouver ce qu'on a mis de côté.
 
-- **Accès :** le lien « Mes favoris » en haut à droite de l'en-tête, avec le nombre de favoris.
+- **Accès :** l'onglet « Favoris » en bas de l'écran, avec le nombre de favoris.
 - **On renvoie :** les sorties gardées (date, horaire, titre, ville). Un tap ramène à la liste sur le bon jour, la sortie encadrée.
 - **On peut :** retirer un favori directement depuis cet écran.
 - **Si c'est vide :** une phrase qui explique comment en ajouter depuis la liste.

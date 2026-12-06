@@ -8,11 +8,6 @@
 </script>
 
 <section>
-  <a class="retour" href="#/">
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
-    {textes.retour}
-  </a>
-  <h1>{textes.mesFavoris}</h1>
 
   {#if favoris.length === 0}
     <p class="discret">{textes.aucunFavori}</p>
@@ -38,30 +33,6 @@
   section {
     display: grid;
     gap: 16px;
-  }
-  .retour {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    color: #0f4c3a;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .retour svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-  }
-  h1 {
-    font-family: "Bricolage Grotesque", sans-serif;
-    font-weight: 800;
-    font-size: 1.75rem;
-    margin: 0;
   }
   ol {
     list-style: none;
@@ -115,7 +86,6 @@
     stroke-width: 2;
     stroke-linejoin: round;
   }
-  .retour:focus-visible,
   .sortie:focus-visible,
   button:focus-visible {
     outline: 3px solid #ff8fb8;

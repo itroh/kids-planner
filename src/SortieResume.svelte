@@ -1,21 +1,22 @@
 <script lang="ts">
+  import Correction from "./Correction.svelte";
   import PourQui from "./PourQui.svelte";
   import { age, distance, horaire, type SortieAffichee } from "./lib/affichage.ts";
-  import type { Correction } from "./lib/corrections.ts";
+  import type { Correction as Changement } from "./lib/corrections.ts";
+  import { stylePilule } from "./lib/pilules.ts";
   import { textes } from "./textes.ts";
 
   let {
     s, aujourdhui, heure, ages, choisie, favori, basculerFavori, corriger, aRevoir,
   }: {
     s: SortieAffichee; aujourdhui: string; heure: string; ages: number[]; choisie: boolean; favori: boolean; basculerFavori: () => void;
-    corriger?: (c: Correction) => void; // seulement quand la gérante est connectée
+    corriger?: (c: Changement) => void; // seulement quand la gérante est connectée
     aRevoir?: string; // le motif, quand une capture a été publiée avec un doute (DEC-28) ; vu seulement par la gérante
   } = $props();
 
   let copie = $state(false);
   let edition = $state(false);
-  const AGES_POSSIBLES = Array.from({ length: 13 }, (_, i) => i);
-  const versAge = (v: string) => (v === "" ? null : Number(v));
+  const tuile = $derived(stylePilule(s));
 
   const lien = $derived(
     s.lienOrganisateur ? { href: s.lienOrganisateur, texte: textes.voirOrganisateur }
@@ -37,10 +38,15 @@
 </script>
 
 <article id={s.id} class:choisie>
-  <p class="quand">
-    <span>{horaire(s, aujourdhui, heure)}</span>
-    <span>{distance(s.km)}{s.ville ? ` · ${s.ville}` : ""}</span>
-  </p>
+  <div class="tete">
+    <span class="tuile" style:background={tuile.teinte}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={tuile.picto} /></svg>
+    </span>
+    <p class="quand">
+      <span>{horaire(s, aujourdhui, heure)}</span>
+      <span>{distance(s.km)}{s.ville ? ` · ${s.ville}` : ""}</span>
+    </p>
+  </div>
   <h2>{s.titre}</h2>
   <ul class="etiquettes">
     <li>{age(s)}</li>
@@ -55,7 +61,13 @@
   {#if s.description}<p class="description">{s.description}</p>{/if}
 
   <div class="actions">
-    {#if lien}<a class="bouton" href={lien.href} target="_blank" rel="noopener">{lien.texte}</a>{/if}
+    {#if lien}
+      <!-- DEC-30 : « Voir » + mappemonde ; le nom complet reste lu par les lecteurs d'écran. -->
+      <a class="bouton" href={lien.href} target="_blank" rel="noopener" aria-label={lien.texte} title={lien.texte}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" /></svg>
+        {textes.voir}
+      </a>
+    {/if}
     <span class="pictos">
       <a href={itineraire} target="_blank" rel="noopener" aria-label={textes.yAller} title={textes.yAller}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
@@ -64,7 +76,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" /></svg>
       </button>
       {#if corriger}
-      <button onclick={() => (edition = !edition)} aria-expanded={edition} aria-label={textes.modifier} title={textes.modifier}>
+      <button onclick={() => (edition = true)} aria-haspopup="dialog" aria-label={textes.modifier} title={textes.modifier}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></svg>
       </button>
       {/if}
@@ -79,34 +91,15 @@
     </span>
   </div>
   {#if copie}<p class="discret" role="status">{textes.lienCopie}</p>{/if}
-  {#if edition && corriger}
-    <div class="edition">
-      <label>
-        {textes.ageMinimum}
-        <select value={s.ageMin ?? ""} onchange={(e) => corriger({ ageMin: versAge(e.currentTarget.value) })}>
-          <option value="">{textes.nonPrecise}</option>
-          {#each AGES_POSSIBLES as a (a)}<option value={a}>{textes.ageEnfant(a)}</option>{/each}
-        </select>
-      </label>
-      <label>
-        {textes.ageMaximum}
-        <select value={s.ageMax ?? ""} onchange={(e) => corriger({ ageMax: versAge(e.currentTarget.value) })}>
-          <option value="">{textes.nonPrecise}</option>
-          {#each AGES_POSSIBLES as a (a)}<option value={a}>{textes.ageEnfant(a)}</option>{/each}
-        </select>
-      </label>
-      <button class="secondaire" onclick={() => corriger({ masquee: true })}>{textes.masquer}</button>
-      <button class="secondaire" onclick={() => (edition = false)}>{textes.fermer}</button>
-    </div>
-  {/if}
+  {#if edition && corriger}<Correction {s} {corriger} fermer={() => (edition = false)} />{/if}
 </article>
 
 <style>
   article {
     background: #fff;
     border: 1px solid #d5e2dc;
-    border-radius: 14px;
-    padding: 16px;
+    border-radius: 22px;
+    padding: 14px 14px 6px;
     display: grid;
     gap: 8px;
     scroll-margin-top: 16px;
@@ -114,24 +107,50 @@
   article.choisie {
     border: 2px solid #0f4c3a;
   }
-  .quand {
+  .tete {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
     gap: 12px;
+  }
+  .tuile {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: #0f4c3a;
+  }
+  .tuile svg,
+  .bouton svg,
+  .pictos svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .tuile svg,
+  .pictos svg {
+    width: 22px;
+    height: 22px;
+  }
+  .quand {
     margin: 0;
+    display: grid;
+    font-size: 0.875rem;
     font-weight: 700;
     color: #0f4c3a;
   }
   .quand span:last-child {
     font-weight: 400;
     color: #4a5f57;
-    text-align: right;
   }
   h2 {
     font-family: "Bricolage Grotesque", sans-serif;
     font-weight: 800;
-    font-size: 1.25rem;
-    line-height: 1.2;
+    font-size: 1.2rem;
+    line-height: 1.15;
     margin: 0;
   }
   .etiquettes {
@@ -143,20 +162,22 @@
     padding: 0;
   }
   .etiquettes li {
-    border: 1px solid #0f4c3a;
+    border: 1.5px solid #0f4c3a;
     border-radius: 999px;
     padding: 2px 10px;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #0f4c3a;
   }
   .etiquettes .gratuit {
     background: #ff8fb8;
     border-color: #ff8fb8;
     color: #2a0d18;
-    font-weight: 700;
   }
   .etiquettes .a-revoir {
     border-style: dashed;
-    font-weight: 700;
+    border-color: #0f2a22;
+    color: #0f2a22;
   }
   .etiquettes .a-revoir a {
     color: inherit;
@@ -168,6 +189,7 @@
   }
   .description {
     margin: 0;
+    font-size: 0.875rem;
     color: #4a5f57;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -180,18 +202,22 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    flex-wrap: wrap;
   }
   .bouton {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    padding: 0 20px;
+    gap: 7px;
+    padding: 0 18px 0 14px;
     border-radius: 999px;
     background: #0f4c3a;
     color: #fff;
     font-weight: 700;
     text-decoration: none;
+  }
+  .bouton svg {
+    width: 18px;
+    height: 18px;
   }
   .pictos {
     display: flex;
@@ -210,17 +236,9 @@
     cursor: pointer;
     padding: 0;
   }
-  .pictos svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-  }
   .pictos svg.plein {
     fill: #ff8fb8;
+    stroke: #ff8fb8;
   }
   .bouton:focus-visible,
   .pictos a:focus-visible,
@@ -231,34 +249,5 @@
   .discret {
     margin: 0;
     color: #4a5f57;
-  }
-  .edition {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: end;
-  }
-  .edition label {
-    display: grid;
-    gap: 4px;
-    font-weight: 700;
-    font-size: 0.875rem;
-  }
-  .edition select,
-  .secondaire {
-    min-height: 44px;
-    padding: 0 12px;
-    border-radius: 999px;
-    border: 2px solid #0f4c3a;
-    background: #fff;
-    color: #0f4c3a;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .edition select:focus-visible,
-  .secondaire:focus-visible {
-    outline: 3px solid #ff8fb8;
-    outline-offset: 2px;
   }
 </style>
