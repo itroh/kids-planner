@@ -11,7 +11,7 @@
   import { SUPABASE_CLE_PUBLIQUE, SUPABASE_URL } from "./lib/base.ts";
   import { motifsARevoir, type Capture } from "./lib/captures.ts";
   import { appliquer, type Correction, type SortieEnBase } from "./lib/corrections.ts";
-  import { dateLongue, filtrer, heureDeParis, sortiesDuJour, troisJours } from "./lib/affichage.ts";
+  import { dateLongue, filtrer, heureDeParis, resumeAges, sortiesDuJour, troisJours } from "./lib/affichage.ts";
   import { NANTES, type Point } from "./lib/geo.ts";
   import { textes } from "./textes.ts";
 
@@ -28,6 +28,7 @@
   const ouvrir = (f: "ages" | "types") => (filtreOuvert = filtreOuvert === f ? null : f);
   let choisie = $state<string | null>(null);
   let ages = $state<number[]>([]);
+  const agesTries = $derived(textes.agesChoisis([...ages].sort((a, b) => a - b)));
   let pilules = $state<string[]>([]);
   let favoris = $state<Sortie[]>(favorisStockes.lire(jours[0]!));
   // DEC-26 : seule la gérante a un compte (inscriptions fermées) ; connectée, elle corrige pour tout le monde.
@@ -259,10 +260,11 @@
 
 <main class="feuille" hidden={ecran !== "liste"}>
   <!-- DEC-31 : deux filtres sur une ligne, Âge et Type ; chacun déplie ses pastilles dessous, un seul à la fois. -->
-  <section class="filtres" aria-label="Filtres">
+  <section class="filtres" aria-labelledby="titre-filtres">
     <div class="ligne-filtres">
-      <button class="filtre" class:actif={ages.length} aria-expanded={filtreOuvert === "ages"} aria-controls="filtre-ages" onclick={() => ouvrir("ages")}>
-        {textes.filtreAge}{ages.length ? ` · ${textes.agesChoisis([...ages].sort((a, b) => a - b))}` : ""}
+      <h2 id="titre-filtres" class="titre-filtres">{textes.filtres}</h2>
+      <button class="filtre" class:actif={ages.length} aria-expanded={filtreOuvert === "ages"} aria-controls="filtre-ages" onclick={() => ouvrir("ages")} title={ages.length > 3 ? agesTries : undefined}>
+        {textes.filtreAge}{ages.length ? ` · ${resumeAges(ages)}` : ""}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
       </button>
       <button class="filtre" class:actif={pilules.length} aria-expanded={filtreOuvert === "types"} aria-controls="filtre-types" onclick={() => ouvrir("types")}>
@@ -470,7 +472,15 @@
   }
   .ligne-filtres {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
+  }
+  .titre-filtres {
+    margin: 0 4px 0 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #4a5f57;
   }
   .filtre {
     min-height: 44px;

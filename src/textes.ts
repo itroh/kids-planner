@@ -14,6 +14,7 @@ export const textes = {
   replier: "Replier",
   recentrer: "Recentrer sur ma position",
   voir: "Voir",
+  filtres: "Filtres",
   filtreAge: "Âge",
   filtreType: "Type",
   agesChoisis: (ages: number[]) => `${ages.join(", ")} ans`,

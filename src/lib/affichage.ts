@@ -54,6 +54,14 @@ export function sortiesDuJour(sorties: Sortie[], jour: string, depuis: Point, ma
     .sort((a, b) => a.km - b.km || (a.debut ?? "").localeCompare(b.debut ?? ""));
 }
 
+/** Le résumé des âges choisis sur le bouton Âge : une suite devient « 3-6 ans » (comme sur les sorties), au-delà de 3 âges épars, leur nombre. */
+export function resumeAges(ages: number[]): string {
+  const a = [...ages].sort((x, y) => x - y);
+  const premier = a[0]!, dernier = a[a.length - 1]!;
+  if (a.length > 2 && dernier - premier === a.length - 1) return `${premier}-${dernier} ans`;
+  return a.length > 3 ? `${a.length} choisis` : `${a.join(", ")} ans`;
+}
+
 /** L'âge d'un enfant est-il dans la fourchette de la sortie ? null si la source ne dit rien. */
 export function convientA(s: Sortie, ageEnfant: number): boolean | null {
   if (s.ageMin === null && s.ageMax === null) return null;

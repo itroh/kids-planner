@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Sortie } from "../../scripts/sorties.ts";
-import { age, convientA, dateLongue, estTerminee, filtrer, horaire, sortiesDuJour, troisJours } from "./affichage.ts";
+import { age, convientA, dateLongue, estTerminee, filtrer, horaire, resumeAges, sortiesDuJour, troisJours } from "./affichage.ts";
 import { NANTES } from "./geo.ts";
 
 const base = {
@@ -65,4 +65,12 @@ test("types : les sorties sans pilule ne sortent que sans filtre de type (DEC-15
 
 test("date en toutes lettres", () => {
   assert.equal(dateLongue("2026-12-05"), "Samedi 5 décembre");
+});
+
+test("bouton Âge : une suite en fourchette, au-delà de 3 âges épars le nombre", () => {
+  assert.equal(resumeAges([5]), "5 ans");
+  assert.equal(resumeAges([7, 3]), "3, 7 ans");
+  assert.equal(resumeAges([5, 3, 4, 6]), "3-6 ans");
+  assert.equal(resumeAges([3, 5, 7]), "3, 5, 7 ans");
+  assert.equal(resumeAges([3, 5, 7, 9]), "4 choisis");
 });

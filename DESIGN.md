@@ -85,7 +85,7 @@ Première intention, testée sur une maquette :
 Ce qui remplace ou complète les composants ci-dessus :
 
 - **En-tête :** vert plein et compact (DEC-31) : le titre « On fait quoi aujourd'hui ? » sur une seule ligne (Bricolage 800, jusqu'à 28 px, réduit sur petit écran), le picto de connexion à droite, puis le choix du jour **segmenté** (fond blanc translucide, jour choisi en blanc plein).
-- **Filtres :** deux boutons pilule « Âge » et « Type » sur une ligne (chevron, plein vert quand un choix est fait, avec son résumé) ; chacun déplie ses pastilles dessous, un seul groupe ouvert à la fois.
+- **Filtres :** un titre « Filtres » (petit, gras, gris #4A5F57) puis deux boutons pilule « Âge » et « Type » sur une ligne (chevron, plein vert quand un choix est fait, avec son résumé ; des âges qui se suivent en fourchette « 3-6 ans », au-delà de 3 âges épars « 4 choisis » avec la liste en infobulle ; la ligne passe à la ligne si elle déborde) ; chacun déplie ses pastilles dessous, un seul groupe ouvert à la fois.
 - **Connexion :** déconnectée, un picto silhouette rond (44 px, blanc translucide) en haut à droite de l'en-tête mène au formulaire.
 - **Feuille :** le contenu est posé sur une feuille blanche aux coins de 28 px, qui remonte de 28 px sur l'en-tête.
 - **Résumé de sortie :** coins de 22 px ; en tête l'horaire (vert, gras) à gauche et la distance à droite, sur une ligne ; pas de tuile (DEC-31). Bouton principal « Voir » + mappemonde. Sur la carte dépliée, sans description.
