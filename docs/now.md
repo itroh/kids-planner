@@ -12,12 +12,9 @@ Dernière revue : 2026-12-06
 
 ## Ensuite
 
-- **Premier écran, liste + carte, avec de vraies données :** étape ① et pilules de jour faites le 2026-12-04, en test. Filtres d'âge et de type, mention « pour qui » et état « rien trouvé » faits le 2026-12-04, en test. L'étape ② est complète pour la V1 (le changement de lieu est sorti, DEC-18).
-- **Actions sur la liste et Mes favoris :** étape ③ (DEC-19), faite le 2026-12-04, en test.
 - **Veille des lieux (DEC-24) :** fichier `donnees/sorties-ajoutees.json` et consigne [`docs/veille.md`](veille.md) faits le 2026-12-04 ; l'agent tourne chaque lundi à 7 h (tâche planifiée « Pousse dehors · veille des lieux »). Premier passage le 2026-12-04 : 8 sorties, fusionnées. Restent illisibles depuis le cloud : Stereolux, Muséum, musée Jules Verne (certificat) ; programme Katorza à trouver. À juger après 3 semaines : combien de sorties ajoutées, combien de pull requests refusées.
 - **Ajout de sorties par capture (DEC-28) :** code fait le 2026-12-05, mise en place côté Supabase et cloud faite. Une capture d'une sortie déjà dans l'agenda de la métropole n'est pas affichée deux fois (DEC-34). À juger après 3 semaines : nombre de captures, part publiée sans revue, part illisible (au-delà d'une sur trois à revoir, la lecture ne fait pas gagner de temps).
 - **Accès ouvert (DEC-35) :** le 2026-12-06, Cloudflare Access est retiré et le site passe sur le projet Pages `pousse-dehors`. L'ancien projet `kids-planner` ne sert plus qu'à rediriger : le supprimer dans Cloudflare quand plus personne ne passe par l'ancienne adresse (début 2027), puis retirer l'étape « Ancienne adresse » de `.github/workflows/site.yml`.
-- **Refonte de l'interface (DEC-30) :** faite le 2026-12-05, à tester sur téléphone (onglets, carte dépliée, panneau de correction). L'écran de connexion a un bouton « Retour à la liste » pour le quitter si on l'a ouvert par erreur (2026-12-06).
 - **Test du prototype avec 3 parents (H3) :** ils ouvrent une fiche en moins de 2 minutes ? Reprendre la liste « À tester » de [`docs/parcours.md`](parcours.md). Effort S.
 
 ## Plus tard, ou à trancher
@@ -30,7 +27,6 @@ Dernière revue : 2026-12-06
 - Un fournisseur de fonds de carte à la place des tuiles OpenStreetMap, quand le trafic dépassera l'usage personnel.
 - Des comptes, pour retrouver ses favoris sur tous ses appareils.
 - L'accès PMR et poussette, si les sources le renseignent.
-- ~~Un vrai nom pour le produit.~~ Fait le 2026-12-06 : « Pousse dehors » (DEC-32). Logo « la pousse dehors » en place (DEC-33).
 
 ## Questions ouvertes
 
