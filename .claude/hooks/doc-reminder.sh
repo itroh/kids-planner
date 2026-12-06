@@ -2,7 +2,7 @@
 # Hook Stop de Claude Code : rappelle à l'agent de mettre la doc à jour.
 #
 # Se déclenche quand du code a changé dans le dépôt sans qu'aucun fichier de doc
-# (AGENTS.md, CLAUDE.md, GEMINI.md, PRODUCT.md, DESIGN.md, docs/) n'ait bougé.
+# (AGENTS.md, CLAUDE.md, PRODUCT.md, DESIGN.md, docs/) n'ait bougé.
 # La détection est volontairement grossière (au niveau du fichier), d'où :
 #   1. un seul rappel par session, pour ne pas insister à chaque tour ;
 #   2. un message qui dit « si aucune mise à jour n'est nécessaire, conclus ».
@@ -22,7 +22,7 @@ changed=$(git -C "$repo" status --porcelain | cut -c4-)
 [ -z "$changed" ] && exit 0
 
 # La doc : la carte et ses adaptateurs, le produit, le design, tout docs/.
-docs_re='(^|/)(AGENTS|CLAUDE|GEMINI|PRODUCT|DESIGN)\.md$|^docs/'
+docs_re='(^|/)(AGENTS|CLAUDE|PRODUCT|DESIGN)\.md$|^docs/'
 
 # La doc a déjà été touchée : on suppose la mise à jour faite.
 if printf '%s\n' "$changed" | grep -qE "$docs_re"; then
@@ -30,7 +30,7 @@ if printf '%s\n' "$changed" | grep -qE "$docs_re"; then
 fi
 
 # Ce qui compte comme du code : tout sauf les fichiers Markdown et la config des agents.
-code=$(printf '%s\n' "$changed" | grep -vE '\.md$|^\.claude/|^\.gemini/|^\.codex/' | head -n 1)
+code=$(printf '%s\n' "$changed" | grep -vE '\.md$|^\.claude/|^\.codex/' | head -n 1)
 [ -z "$code" ] && exit 0
 
 # Un seul rappel par session.

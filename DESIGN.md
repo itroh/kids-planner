@@ -5,10 +5,6 @@ description: "Un programme de saison en vert jardin : sobre, aéré, où le cont
 
 # Design System: Pousse dehors
 
-> **Fichier 3 sur 7 · couleurs, polices, composants.**
-> **À quoi il sert :** dire à l'IA à quoi ressemble ton produit, pour qu'elle arrête de produire le design par défaut que tout le monde reconnaît (la police Inter partout, des dégradés violets). Briefe ton IA comme tu briefes un designer.
-> **Quand le remplir :** après `PRODUCT.md`. Une première version avant le code pour l'intention, complétée par les vraies valeurs une fois le premier écran construit.
-> **Comment :** en interview (voir `DEMARRER.md`), ou avec impeccable : `/impeccable document` propose une direction avant le code, puis relève les vraies valeurs dans le code. Les titres suivent le format DESIGN.md, que lisent impeccable et d'autres outils de design.
 > **Quand le mettre à jour :** à chaque changement de couleur, de police ou de composant, dans la même session.
 
 ## Overview

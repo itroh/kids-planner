@@ -1,9 +1,5 @@
 # Parcours : Pousse dehors
 
-> **Fichier 4 sur 7 · les étapes et le ton, avant le code.**
-> **À quoi il sert :** écrire le parcours avant les écrans. Quand il est clair, le build va vite.
-> **Quand le remplir :** après `PRODUCT.md` et `DESIGN.md`, avant la première ligne de code.
-> **Comment :** tu racontes, ton agent t'interviewe puis rédige. Ensuite, fais-le challenger : « Tu es [persona], sur [appareil], [contexte]. Relis chaque étape. Où est-ce que tu décroches ? »
 > **Quand le mettre à jour :** quand une étape change de but, de ce qu'elle demande ou de ce qu'elle renvoie. Dans le code, une seule source décrit les étapes : note dans `AGENTS.md` quel fichier fait foi.
 
 ## La promesse d'écran

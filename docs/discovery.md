@@ -1,9 +1,5 @@
 # Discovery : Pousse dehors
 
-> **Fichier 1 sur 7 · le problème, la cible, les hypothèses.**
-> **À quoi il sert :** répondre à « est-ce que ça vaut le coup, et pour qui ? » avant d'écrire du code. C'est la mémoire du pourquoi.
-> **Quand le remplir :** en premier.
-> **Comment :** en conversation. Tu racontes ce que tu as vécu ou observé, ton agent t'interviewe puis rédige (voir `DEMARRER.md`).
 > **Quand le mettre à jour :** quand un test confirme ou tue une hypothèse, quand la cible bouge (avec une entrée dans `docs/decisions.md`). Quand le produit vit, ce fichier devient `docs/strategy.md` : le pourquoi, qui change rarement.
 
 ## 1. Le problème

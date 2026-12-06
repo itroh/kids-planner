@@ -1,10 +1,8 @@
 # Journal des décisions
 
-> **Fichier 7 sur 7 · ce qui est tranché, et pourquoi.**
-> **À quoi il sert :** qu'aucun agent ne défasse en silence un choix déjà fait, et que personne ne rejoue les mêmes débats.
-> **Quand le remplir :** à la fin de la première session, ton agent y consigne les choix faits pendant l'interview. Ensuite, à chaque arbitrage.
-> **Comment :** une décision = une entrée datée, la plus récente en haut. On ne réécrit jamais une entrée : on en ajoute une nouvelle (« Remplace DEC-xx ») et on marque l'ancienne « remplacée ».
 > **Quand le mettre à jour :** chaque fois que tu tranches, que ce soit sur le produit, le design ou la technique. En ajout seul.
+
+Une décision = une entrée datée, la plus récente en haut. On ne réécrit jamais une entrée : on en ajoute une qui la remplace, et on marque l'ancienne « remplacée ». Les entrées entièrement remplacées sont rangées en bas, dans « Archivées ».
 
 Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) · **Source**.
 
@@ -105,13 +103,6 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 - **Conséquences :** remplace DEC-16 sur le point « sans base » et remplace DEC-25 (stockage local). `supabase/schema.sql` (table, règles d'accès), `src/lib/base.ts`, `src/lib/corrections.ts`, `scripts/sorties.ts` (`rangerDansLaBase`), `src/App.svelte` (connexion, `#/masquees`), `.github/workflows/site.yml` (secret `SUPABASE_SECRET_KEY`). Si Supabase est indisponible, la liste ne se charge pas.
 - **Source :** demande du 2026-12-05.
 
-### DEC-25 · 2026-12-05 · Corriger l'âge ou masquer une sortie, sur l'appareil · *remplacée par DEC-26*
-
-- **Décision :** sur chaque sortie, un pictogramme « Modifier ou signaler » ouvre l'âge minimum et l'âge maximum (modifiables, « non précisé » possible) et un bouton « Ne convient pas : masquer ». Les corrections vivent dans le stockage local, comme les favoris, et s'appliquent aussitôt à la liste, aux filtres et à la carte.
-- **Pourquoi :** une seule utilisatrice pour l'instant, qui veut corriger à la volée. Pas de serveur (DEC-16), donc pas d'envoi.
-- **Conséquences :** `src/lib/corrections.ts` (testé), `src/SortieResume.svelte`, `src/App.svelte`, `src/textes.ts`. Les corrections ne passent pas d'un appareil à l'autre ; aucun moyen encore de réafficher une sortie masquée. Quand d'autres parents viendront, remonter les corrections dans `donnees/` (piste « Signaler » de `docs/now.md`).
-- **Source :** demande du 2026-12-05.
-
 ### DEC-24 · 2026-12-04 · Veille des lieux par un agent chaque semaine, validée par une personne
 
 - **Décision :** les lieux qu'aucune source ouverte ne couvre (Théâtre 100 Noms, Stereolux, Muséum, musée Jules Verne, Machines de l'île, ciné-goûters) sont lus chaque lundi par un agent planifié. Il ajoute leurs sorties pour enfants dans `donnees/sorties-ajoutees.json` et ouvre une pull request ; une personne valide. Le script de la nuit fusionne ce fichier avec les deux sources (source « ajout »).
@@ -132,13 +123,6 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 - **Pourquoi :** les sorties y passent surtout en story (24 h), qu'aucune API de Meta ne donne, et le scraping est interdit. Brancher l'agrégat OpenAgenda n'ajoutait que 5 sorties sur 4 jours (voir `docs/spike-donnees.md`) : on ne sait pas encore ce qui manque vraiment.
 - **Conséquences :** `docs/now.md`. Les captures vont dans `releve-stories/`, ignoré par git : elles appartiennent à leurs auteurs et le dépôt est public (DEC-21).
 - **Source :** choix produit, sur la mesure du 2026-12-04.
-
-### DEC-21 · 2026-12-04 · Hébergé sur GitHub Pages, pour un usage personnel d'abord · *remplacée par DEC-29*
-
-- **Décision :** le dépôt devient public et le site est publié par GitHub Pages, via une action GitHub qui tourne à chaque push et chaque nuit vers 3 h. Remplace « Cloudflare Pages ou Netlify » de DEC-16.
-- **Pourquoi :** dans un premier temps, l'usage est personnel. GitHub Pages est gratuit pour un dépôt public et évite un compte de plus. Pour la même raison, la mesure GoatCounter et un fournisseur de fonds de carte passent à plus tard.
-- **Conséquences :** `.github/workflows/site.yml`, `AGENTS.md`, `docs/now.md`. GitHub suspend les actions programmées d'un dépôt public après 60 jours sans activité : un push ou un lancement à la main les relance.
-- **Source :** choix produit.
 
 ### DEC-20 · 2026-12-04 · L'activation, c'est toucher le bouton principal
 
@@ -279,3 +263,21 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 - **Pourquoi :** c'est l'âge où ateliers, lectures et visites deviennent possibles, et c'est le vécu à l'origine du projet.
 - **Conséquences :** `docs/discovery.md` §2, `PRODUCT.md`.
 - **Source :** interview starter pack, fichier 1.
+
+---
+
+## Archivées (entièrement remplacées)
+
+### DEC-25 · 2026-12-05 · Corriger l'âge ou masquer une sortie, sur l'appareil · *remplacée par DEC-26*
+
+- **Décision :** sur chaque sortie, un pictogramme « Modifier ou signaler » ouvre l'âge minimum et l'âge maximum (modifiables, « non précisé » possible) et un bouton « Ne convient pas : masquer ». Les corrections vivent dans le stockage local, comme les favoris, et s'appliquent aussitôt à la liste, aux filtres et à la carte.
+- **Pourquoi :** une seule utilisatrice pour l'instant, qui veut corriger à la volée. Pas de serveur (DEC-16), donc pas d'envoi.
+- **Conséquences :** `src/lib/corrections.ts` (testé), `src/SortieResume.svelte`, `src/App.svelte`, `src/textes.ts`. Les corrections ne passent pas d'un appareil à l'autre ; aucun moyen encore de réafficher une sortie masquée. Quand d'autres parents viendront, remonter les corrections dans `donnees/` (piste « Signaler » de `docs/now.md`).
+- **Source :** demande du 2026-12-05.
+
+### DEC-21 · 2026-12-04 · Hébergé sur GitHub Pages, pour un usage personnel d'abord · *remplacée par DEC-29*
+
+- **Décision :** le dépôt devient public et le site est publié par GitHub Pages, via une action GitHub qui tourne à chaque push et chaque nuit vers 3 h. Remplace « Cloudflare Pages ou Netlify » de DEC-16.
+- **Pourquoi :** dans un premier temps, l'usage est personnel. GitHub Pages est gratuit pour un dépôt public et évite un compte de plus. Pour la même raison, la mesure GoatCounter et un fournisseur de fonds de carte passent à plus tard.
+- **Conséquences :** `.github/workflows/site.yml`, `AGENTS.md`, `docs/now.md`. GitHub suspend les actions programmées d'un dépôt public après 60 jours sans activité : un push ou un lancement à la main les relance.
+- **Source :** choix produit.

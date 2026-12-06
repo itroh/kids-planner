@@ -1,9 +1,5 @@
 # Product
 
-> **Fichier 2 sur 7 · pour qui, la personnalité, la voix.**
-> **À quoi il sert :** le brief que tu donnerais à un designer ou à un rédacteur. Tout agent y trouve le ton juste ; le skill impeccable le lit avant chaque écran.
-> **Quand le remplir :** juste après `docs/discovery.md`.
-> **Comment :** en interview (voir `DEMARRER.md`), ou avec `/impeccable init` si impeccable est installé. Les titres restent en anglais : c'est le format qu'impeccable sait lire et mettre à jour.
 > **Quand le mettre à jour :** quand la cible, la promesse ou la voix changent, avec une entrée dans `docs/decisions.md`.
 
 ## Platform
