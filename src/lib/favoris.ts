@@ -2,7 +2,7 @@
 // car elle quitte sorties.json une fois passée sa date.
 import type { Sortie } from "../../scripts/sorties.ts";
 
-const CLE = "kids-planner:favoris";
+const CLE = "pousse-dehors:favoris"; // DEC-35 : nouvelle clé, les favoris de l'ancienne adresse ne sont pas repris
 
 /** Bascule une sortie dans la liste ; les favoris dont la date est passée tombent. */
 export function basculer(favoris: Sortie[], s: Sortie, aujourdhui: string): Sortie[] {
