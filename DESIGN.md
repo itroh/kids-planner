@@ -74,6 +74,12 @@ Première intention, testée sur une maquette :
 - **Fiche de sortie :** date et horaires en tête, avec la distance ; le titre en Bricolage ; les étiquettes (âge, type, gratuit) ; deux lignes de description ; un bouton « Voir la fiche ».
 - **Bouton principal :** une pilule vert jardin avec le texte en blanc, d'au moins 44 px de haut.
 
+## Logo (DEC-33)
+
+- **Symbole :** « la pousse dehors » : une pousse blanche à deux feuilles sur un sol en arc, un soleil rose à rayons, sur une tuile vert jardin (coins de 8 sur 32). Sur fond blanc, la pousse et le sol passent en vert jardin.
+- **Fichiers :** `public/logo.svg` (tuile, détaillée), `public/logo-symbole.svg` (sur blanc), `public/favicon.svg` (sans rayons ni nervures), `public/apple-touch-icon.png` (180 px, carré plein : iOS arrondit lui-même).
+- **Avec le nom :** le symbole à gauche, le nom en Bricolage Grotesque 800, vert jardin sur blanc ou blanc sur vert.
+
 ## Refonte DEC-30 (2026-12-05)
 
 Ce qui remplace ou complète les composants ci-dessus :
