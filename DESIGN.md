@@ -1,9 +1,9 @@
 ---
-name: "kids-planner"
+name: "Pousse dehors"
 description: "Un programme de saison en vert jardin : sobre, aéré, où le contenu des sorties donne envie."
 ---
 
-# Design System: kids-planner
+# Design System: Pousse dehors
 
 > **Fichier 3 sur 7 · couleurs, polices, composants.**
 > **À quoi il sert :** dire à l'IA à quoi ressemble ton produit, pour qu'elle arrête de produire le design par défaut que tout le monde reconnaît (la police Inter partout, des dégradés violets). Briefe ton IA comme tu briefes un designer.

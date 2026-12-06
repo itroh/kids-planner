@@ -1,4 +1,4 @@
-# Discovery : kids-planner (nom de travail)
+# Discovery : Pousse dehors
 
 > **Fichier 1 sur 7 · le problème, la cible, les hypothèses.**
 > **À quoi il sert :** répondre à « est-ce que ça vaut le coup, et pour qui ? » avant d'écrire du code. C'est la mémoire du pourquoi.

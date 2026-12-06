@@ -1,4 +1,4 @@
-# AGENTS.md : kids-planner (nom de travail)
+# AGENTS.md : Pousse dehors
 
 > **Fichier 5 sur 7 · la carte.**
 > **À quoi il sert :** c'est le seul fichier que tous les agents lisent à chaque session (Codex directement, Claude Code par `CLAUDE.md`, Gemini CLI par `GEMINI.md`). Il dit ce qui est toujours vrai et où trouver le reste.
