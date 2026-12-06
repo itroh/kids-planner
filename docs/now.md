@@ -11,7 +11,6 @@ Dernière revue : 2026-12-04
 ## Ce qui t'attend
 
 - [ ] Trouver 5 parents d'enfants de 3 à 9 ans (école, crèche) pour les entretiens H1.
-- [ ] Installer Node.js sur ton poste (nécessaire pour lancer le projet en local).
 
 - [ ] Relevé des stories, du 5 au 11 décembre : chaque fois qu'une story montre une sortie pour enfants, fais une capture et envoie-la depuis « Ajouter des sorties » (DEC-28). Le 12, l'agent compte dans la table `captures` (DEC-22).
 - [ ] Mettre en place l'ajout par capture (DEC-28) : coller `supabase/2026-12-05-captures.sql`, créer le compte robot, le webhook et les réglages de l'environnement cloud (étapes données en session le 2026-12-05).
