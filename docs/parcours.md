@@ -24,7 +24,7 @@
 ① On fait quoi aujourd'hui ?  →  ② Pour mes enfants  →  ③ Celle-là a l'air chouette, on y va
 ```
 
-Le parcours tient sur trois onglets, en bas de l'écran (DEC-30) : Sorties (la liste, avec la carte repliée), Carte (la carte dépliée) et Favoris. On n'est jamais « perdu » : les onglets ramènent à la liste avec les mêmes filtres. À chaque nouvelle visite, on repart sans filtre.
+Le parcours tient sur trois onglets, en bas de l'écran (DEC-30) : Sorties (la liste, avec la carte repliée), Carte (la carte dépliée, où l'on change aussi l'âge et le type) et Favoris. On n'est jamais « perdu » : les onglets ramènent à la liste avec les mêmes filtres. À chaque nouvelle visite, on repart sans filtre.
 
 ## ① On fait quoi aujourd'hui ?
 

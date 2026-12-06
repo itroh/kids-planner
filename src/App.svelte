@@ -26,6 +26,7 @@
   let position = $state<Point>(NANTES);
   let filtreOuvert = $state<"ages" | "types" | null>(null);
   const ouvrir = (f: "ages" | "types") => (filtreOuvert = filtreOuvert === f ? null : f);
+  let filtresCarte = $state(false);
   let choisie = $state<string | null>(null);
   let ages = $state<number[]>([]);
   const agesTries = $derived(textes.agesChoisis([...ages].sort((a, b) => a - b)));
@@ -150,6 +151,34 @@
   }
 </script>
 
+<!-- DEC-31 : deux filtres sur une ligne, Âge et Type ; chacun déplie ses pastilles dessous, un seul à la fois.
+     Les mêmes sur la liste et sur la carte ; sur la carte, sans titre visible (illisible sur le fond de carte). -->
+{#snippet filtres(ici: "liste" | "carte")}
+  <section class="filtres {ici}" id="{ici}-filtres" aria-labelledby={ici === "liste" ? "titre-filtres" : undefined} aria-label={ici === "carte" ? textes.filtres : undefined}>
+    <div class="ligne-filtres">
+      {#if ici === "liste"}<h2 id="titre-filtres" class="titre-filtres">{textes.filtres}</h2>{/if}
+      <button class="filtre" class:actif={ages.length} aria-expanded={filtreOuvert === "ages"} aria-controls="{ici}-filtre-ages" onclick={() => ouvrir("ages")} title={ages.length > 3 ? agesTries : undefined}>
+        {textes.filtreAge}{ages.length ? ` · ${resumeAges(ages)}` : ""}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+      <button class="filtre" class:actif={pilules.length} aria-expanded={filtreOuvert === "types"} aria-controls="{ici}-filtre-types" onclick={() => ouvrir("types")}>
+        {textes.filtreType}{pilules.length ? ` · ${pilules.length}` : ""}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+    </div>
+    <div class="puces" id="{ici}-filtre-ages" role="group" aria-label={textes.ages} hidden={filtreOuvert !== "ages"}>
+      {#each AGES as a (a)}
+        <button aria-pressed={ages.includes(a)} onclick={() => (ages = basculer(ages, a))}>{textes.ageEnfant(a)}</button>
+      {/each}
+    </div>
+    <div class="puces" id="{ici}-filtre-types" role="group" aria-label={textes.types} hidden={filtreOuvert !== "types"}>
+      {#each PILULES as p (p)}
+        <button aria-pressed={pilules.includes(p)} onclick={() => (pilules = basculer(pilules, p))}>{p}</button>
+      {/each}
+    </div>
+  </section>
+{/snippet}
+
 {#if ecran !== "carte"}
 <header>
   {#if ecran === "liste"}
@@ -224,16 +253,17 @@
     <Carte bind:this={carte} sorties={affichees} centre={position} choisie={surCarte?.id ?? null} choisir={(id) => (choisie = id)} />
     <div class="dessus">
       <div class="ligne">
-        <a class="replier" href="#/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6" /></svg>
-          {textes.replier}
-        </a>
         <div class="segments clair" role="radiogroup" aria-label="Jour">
           {#each jours as j, i (j)}
             <button role="radio" aria-checked={jour === j} aria-label={textes.jours[i]} onclick={() => (jour = j)}>{textes.joursCourts[i]}</button>
           {/each}
         </div>
+        <!-- Sur la carte, les filtres restent rangés derrière un picto ; le point dit qu'un filtre est appliqué. -->
+        <button class="ouvrir-filtres" class:actif={ages.length || pilules.length} aria-expanded={filtresCarte} aria-controls="carte-filtres" aria-label={ages.length || pilules.length ? textes.filtresAppliques : textes.filtres} title={textes.filtres} onclick={() => (filtresCarte = !filtresCarte)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+        </button>
       </div>
+      {#if filtresCarte}{@render filtres("carte")}{/if}
       <p class="compte-carte">{sorties === null ? textes.chargement : textes.nbSorties(affichees.length)}</p>
     </div>
     <div class="apercu">
@@ -259,30 +289,7 @@
 {/if}
 
 <main class="feuille" hidden={ecran !== "liste"}>
-  <!-- DEC-31 : deux filtres sur une ligne, Âge et Type ; chacun déplie ses pastilles dessous, un seul à la fois. -->
-  <section class="filtres" aria-labelledby="titre-filtres">
-    <div class="ligne-filtres">
-      <h2 id="titre-filtres" class="titre-filtres">{textes.filtres}</h2>
-      <button class="filtre" class:actif={ages.length} aria-expanded={filtreOuvert === "ages"} aria-controls="filtre-ages" onclick={() => ouvrir("ages")} title={ages.length > 3 ? agesTries : undefined}>
-        {textes.filtreAge}{ages.length ? ` · ${resumeAges(ages)}` : ""}
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-      </button>
-      <button class="filtre" class:actif={pilules.length} aria-expanded={filtreOuvert === "types"} aria-controls="filtre-types" onclick={() => ouvrir("types")}>
-        {textes.filtreType}{pilules.length ? ` · ${pilules.length}` : ""}
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-      </button>
-    </div>
-    <div class="puces" id="filtre-ages" role="group" aria-label={textes.ages} hidden={filtreOuvert !== "ages"}>
-      {#each AGES as a (a)}
-        <button aria-pressed={ages.includes(a)} onclick={() => (ages = basculer(ages, a))}>{textes.ageEnfant(a)}</button>
-      {/each}
-    </div>
-    <div class="puces" id="filtre-types" role="group" aria-label={textes.types} hidden={filtreOuvert !== "types"}>
-      {#each PILULES as p (p)}
-        <button aria-pressed={pilules.includes(p)} onclick={() => (pilules = basculer(pilules, p))}>{p}</button>
-      {/each}
-    </div>
-  </section>
+  {@render filtres("liste")}
 
   {#if ecran === "liste"}
     <a class="mini-carte" href="#/carte" aria-label={textes.deplierCarte}>
@@ -476,6 +483,11 @@
     align-items: center;
     gap: 8px;
   }
+  /* Sur la carte : boutons et pastilles détachés du fond par une ombre, comme les autres éléments posés dessus. */
+  .filtres.carte .filtre,
+  .filtres.carte .puces button {
+    box-shadow: 0 4px 14px rgba(15, 42, 34, 0.14);
+  }
   .titre-filtres {
     margin: 0 4px 0 0;
     font-size: 0.875rem;
@@ -597,22 +609,37 @@
   .ligne .segments {
     flex: 1;
   }
-  .replier {
+  .ouvrir-filtres {
+    position: relative;
     flex: none;
-    min-height: 44px;
-    padding: 0 16px 0 12px;
+    width: 44px;
+    height: 44px;
     border-radius: 999px;
+    border: 0;
+    background: #fff;
+    color: #0f4c3a;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 14px rgba(15, 42, 34, 0.18);
+    cursor: pointer;
+  }
+  .ouvrir-filtres[aria-expanded="true"] {
     background: #0f4c3a;
     color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 4px 14px rgba(15, 42, 34, 0.2);
   }
-  .replier svg,
-  .recentrer svg {
+  .ouvrir-filtres.actif::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #0f4c3a;
+    border: 2px solid #fff;
+  }
+  .recentrer svg,
+  .ouvrir-filtres svg {
     width: 20px;
     height: 20px;
   }

@@ -90,7 +90,7 @@ Ce qui remplace ou complète les composants ci-dessus :
 - **Feuille :** le contenu est posé sur une feuille blanche aux coins de 28 px, qui remonte de 28 px sur l'en-tête.
 - **Résumé de sortie :** coins de 22 px ; en tête l'horaire (vert, gras) à gauche et la distance à droite, sur une ligne ; pas de tuile (DEC-31). Bouton principal « Voir » + mappemonde. Sur la carte dépliée, sans description.
 - **Barre d'onglets :** pilule #0F2A22 flottante en bas (64 px), icône au-dessus du libellé ; onglet actif sur fond blanc. Compteurs : rose plein pour les favoris, pointillés pour « à revoir ».
-- **Carte dépliée :** plein écran ; points ronds vert jardin cerclés de blanc (24 px) ; le point de la sortie touchée grossit (34 px) et passe en rose (DEC-31). Le résumé choisi flotte en bas, au-dessus des onglets.
+- **Carte dépliée :** plein écran ; points ronds vert jardin cerclés de blanc (24 px) ; le point de la sortie touchée grossit (34 px) et passe en rose (DEC-31). Le résumé choisi flotte en bas, au-dessus des onglets. En haut, pas de bouton pour revenir (l'onglet Sorties du bas le fait) : les jours, puis à leur droite un bouton rond de 44 px avec seulement un picto (trois traits) : il déplie dessous les mêmes filtres Âge et Type que la liste (même état partagé), sans le titre « Filtres », avec une ombre. Ouvert, il passe en plein vert ; un point vert cerclé de blanc dans son coin signale qu'un filtre est appliqué.
 - **Panneau de correction :** remonte du bas (coins 28 px), fond assombri ; âges en pastilles qu'on fait défiler.
 
 ## Do's and Don'ts
