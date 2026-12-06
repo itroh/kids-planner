@@ -33,7 +33,7 @@ Un site web, mobile d'abord, qui montre en un seul endroit les sorties adaptées
 Site statique, sans serveur ; les sorties vivent dans une base Supabase (DEC-16, DEC-26) :
 - **Données :** un script TypeScript, lancé chaque nuit vers 3 h par GitHub Actions, lit l'agenda de Nantes Métropole et la base régionale, applique les règles (3-9 ans, avant 20 h, catégories, 5 pilules), produit `sorties.json` et range les sorties dans la base (avec le secret `SUPABASE_SECRET_KEY`). Les sources sont décrites dans [`docs/spike-donnees.md`](docs/spike-donnees.md).
 - **Site :** Vite + Svelte en TypeScript ; lit la base Supabase ; carte Leaflet + OpenStreetMap ; favoris en stockage local. La gérante se connecte (« Gérer les sorties ») pour corriger l'âge, masquer une sortie et envoyer des captures de sorties (DEC-28).
-- **Hébergement :** Cloudflare Pages, accès réservé par Cloudflare Access (DEC-29, remplace DEC-21). `.github/workflows/site.yml` vérifie, récupère les sorties, construit et publie à chaque push sur `main` et chaque nuit vers 3 h. **Mesure :** GoatCounter, plus tard.
+- **Hébergement :** Cloudflare Pages, projet `pousse-dehors`, site ouvert et non référencé (DEC-35, remplace la partie accès de DEC-29). L'ancienne adresse `kids-planner-3xa.pages.dev` redirige vers la nouvelle. `.github/workflows/site.yml` vérifie, récupère les sorties, construit et publie à chaque push sur `main` et chaque nuit vers 3 h. **Mesure :** GoatCounter, plus tard.
 
 Node.js 24 ou plus.
 

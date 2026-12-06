@@ -1,6 +1,6 @@
 # Pousse dehors : les sorties pour enfants autour de Nantes
 
-**Le site : [kids-planner-3xa.pages.dev](https://kids-planner-3xa.pages.dev/)**, réservé aux personnes invitées (code reçu par e-mail).
+**Le site : [pousse-dehors.pages.dev](https://pousse-dehors.pages.dev/)** (adresse à confirmer au premier déploiement), ouvert sans connexion et non référencé.
 
 Un mercredi, un samedi ou un jour de vacances, un parent se demande « on fait quoi aujourd'hui ? ». Pousse dehors montre sur une liste et une carte les sorties pour les enfants de 3 à 9 ans, aujourd'hui, demain et après-demain, à Nantes et jusqu'à une heure de route : lectures en médiathèque, ateliers au musée, spectacles, marchés de Noël.
 
