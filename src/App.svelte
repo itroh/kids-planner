@@ -24,7 +24,8 @@
   let erreur = $state(false);
   let jour = $state(jours[0]!);
   let position = $state<Point>(NANTES);
-  let localise = $state(false);
+  let filtreOuvert = $state<"ages" | "types" | null>(null);
+  const ouvrir = (f: "ages" | "types") => (filtreOuvert = filtreOuvert === f ? null : f);
   let choisie = $state<string | null>(null);
   let ages = $state<number[]>([]);
   let pilules = $state<string[]>([]);
@@ -128,7 +129,6 @@
   // DEC-06 : on demande la position sans bloquer ; sans réponse, on reste centré sur Nantes.
   navigator.geolocation?.getCurrentPosition((p) => {
     position = { lat: p.coords.latitude, lon: p.coords.longitude };
-    localise = true;
   });
 
   const actives = $derived(appliquer((sorties ?? []).filter((s) => s.statut === "actif")));
@@ -152,18 +152,15 @@
 {#if ecran !== "carte"}
 <header>
   {#if ecran === "liste"}
+    <!-- DEC-31 : « Autour de toi » masqué, le lieu passera dans les filtres. -->
     <div class="barre">
-      <p class="lieu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-        {localise ? textes.autourDeToi : textes.autourDeNantes}
-      </p>
+      <h1>{textes.promesse}</h1>
       {#if !connectee}
         <a class="connexion" href="#/gerer" aria-label={textes.seConnecter} title={textes.seConnecter}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" /></svg>
         </a>
       {/if}
     </div>
-    <h1>{textes.promesse} <span class="etoile" aria-hidden="true">✦</span></h1>
     <div class="segments" role="radiogroup" aria-label="Jour">
       {#each jours as j, i (j)}
         <button role="radio" aria-checked={jour === j} onclick={() => (jour = j)}>{textes.jours[i]}</button>
@@ -252,6 +249,7 @@
           basculerFavori={() => basculerFavori(surCarte)}
           corriger={connectee ? (c) => corriger(surCarte.id, c) : undefined}
           aRevoir={aRevoir.get(surCarte.id)}
+          sansDescription
         />
       {/if}
     </div>
@@ -259,23 +257,28 @@
 {/if}
 
 <main class="feuille" hidden={ecran !== "liste"}>
+  <!-- DEC-31 : deux filtres sur une ligne, Âge et Type ; chacun déplie ses pastilles dessous, un seul à la fois. -->
   <section class="filtres" aria-label="Filtres">
-    <fieldset>
-      <legend>{textes.ages}</legend>
-      <div class="puces">
-        {#each AGES as a (a)}
-          <button aria-pressed={ages.includes(a)} onclick={() => (ages = basculer(ages, a))}>{textes.ageEnfant(a)}</button>
-        {/each}
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>{textes.types}</legend>
-      <div class="puces">
-        {#each PILULES as p (p)}
-          <button aria-pressed={pilules.includes(p)} onclick={() => (pilules = basculer(pilules, p))}>{p}</button>
-        {/each}
-      </div>
-    </fieldset>
+    <div class="ligne-filtres">
+      <button class="filtre" class:actif={ages.length} aria-expanded={filtreOuvert === "ages"} aria-controls="filtre-ages" onclick={() => ouvrir("ages")}>
+        {textes.filtreAge}{ages.length ? ` · ${textes.agesChoisis([...ages].sort((a, b) => a - b))}` : ""}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+      <button class="filtre" class:actif={pilules.length} aria-expanded={filtreOuvert === "types"} aria-controls="filtre-types" onclick={() => ouvrir("types")}>
+        {textes.filtreType}{pilules.length ? ` · ${pilules.length}` : ""}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+    </div>
+    <div class="puces" id="filtre-ages" role="group" aria-label={textes.ages} hidden={filtreOuvert !== "ages"}>
+      {#each AGES as a (a)}
+        <button aria-pressed={ages.includes(a)} onclick={() => (ages = basculer(ages, a))}>{textes.ageEnfant(a)}</button>
+      {/each}
+    </div>
+    <div class="puces" id="filtre-types" role="group" aria-label={textes.types} hidden={filtreOuvert !== "types"}>
+      {#each PILULES as p (p)}
+        <button aria-pressed={pilules.includes(p)} onclick={() => (pilules = basculer(pilules, p))}>{p}</button>
+      {/each}
+    </div>
   </section>
 
   {#if ecran === "liste"}
@@ -301,7 +304,7 @@
       {#if ages.length || pilules.length}<button class="bouton secondaire" onclick={toutVoir}>{textes.toutVoir}</button>{/if}
     </div>
   {:else}
-    <h2 class="compte">{textes.jours[jours.indexOf(jour)]} <span>{textes.nbSorties(affichees.length)}</span></h2>
+    <p class="compte">{textes.nbSorties(affichees.length)}</p>
     <ol>
       {#each affichees as s (s.id)}
         <li><SortieResume
@@ -334,23 +337,21 @@
   }
   header {
     color: #fff;
-    padding: 20px 20px 48px;
+    padding: 12px 16px 36px;
     max-width: 720px;
     margin: 0 auto;
     display: grid;
-    gap: 14px;
+    gap: 10px;
   }
   header h1 {
     font-family: "Bricolage Grotesque", sans-serif;
     font-weight: 800;
-    font-size: 2.1rem;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
+    /* une seule ligne, même sur un petit téléphone (DEC-31) */
+    font-size: min(1.75rem, 5.4vw);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     margin: 0;
-    max-width: 12ch;
-  }
-  .etoile {
-    color: #ff8fb8;
+    white-space: nowrap;
   }
   .barre {
     display: flex;
@@ -370,10 +371,6 @@
     background: rgba(255, 255, 255, 0.14);
     font-size: 0.875rem;
     font-weight: 700;
-  }
-  .lieu svg {
-    width: 16px;
-    height: 16px;
   }
   svg {
     fill: none;
@@ -441,12 +438,13 @@
     position: relative;
     background: #fff;
     border-radius: 28px 28px 0 0;
-    margin: -28px auto 0;
-    min-height: calc(100vh - 200px);
-    padding: 24px 20px 112px;
+    margin: -24px auto 0;
+    min-height: calc(100vh - 120px);
+    padding: 16px 16px 104px;
     max-width: 720px;
     box-sizing: border-box;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: 16px;
   }
@@ -461,42 +459,53 @@
     color: #4a5f57;
   }
   .compte {
-    margin: 8px 0 -4px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-family: "Bricolage Grotesque", sans-serif;
-    font-weight: 800;
-    font-size: 1.3rem;
-  }
-  .compte span {
-    font-family: "Atkinson Hyperlegible", sans-serif;
-    font-weight: 400;
+    margin: 0 0 -8px;
     font-size: 0.875rem;
     color: #4a5f57;
   }
-  fieldset {
-    border: 0;
-    margin: 0;
-    padding: 0;
-    min-width: 0;
-  }
-  legend {
-    font-weight: 700;
-    font-size: 0.875rem;
-    margin-bottom: 6px;
-  }
   .filtres {
     display: grid;
-    gap: 12px;
+    gap: 10px;
+  }
+  .ligne-filtres {
+    display: flex;
+    gap: 8px;
+  }
+  .filtre {
+    min-height: 44px;
+    padding: 0 12px 0 16px;
+    border-radius: 999px;
+    border: 2px solid #d5e2dc;
+    background: #fff;
+    color: #0f2a22;
+    font: inherit;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .filtre.actif {
+    border-color: #0f4c3a;
+    background: #0f4c3a;
+    color: #fff;
+  }
+  .filtre svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.15s;
+  }
+  .filtre[aria-expanded="true"] svg {
+    transform: rotate(180deg);
   }
   .puces {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin: 0 -20px;
-    padding: 0 20px 2px;
+  }
+  .puces[hidden] {
+    display: none;
   }
   .puces button,
   .bouton {
@@ -525,7 +534,7 @@
   .mini-carte {
     position: relative;
     display: block;
-    height: 96px;
+    height: 80px;
     border-radius: 20px;
     overflow: hidden;
     isolation: isolate;

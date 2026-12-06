@@ -3,20 +3,19 @@
   import PourQui from "./PourQui.svelte";
   import { age, distance, horaire, type SortieAffichee } from "./lib/affichage.ts";
   import type { Correction as Changement } from "./lib/corrections.ts";
-  import { stylePilule } from "./lib/pilules.ts";
   import { textes } from "./textes.ts";
 
   let {
-    s, aujourdhui, heure, ages, choisie, favori, basculerFavori, corriger, aRevoir,
+    s, aujourdhui, heure, ages, choisie, favori, basculerFavori, corriger, aRevoir, sansDescription = false,
   }: {
     s: SortieAffichee; aujourdhui: string; heure: string; ages: number[]; choisie: boolean; favori: boolean; basculerFavori: () => void;
     corriger?: (c: Changement) => void; // seulement quand la gérante est connectée
     aRevoir?: string; // le motif, quand une capture a été publiée avec un doute (DEC-28) ; vu seulement par la gérante
+    sansDescription?: boolean; // l'aperçu sur la carte dépliée reste court (DEC-31)
   } = $props();
 
   let copie = $state(false);
   let edition = $state(false);
-  const tuile = $derived(stylePilule(s));
 
   const lien = $derived(
     s.lienOrganisateur ? { href: s.lienOrganisateur, texte: textes.voirOrganisateur }
@@ -38,15 +37,10 @@
 </script>
 
 <article id={s.id} class:choisie>
-  <div class="tete">
-    <span class="tuile" style:background={tuile.teinte}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={tuile.picto} /></svg>
-    </span>
-    <p class="quand">
-      <span>{horaire(s, aujourdhui, heure)}</span>
-      <span>{distance(s.km)}{s.ville ? ` · ${s.ville}` : ""}</span>
-    </p>
-  </div>
+  <p class="quand">
+    <span>{horaire(s, aujourdhui, heure)}</span>
+    <span>{distance(s.km)}{s.ville ? ` · ${s.ville}` : ""}</span>
+  </p>
   <h2>{s.titre}</h2>
   <ul class="etiquettes">
     <li>{age(s)}</li>
@@ -58,7 +52,7 @@
   </ul>
   {#if aRevoir}<p class="discret">{aRevoir}</p>{/if}
   <PourQui {s} {ages} />
-  {#if s.description}<p class="description">{s.description}</p>{/if}
+  {#if s.description && !sansDescription}<p class="description">{s.description}</p>{/if}
 
   <div class="actions">
     {#if lien}
@@ -99,7 +93,7 @@
     background: #fff;
     border: 1px solid #d5e2dc;
     border-radius: 22px;
-    padding: 14px 14px 6px;
+    padding: 12px 14px 4px;
     display: grid;
     gap: 8px;
     scroll-margin-top: 16px;
@@ -107,21 +101,6 @@
   article.choisie {
     border: 2px solid #0f4c3a;
   }
-  .tete {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .tuile {
-    flex: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    color: #0f4c3a;
-  }
-  .tuile svg,
   .bouton svg,
   .pictos svg {
     fill: none;
@@ -130,14 +109,16 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .tuile svg,
   .pictos svg {
     width: 22px;
     height: 22px;
   }
+  /* horaire à gauche, distance à droite, sur une ligne (DEC-31) */
   .quand {
     margin: 0;
-    display: grid;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
     font-size: 0.875rem;
     font-weight: 700;
     color: #0f4c3a;
@@ -145,6 +126,7 @@
   .quand span:last-child {
     font-weight: 400;
     color: #4a5f57;
+    text-align: right;
   }
   h2 {
     font-family: "Bricolage Grotesque", sans-serif;

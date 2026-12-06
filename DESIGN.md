@@ -78,13 +78,13 @@ Première intention, testée sur une maquette :
 
 Ce qui remplace ou complète les composants ci-dessus :
 
-- **En-tête :** vert plein, pastille « Autour de toi », titre « On fait quoi aujourd'hui ? » (Bricolage 800, ~34 px) avec une étoile rose, choix du jour **segmenté** (fond blanc translucide, jour choisi en blanc plein).
+- **En-tête :** vert plein et compact (DEC-31) : le titre « On fait quoi aujourd'hui ? » sur une seule ligne (Bricolage 800, jusqu'à 28 px, réduit sur petit écran), le picto de connexion à droite, puis le choix du jour **segmenté** (fond blanc translucide, jour choisi en blanc plein).
+- **Filtres :** deux boutons pilule « Âge » et « Type » sur une ligne (chevron, plein vert quand un choix est fait, avec son résumé) ; chacun déplie ses pastilles dessous, un seul groupe ouvert à la fois.
 - **Connexion :** déconnectée, un picto silhouette rond (44 px, blanc translucide) en haut à droite de l'en-tête mène au formulaire.
 - **Feuille :** le contenu est posé sur une feuille blanche aux coins de 28 px, qui remonte de 28 px sur l'en-tête.
-- **Résumé de sortie :** coins de 22 px ; en tête une **tuile** de 44 px (coins 14 px) teintée selon la pilule avec son pictogramme, puis l'horaire et la distance l'un sous l'autre. Bouton principal « Voir » + mappemonde.
-- **Teintes des pilules** (fonds seulement, texte vert dessus) : Histoires #D9EDE3, Ateliers et jeux #FFE3EE, Spectacles #E7E4F7, Expos et visites #E6EFCF, Fêtes et marchés #F7EAD6, sans pilule #E6EEEA. Le type reste toujours écrit.
+- **Résumé de sortie :** coins de 22 px ; en tête l'horaire (vert, gras) à gauche et la distance à droite, sur une ligne ; pas de tuile (DEC-31). Bouton principal « Voir » + mappemonde. Sur la carte dépliée, sans description.
 - **Barre d'onglets :** pilule #0F2A22 flottante en bas (64 px), icône au-dessus du libellé ; onglet actif sur fond blanc. Compteurs : rose plein pour les favoris, pointillés pour « à revoir ».
-- **Carte dépliée :** plein écran ; points ronds cerclés de blanc, teintés selon la pilule ; le point choisi grossit et passe en vert. Le résumé choisi flotte en bas, au-dessus des onglets.
+- **Carte dépliée :** plein écran ; points ronds vert jardin cerclés de blanc (24 px) ; le point de la sortie touchée grossit (34 px) et passe en rose (DEC-31). Le résumé choisi flotte en bas, au-dessus des onglets.
 - **Panneau de correction :** remonte du bas (coins 28 px), fond assombri ; âges en pastilles qu'on fait défiler.
 
 ## Do's and Don'ts

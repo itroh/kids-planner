@@ -10,6 +10,15 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-31 · 2026-12-06 · Moins de hauteur : en-tête compact, filtres sur une ligne
+
+- **Décision :** l'en-tête vert ne garde que le titre, sur une seule ligne, le picto de connexion et le choix du jour. « Autour de toi / de Nantes » est masqué : le lieu reviendra dans les filtres. Les filtres tiennent sur une ligne : deux boutons « Âge » et « Type », qui résument le choix (« Âge · 3, 6 ans », « Type · 2 ») et déplient chacun leurs pastilles dessous, un seul à la fois ; âges et types ne sont jamais mélangés. Le compteur de sorties devient une ligne discrète. Sur chaque sortie, plus de tuile ni de picto devant le titre (le sens du picto n'était pas clair), et l'horaire et la distance tiennent sur une ligne. Sur la carte dépliée, l'aperçu de la sortie n'a pas de description. La carte repliée passe à 80 px.
+- **Pourquoi :** trop de hauteur pour du contenu peu utile (retour du 2026-12-06 sur téléphone).
+- **Conséquences :** `src/App.svelte`, `src/SortieResume.svelte`, `src/textes.ts`, `DESIGN.md`, `docs/parcours.md`. Les teintes et pictos des pilules disparaissent aussi de la carte : points vert jardin, la sortie touchée en rose et plus grosse (`src/lib/pilules.ts` supprimé). Complète DEC-30.
+- **Source :** retour en session le 2026-12-06.
+
+---
+
 ### DEC-30 · 2026-12-05 · Refonte de l'interface : onglets en bas, carte dépliée, feuille blanche
 
 - **Décision :** même charte (vert jardin, rose bonbon, Bricolage et Atkinson), rendue plus vivante. En-tête vert avec « On fait quoi aujourd'hui ? » et un choix du jour segmenté ; une feuille blanche aux coins arrondis remonte dessus. Barre d'onglets flottante en bas : Sorties, Carte, Favoris, et Gérer pour la gérante connectée. La carte est repliée en bandeau dans la liste ; dépliée (`#/carte`), elle prend l'écran et une sortie touchée s'y affiche avec le même résumé et les mêmes actions que dans la liste. Le bouton principal devient « Voir » avec une mappemonde (le nom complet reste lu par les lecteurs d'écran). Chaque pilule a une teinte pâle et un pictogramme, sur la tuile de la sortie et sur son point de carte ; le type reste écrit en étiquette. Le crayon de la gérante ouvre un panneau qui remonte du bas (âges en pastilles, « Masquer », « Fermer »), le même partout. La gestion (envois et sorties masquées) devient un onglet ; la connexion passe par un picto (silhouette) en haut à droite de l'en-tête, visible seulement déconnectée.

@@ -29,7 +29,7 @@ Le parcours tient sur trois onglets, en bas de l'écran (DEC-30) : Sorties (la l
 ## ① On fait quoi aujourd'hui ?
 
 - **But :** voir tout de suite ce qui existe aujourd'hui autour de soi, sans rien remplir.
-- **On demande :** rien. Le navigateur propose la géolocalisation ; si le parent refuse ou si elle échoue, on centre sur Nantes et on affiche « Autour de Nantes ». Changer de lieu n'est pas dans la V1 (DEC-18).
+- **On demande :** rien. Le navigateur propose la géolocalisation ; si le parent refuse ou si elle échoue, on centre sur Nantes. Le lieu n'est plus affiché (DEC-31) : il reviendra dans les filtres. Changer de lieu n'est pas dans la V1 (DEC-18).
 - **On renvoie :** la carte repliée en haut, la liste dessous, les sorties du jour. Toucher la carte (ou l'onglet Carte) la déplie : chaque point ouvre la sortie, avec le même résumé et les mêmes actions que dans la liste. Celles qui ont déjà commencé restent, avec leur horaire de fin (« Jusqu'à 17 h ») ; celles qui sont terminées disparaissent. Une sortie qui commence à 20 h ou plus n'apparaît jamais. Chaque sortie montre l'horaire, la distance, l'âge conseillé, le type, et les étiquettes « Gratuit » ou « Réservation nécessaire ».
 - **Mots bannis :** « géolocalisation », « événement », « programmation », « jeune public ».
 - **Sortie :** une sortie attire l'œil (→ ③), ou le parent veut affiner (→ ②).

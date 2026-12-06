@@ -4,7 +4,6 @@
   import "leaflet/dist/leaflet.css";
   import type { SortieAffichee } from "./lib/affichage.ts";
   import type { Point } from "./lib/geo.ts";
-  import { stylePilule } from "./lib/pilules.ts";
 
   // mini : l'aperçu replié de la liste, sans geste ; le lien qui l'entoure ouvre la carte dépliée (DEC-30).
   let {
@@ -41,13 +40,10 @@
   $effect(() => {
     reperes.clearLayers();
     for (const s of sorties) {
-      const { teinte, picto } = stylePilule(s);
       const choisi = s.id === choisie;
-      const taille = mini ? 22 : choisi ? 52 : 40;
-      // Des pastilles dessinées plutôt que des images : rien à charger, la teinte suit la pilule (DESIGN.md).
-      const html = `<span class="point${choisi ? " choisi" : ""}" style="background:${choisi ? "#0F4C3A" : teinte}">${
-        mini ? "" : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${picto}"/></svg>`
-      }</span>`;
+      const taille = mini ? 16 : choisi ? 34 : 24;
+      // Des ronds dessinés plutôt que des images : rien à charger ; vert jardin, la sortie touchée en rose (DEC-31).
+      const html = `<span class="point${choisi ? " choisi" : ""}"></span>`;
       L.marker([s.lat, s.lon], {
         icon: L.divIcon({ html, className: "repere", iconSize: [taille, taille] }),
         title: s.titre,
@@ -73,27 +69,18 @@
     pointer-events: none;
   }
   :global(.repere .point) {
-    display: grid;
-    place-items: center;
+    display: block;
     width: 100%;
     height: 100%;
     box-sizing: border-box;
     border-radius: 50%;
     border: 3px solid #fff;
-    box-shadow: 0 4px 12px rgba(15, 42, 34, 0.25);
-    color: #0f4c3a;
+    background: #0f4c3a;
+    box-shadow: 0 3px 10px rgba(15, 42, 34, 0.25);
   }
   :global(.repere .point.choisi) {
-    color: #fff;
-  }
-  :global(.repere svg) {
-    width: 55%;
-    height: 55%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    background: #ff8fb8;
+    border-width: 4px;
   }
   :global(.repere:focus-visible) {
     outline: 3px solid #ff8fb8;
