@@ -1,7 +1,5 @@
 # Discovery : Pousse dehors
 
-> **Quand le mettre à jour :** quand un test confirme ou tue une hypothèse, quand la cible bouge (avec une entrée dans `docs/decisions.md`). Quand le produit vit, ce fichier devient `docs/strategy.md` : le pourquoi, qui change rarement.
-
 ## 1. Le problème
 
 ### Le déclencheur

@@ -1,7 +1,6 @@
 # Spike données (H2) : les sorties pour enfants autour de Nantes
 
-> **À quoi il sert :** garder la trace du test H2 de [`docs/discovery.md`](discovery.md) : quelles sources existent, ce qu'elles contiennent, combien de sorties elles donnent. Les conclusions vivent dans discovery ; ce fichier garde le détail.
-> **Quand le mettre à jour :** quand une source est ajoutée, abandonnée ou change de format.
+Ce fichier garde la trace du test H2 de [`docs/discovery.md`](discovery.md) : quelles sources existent, ce qu'elles contiennent, combien de sorties elles donnent. Les conclusions sont dans discovery, le détail ici.
 
 Mesuré le 2026-12-04 (un vendredi), sur le samedi 5, le dimanche 6 et le mercredi 9 décembre 2026.
 

@@ -1,7 +1,5 @@
 # Maintenant, ensuite, plus tard
 
-> **Quand le mettre à jour :** à chaque session (ton agent le fait en fin de session), et une revue par semaine. Une tâche livrée sort de la liste.
-
 Dernière revue : 2026-12-06
 
 ## Maintenant

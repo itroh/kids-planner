@@ -26,5 +26,5 @@ deja="$gitdir/rappel-doc-${session:-inconnue}"
 [ -e "$deja" ] && exit 0
 touch "$deja"
 
-echo "Rappel doc : des fichiers de code ont changé, aucun fichier de doc. Vérifie la table « Contrat de maintenance » d'AGENTS.md. S'il n'y a rien à y reporter, conclus sans rien modifier." >&2
+echo "Rappel doc : des fichiers de code ont changé, aucun fichier de doc. Vérifie la table « La doc » d'AGENTS.md. S'il n'y a rien à y reporter, conclus sans rien modifier." >&2
 exit 2

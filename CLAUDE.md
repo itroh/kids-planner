@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-La carte du projet vit dans [AGENTS.md](AGENTS.md), le format que lisent aussi Codex, Cursor et Gemini CLI. Claude Code l'importe grâce à la ligne suivante :
+Les consignes communes à tous les agents sont dans AGENTS.md, importé ici :
 
 @AGENTS.md
 
-Ajoute ici seulement ce qui ne concerne que Claude Code (ses hooks, ses skills).
+Ce fichier ne reçoit que ce qui est propre à Claude Code : ses hooks (`.claude/hooks/`) et ses skills.

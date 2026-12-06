@@ -5,8 +5,6 @@ description: "Un programme de saison en vert jardin : sobre, aéré, où le cont
 
 # Design System: Pousse dehors
 
-> **Quand le mettre à jour :** à chaque changement de couleur, de police ou de composant, dans la même session.
-
 ## Overview
 
 **Creative North Star : « Le programme de saison »**

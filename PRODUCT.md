@@ -1,7 +1,5 @@
 # Product
 
-> **Quand le mettre à jour :** quand la cible, la promesse ou la voix changent, avec une entrée dans `docs/decisions.md`.
-
 ## Platform
 
 web

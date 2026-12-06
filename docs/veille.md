@@ -1,8 +1,8 @@
 # Veille des lieux : la consigne
 
-> **À quoi il sert :** la liste des lieux qu'aucune source ouverte ne couvre bien, et la marche à suivre pour ajouter leurs sorties pour enfants. Un agent la suit chaque lundi ; un humain peut la suivre aussi.
-> **Pourquoi :** DEC-24. Le détail des trous vit dans [`docs/spike-donnees.md`](spike-donnees.md) (section « Veille »).
-> **Quand le mettre à jour :** quand un lieu entre ou sort de la liste, ou quand une règle change.
+La liste des lieux qu'aucune source ouverte ne couvre bien, et la marche à suivre pour ajouter leurs sorties pour enfants. Un agent la suit chaque lundi ; un humain peut la suivre aussi.
+
+Décidé par DEC-24. Le détail des trous vit dans [`docs/spike-donnees.md`](spike-donnees.md) (section « Veille »).
 
 ## Les lieux à surveiller
 

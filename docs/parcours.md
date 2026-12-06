@@ -1,7 +1,5 @@
 # Parcours : Pousse dehors
 
-> **Quand le mettre à jour :** quand une étape change de but, de ce qu'elle demande ou de ce qu'elle renvoie. Dans le code, une seule source décrit les étapes : note dans `AGENTS.md` quel fichier fait foi.
-
 ## La promesse d'écran
 
 **Les sorties pour tes enfants, aujourd'hui, autour de toi.**
@@ -87,7 +85,7 @@ Ce n'est pas une étape du parcours : c'est un écran à part, pour retrouver ce
 
 ## Lexique
 
-Référence interne : l'utilisateur ne voit jamais ce tableau en bloc, chaque traduction apparaît là où le mot tombe.
+Pour l'équipe seulement. Ce tableau n'apparaît pas dans le site : on y pioche le bon mot au moment de l'écrire.
 
 | Jargon | Ce qu'on dit à la place |
 |---|---|

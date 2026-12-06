@@ -1,10 +1,8 @@
 # Journal des décisions
 
-> **Quand le mettre à jour :** chaque fois que tu tranches, que ce soit sur le produit, le design ou la technique. En ajout seul.
+Les plus récentes d'abord. Chaque entrée porte un numéro DEC-xx, une date et un titre, puis quatre lignes : ce qui est décidé, la raison, les fichiers et écrans touchés, et d'où vient la décision.
 
-Une décision = une entrée datée, la plus récente en haut. On ne réécrit jamais une entrée : on en ajoute une qui la remplace, et on marque l'ancienne « remplacée ». Les entrées entièrement remplacées sont rangées en bas, dans « Archivées ».
-
-Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) · **Source**.
+Une entrée publiée ne change plus. Pour revenir sur un choix, on écrit une nouvelle entrée qui le dit, et l'ancienne reçoit la mention « remplacée par DEC-xx ». Quand plus rien d'une entrée ne tient, elle descend dans « Archivées », en bas du fichier.
 
 ---
 
@@ -185,7 +183,7 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 - **Décision :** l'agent peut pousser sur `main` pour la doc, le texte ou une petite correction. Pour un sujet structurant (stack, modèle de données, parcours, design), il demande avant. Chaque itération est testée par une personne avant d'être considérée comme finie.
 - **Pourquoi :** garder la main sur ce qui engage le produit, sans freiner le reste.
 - **Conséquences :** `AGENTS.md`, section « Comment tu travailles avec moi ».
-- **Source :** interview starter pack, fichier 5.
+- **Source :** entretien de cadrage, `AGENTS.md`.
 
 ### DEC-11 · 2026-12-04 · Sur la fiche, l'organisateur est l'action principale
 
@@ -199,7 +197,7 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 - **Décision :** on peut garder une sortie en favori et la retirer, sans compte. Un écran « Mes favoris » les regroupe. Modifie DEC-02, qui excluait les favoris.
 - **Pourquoi :** le besoin « je garde ça pour plus tard » existe, et le stockage local ne demande pas de compte.
 - **Conséquences :** `docs/parcours.md` (étape ④ et écran « Mes favoris »), périmètre dans `docs/discovery.md`. Les favoris ne passent pas d'un appareil à l'autre.
-- **Source :** interview starter pack, fichier 4.
+- **Source :** entretien de cadrage, `docs/parcours.md`.
 
 ### DEC-09 · 2026-12-04 · La liste montre ce qui est encore possible, et repart à zéro à chaque visite
 
@@ -213,56 +211,56 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 - **Décision :** des pilules « Aujourd'hui · Demain · Après-demain », sans sélecteur de date. Remplace la formule « le jour et le week-end » de DEC-02.
 - **Pourquoi :** la V1 vise la dernière minute ; le besoin porte surtout sur le mercredi et le week-end. Planifier à l'avance, quel que soit le jour, reste la direction à terme.
 - **Conséquences :** `docs/parcours.md` étape ②, périmètre dans `docs/discovery.md`, « Plus tard » dans `docs/now.md`.
-- **Source :** interview starter pack, fichier 4.
+- **Source :** entretien de cadrage, `docs/parcours.md`.
 
 ### DEC-07 · 2026-12-04 · Avec plusieurs enfants, on montre ce qui convient à au moins un
 
 - **Décision :** on coche les âges des enfants. Une sortie apparaît si elle convient à au moins un enfant, avec une courte liste par âge (« 6 ans ✓ · 3 ans ✗ », en icônes, l'âge toujours écrit). Une sortie sans âge connu reste dans la liste avec l'étiquette « Âge non précisé ».
 - **Pourquoi :** une fratrie d'âges éloignés ne trouverait presque rien si on exigeait « pour tous ». Cacher l'âge inconnu ferait rater des sorties tout public, comme un marché de Noël.
 - **Conséquences :** `docs/parcours.md`, étape ②.
-- **Source :** interview starter pack, fichier 4, et challenge du parcours.
+- **Source :** entretien de cadrage, `docs/parcours.md`, et challenge du parcours.
 
 ### DEC-06 · 2026-12-04 · Zéro question avant la liste
 
 - **Décision :** on arrive directement sur les sorties du jour autour de soi. Sans géolocalisation, on centre sur Nantes, avec un champ « Ville ou code postal » pour changer.
 - **Pourquoi :** le parent est pressé, sur son téléphone ; la promesse est de choisir en 2 minutes.
 - **Conséquences :** `docs/parcours.md`, étape ①.
-- **Source :** interview starter pack, fichier 4.
+- **Source :** entretien de cadrage, `docs/parcours.md`.
 
 ### DEC-05 · 2026-11-30 · Le programme de saison, en vert jardin
 
 - **Décision :** vert jardin (#0F4C3A) et rose bonbon (#FF8FB8) sur blanc ; Bricolage Grotesque pour les titres, Atkinson Hyperlegible pour le texte ; plat et aéré ; la carte en haut, la liste dessous.
 - **Pourquoi :** sobre, et l'envie vient du contenu. La palette encre + vermillon a été rejetée, jugée trop proche des couleurs de Claude.
 - **Conséquences :** `DESIGN.md`.
-- **Source :** interview starter pack, fichier 3, et une maquette.
+- **Source :** entretien de cadrage, `DESIGN.md`, et une maquette.
 
 ### DEC-04 · 2026-11-30 · Tutoiement, sobre, les faits d'abord
 
 - **Décision :** tutoiement partout ; phrases courtes ; quand, où, pour quel âge et combien avant tout le reste.
 - **Pourquoi :** le parent veut décider vite ; l'envie vient de la sortie, pas du ton.
 - **Conséquences :** `PRODUCT.md`, lexique de `docs/parcours.md`.
-- **Source :** interview starter pack, fichier 2.
+- **Source :** entretien de cadrage, `PRODUCT.md`.
 
 ### DEC-03 · 2026-11-30 · Aucune sortie sponsorisée
 
 - **Décision :** aucune mise en avant payée. L'ordre suit la date, la distance et l'âge.
 - **Pourquoi :** le site pub ou sponsorisé fait partie des anti-références ; la confiance dans la liste est le produit.
 - **Conséquences :** `PRODUCT.md` (Positioning, Principles), `DESIGN.md` (Don'ts).
-- **Source :** interview starter pack, fichier 2.
+- **Source :** entretien de cadrage, `PRODUCT.md`.
 
 ### DEC-02 · 2026-11-30 · La V1 vise la dernière minute
 
 - **Décision :** dedans, les sorties à venir avec date, horaires, adresse, distance, carte, filtres par âge et type, prix et réservation. Dehors : l'anticipation et les alertes, les comptes et les favoris, la réservation intégrée, les avis. *Modifiée par DEC-08 (les 3 prochains jours) et DEC-10 (favoris sans compte).*
 - **Pourquoi :** le moment fort est « on fait quoi aujourd'hui ? ». Ça laisse de côté, pour l'instant, la douleur « c'est déjà complet ».
 - **Conséquences :** `docs/discovery.md` §8.
-- **Source :** interview starter pack, fichier 1.
+- **Source :** entretien de cadrage, `docs/discovery.md`.
 
 ### DEC-01 · 2026-11-30 · Cible : les parents d'enfants de 3 à 9 ans, à Nantes et jusqu'à 1 h autour
 
 - **Décision :** tout arbitrage se tranche en faveur de ces parents. Hors cible : les parents d'ados de 12 ans et plus, et les organisateurs (pas d'espace pour publier en V1).
 - **Pourquoi :** c'est l'âge où ateliers, lectures et visites deviennent possibles, et c'est le vécu à l'origine du projet.
 - **Conséquences :** `docs/discovery.md` §2, `PRODUCT.md`.
-- **Source :** interview starter pack, fichier 1.
+- **Source :** entretien de cadrage, `docs/discovery.md`.
 
 ---
 
