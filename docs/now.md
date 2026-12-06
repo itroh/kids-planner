@@ -44,7 +44,7 @@ Dernière revue : 2026-12-04
 - Un fournisseur de fonds de carte à la place des tuiles OpenStreetMap, quand le trafic dépassera l'usage personnel.
 - Des comptes, pour retrouver ses favoris sur tous ses appareils.
 - L'accès PMR et poussette, si les sources le renseignent.
-- Un vrai nom pour le produit.
+- Un vrai nom pour le produit : « Pousse dehors » choisi le 2026-12-06, logo en place (DEC-32) ; reste à renommer l'appli (titre, en-tête, README), avec une entrée DEC.
 
 ## Questions ouvertes
 

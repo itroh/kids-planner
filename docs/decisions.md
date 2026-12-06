@@ -10,6 +10,13 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-32 · 2026-12-06 · Le logo : « la pousse dehors »
+
+- **Décision :** le symbole de l'appli est une pousse blanche à deux feuilles, qui sort d'un sol en arc, avec un soleil rose à rayons, sur une tuile vert jardin aux coins arrondis. Vert jardin #0F4C3A, rose bonbon #FF8FB8, blanc : aucune couleur ajoutée. En petit (favicon), les rayons et les nervures des feuilles disparaissent. Il devient le favicon et l'icône d'écran d'accueil du téléphone.
+- **Pourquoi :** il met en image le nom choisi, « Pousse dehors » (les enfants qui grandissent, et le « dehors ! » des parents), et reste lisible de l'icône à l'onglet. Pistes écartées : épingle, chemin, arche, pouce dessiné, empreinte digitale.
+- **Conséquences :** `public/` (favicon.svg, apple-touch-icon.png, logo.svg, logo-symbole.svg), `index.html`, `DESIGN.md` (Logo). Le renommage de l'appli en « Pousse dehors » reste à faire, avec sa propre entrée.
+- **Source :** séance logo avec Hortense, planches de pistes v1 à v7.
+
 ### DEC-31 · 2026-12-06 · Moins de hauteur : en-tête compact, filtres sur une ligne
 
 - **Décision :** l'en-tête vert ne garde que le titre, sur une seule ligne, le picto de connexion et le choix du jour. « Autour de toi / de Nantes » est masqué : le lieu reviendra dans les filtres. Les filtres tiennent sur une ligne : deux boutons « Âge » et « Type », qui résument le choix (« Âge · 3, 6 ans », « Type · 2 ») et déplient chacun leurs pastilles dessous, un seul à la fois ; âges et types ne sont jamais mélangés. Le compteur de sorties devient une ligne discrète. Sur chaque sortie, plus de tuile ni de picto devant le titre (le sens du picto n'était pas clair), et l'horaire et la distance tiennent sur une ligne. Sur la carte dépliée, l'aperçu de la sortie n'a pas de description. La carte repliée passe à 80 px.
