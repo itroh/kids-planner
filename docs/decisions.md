@@ -10,6 +10,15 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-32 · 2026-12-06 · Le produit s'appelle « Pousse dehors »
+
+- **Décision :** « kids-planner » reste le nom technique ; le nom visible devient « Pousse dehors » : titre de l'onglet, README, en-têtes des docs. Le nom technique ne bouge pas : `package.json`, projet Cloudflare et son URL `kids-planner-3xa.pages.dev`, clé `kids-planner:favoris` (la changer effacerait les favoris), tâches planifiées. L'en-tête de l'appli garde « On fait quoi aujourd'hui ? ».
+- **Pourquoi :** le nom va avec le logo « la pousse » : une pousse sort de terre, comme l'enfant qui grandit et qui sort. À l'oral, il fait aussi entendre « pouce ! » (la pause dans le jeu) et le « dehors ! » des parents. Les noms plus imagés ou plus descriptifs proposés avant n'ont pas plu. Projet personnel et non commercial : pas de domaine ni de dépôt de marque pour l'instant.
+- **Conséquences :** `index.html` (`<title>`), `README.md`, `AGENTS.md`, `DESIGN.md`, `docs/discovery.md`, `docs/parcours.md`, `docs/now.md`.
+- **Source :** choix d'Hortense en session le 2026-12-06.
+
+---
+
 ### DEC-31 · 2026-12-06 · Moins de hauteur : en-tête compact, filtres sur une ligne
 
 - **Décision :** l'en-tête vert ne garde que le titre, sur une seule ligne, le picto de connexion et le choix du jour. « Autour de toi / de Nantes » est masqué : le lieu reviendra dans les filtres. Les filtres tiennent sur une ligne : deux boutons « Âge » et « Type », qui résument le choix (« Âge · 3, 6 ans », « Type · 2 ») et déplient chacun leurs pastilles dessous, un seul à la fois ; âges et types ne sont jamais mélangés. Le compteur de sorties devient une ligne discrète. Sur chaque sortie, plus de tuile ni de picto devant le titre (le sens du picto n'était pas clair), et l'horaire et la distance tiennent sur une ligne. Sur la carte dépliée, l'aperçu de la sortie n'a pas de description. La carte repliée passe à 80 px.

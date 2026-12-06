@@ -1,4 +1,4 @@
-# Parcours : kids-planner (nom de travail)
+# Parcours : Pousse dehors
 
 > **Fichier 4 sur 7 · les étapes et le ton, avant le code.**
 > **À quoi il sert :** écrire le parcours avant les écrans. Quand il est clair, le build va vite.
