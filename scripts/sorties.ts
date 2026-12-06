@@ -345,20 +345,33 @@ export function depuisAjout(a: any, jours: string[]): Sortie | null {
 
 // ---------- assemblage ----------
 
+const MOTS_VIDES = new Set(["de", "du", "des", "la", "le", "les", "au", "aux", "et", "en", "pour", "un", "une", "avec", "sur"]);
+const DOUBLON_KM = 0.2; // deux sources placent le même lieu à quelques dizaines de mètres près
+
+/** Les mots qui portent le sens d'un titre, sans ceux du lieu (« Contes de Noël – Librairie Coiffard » → contes, noel). */
+function motsDuTitre(s: Sortie): string[] {
+  const mots = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter((m) => m.length > 1 && !MOTS_VIDES.has(m));
+  const duLieu = new Set(mots(s.lieu ?? ""));
+  return mots(s.titre).filter((m) => !duLieu.has(m));
+}
+
 /**
- * Une même séance peut apparaître deux fois : même id, ou même jour, même heure, même endroit
- * et un titre qui commence comme l'autre (« Format paysage » / « Format Paysage, un voyage inattendu »).
+ * Une même séance peut apparaître deux fois : même id, ou même jour, même heure, au même endroit (à 200 m près)
+ * et tous les mots d'un titre se retrouvent dans l'autre (« Journée Noël au Domaine Delaunay » / « Journée de Noël… »,
+ * « Contes de Noël – Librairie Coiffard » / « Contes de Noël pour enfants » à la Librairie Coiffard).
  * On garde la première.
  */
 export function sansDoublons(sorties: Sortie[]): Sortie[] {
   const gardees: Sortie[] = [];
   for (const s of sorties) {
-    const t = normaliser(s.titre);
+    const t = motsDuTitre(s);
     const doublon = gardees.some((g) => {
       if (g.id === s.id) return true;
-      if (g.date !== s.date || g.debut !== s.debut || g.lat !== s.lat || g.lon !== s.lon) return false;
-      const tg = normaliser(g.titre);
-      return t.startsWith(tg) || tg.startsWith(t);
+      if (g.date !== s.date || g.debut !== s.debut || distanceKm(g, s) > DOUBLON_KM) return false;
+      const tg = motsDuTitre(g);
+      const court = t.length <= tg.length ? t : tg;
+      const long = new Set(court === t ? tg : t);
+      return court.length > 0 && court.every((m) => long.has(m));
     });
     if (!doublon) gardees.push(s);
   }

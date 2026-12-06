@@ -116,6 +116,19 @@ test("doublons : même séance au même endroit, titre qui commence comme l'autr
   );
 });
 
+test("doublons : mêmes mots hors lieu et à quelques mètres près, mais pas deux sorties du même lieu", () => {
+  const a = { ...depuisMetropole(metro)!, titre: "Contes de Noël – Librairie Coiffard", lieu: "Librairie Coiffard" };
+  const capture = { ...a, id: "a-capture", titre: "Contes de Noël pour enfants", lat: a.lat + 0.0002 };
+  const variante = { ...a, id: "r-variante", titre: "Contes Noël" };
+  const voisine = { ...a, id: "m-voisine", titre: "Noël au Château – Les vitrines", lieu: "Château" };
+  const autre = { ...voisine, id: "m-autre", titre: "Noël au Château – Grandir comme la rivière" };
+  const queLeLieu = { ...a, id: "m-lieu", titre: "Librairie Coiffard" };
+  assert.deepEqual(
+    sansDoublons([a, capture, variante, voisine, autre, queLeLieu]).map((s) => s.id),
+    [a.id, "m-voisine", "m-autre", "m-lieu"],
+  );
+});
+
 test("métropole : marquée « enfants : non », une fête pour les familles passe (DEC-23)", () => {
   const non = { ...metro, accueil_enfant: "non", precisions_public: "Tout public" };
   assert.notEqual(depuisMetropole({ ...non, nom: "Kids Etc. – Le festival des familles" }), null);
