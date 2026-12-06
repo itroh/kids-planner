@@ -199,6 +199,7 @@
       <label>{textes.motDePasse}<input type="password" autocomplete="current-password" required bind:value={motDePasse} /></label>
       <button class="bouton" disabled={enConnexion}>{enConnexion ? textes.connexionEnCours : textes.connecter}</button>
       {#if erreurConnexion}<p class="message-erreur" role="alert">{erreurConnexion}</p>{/if}
+      <a class="bouton secondaire" href="#/">{textes.retour}</a>
     </form>
   </main>
 {:else if ecran === "envois"}
@@ -672,6 +673,11 @@
   }
   form .bouton {
     justify-self: start;
+  }
+  a.bouton {
+    display: inline-grid;
+    place-items: center;
+    text-decoration: none;
   }
   form .bouton:disabled {
     opacity: 0.7;
