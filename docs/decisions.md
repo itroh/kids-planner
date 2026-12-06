@@ -6,6 +6,15 @@ Une entrée publiée ne change plus. Pour revenir sur un choix, on écrit une no
 
 ---
 
+### DEC-37 · 2026-12-06 · Le 3e jour s'appelle par son nom
+
+- **Décision :** la troisième pilule de jour affiche le nom du jour (« Mardi ») au lieu de « Après-demain » (liste) et « Ap.-dem. » (carte). Remplace DEC-08 sur ce libellé.
+- **Pourquoi :** « Ap.-dem. » n'était pas clair ; le nom du jour se lit d'un coup d'œil.
+- **Conséquences :** `src/App.svelte` (les deux bandeaux de jours), `src/textes.ts`, `docs/parcours.md`. Un lecteur d'écran annonce la date complète (« Mardi 8 décembre »).
+- **Source :** Hortense, le 2026-12-06.
+
+---
+
 ### DEC-36 · 2026-12-06 · Le dépôt GitHub s'appelle `itroh/pousse-dehors`
 
 - **Décision :** Hortense a renommé le dépôt `itroh/kids-planner` en `itroh/pousse-dehors`. Remplace DEC-35 sur le point « le dépôt garde son nom ».
@@ -206,7 +215,7 @@ Une entrée publiée ne change plus. Pour revenir sur un choix, on écrit une no
 - **Conséquences :** `docs/parcours.md`, étape ① et « Ce qui n'est pas dans le parcours ».
 - **Source :** interview et challenge du parcours.
 
-### DEC-08 · 2026-12-04 · La V1 couvre les 3 prochains jours
+### DEC-08 · 2026-12-04 · La V1 couvre les 3 prochains jours · *remplacée en partie par DEC-37 (libellé du 3e jour)*
 
 - **Décision :** des pilules « Aujourd'hui · Demain · Après-demain », sans sélecteur de date. Remplace la formule « le jour et le week-end » de DEC-02.
 - **Pourquoi :** la V1 vise la dernière minute ; le besoin porte surtout sur le mercredi et le week-end. Planifier à l'avance, quel que soit le jour, reste la direction à terme.

@@ -193,7 +193,9 @@
     </div>
     <div class="segments" role="radiogroup" aria-label="Jour">
       {#each jours as j, i (j)}
-        <button role="radio" aria-checked={jour === j} onclick={() => (jour = j)}>{textes.jours[i]}</button>
+        <button role="radio" aria-checked={jour === j} aria-label={textes.jours[i] ? undefined : dateLongue(j)} onclick={() => (jour = j)}
+          >{textes.jours[i] ?? dateLongue(j).split(" ")[0]}</button
+        >
       {/each}
     </div>
   {:else if ecran === "favoris"}
@@ -255,7 +257,9 @@
       <div class="ligne">
         <div class="segments clair" role="radiogroup" aria-label="Jour">
           {#each jours as j, i (j)}
-            <button role="radio" aria-checked={jour === j} aria-label={textes.jours[i]} onclick={() => (jour = j)}>{textes.joursCourts[i]}</button>
+            <button role="radio" aria-checked={jour === j} aria-label={textes.joursCourts[i] ? textes.jours[i] : dateLongue(j)} onclick={() => (jour = j)}
+              >{textes.joursCourts[i] ?? dateLongue(j).split(" ")[0]}</button
+            >
           {/each}
         </div>
         <!-- Sur la carte, les filtres restent rangés derrière un picto ; le point dit qu'un filtre est appliqué. -->

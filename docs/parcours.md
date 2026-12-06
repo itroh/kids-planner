@@ -32,7 +32,7 @@ Le parcours tient sur trois onglets, en bas de l'écran (DEC-30) : Sorties (la l
 
 - **But :** ne garder que ce qui convient à ses enfants, ce jour-là, à cet endroit.
 - **On demande :** au choix, aucun n'est obligatoire :
-  - **le jour**, en pilules : « Aujourd'hui · Demain · Après-demain ». Trois jours distincts, un tap chacun ;
+  - **le jour**, en pilules : « Aujourd'hui · Demain · Mardi » (le 3e jour par son nom, « Après-demain » n'était pas clair). Trois jours distincts, un tap chacun ;
   - **les âges des enfants**, un ou plusieurs (par exemple 3 ans et 6 ans) ;
   - **le type d'activité**, en 5 pilules : « Spectacles · Ateliers et jeux · Histoires · Expos et visites · Fêtes et marchés ». La correspondance avec les types des sources est dans [`docs/spike-donnees.md`](spike-donnees.md) ;
 - **On renvoie :** la liste et la carte mises à jour, sans changer d'écran. Avec plusieurs âges, on montre les sorties qui conviennent à **au moins un** enfant. Sur chaque sortie, une courte liste par âge dit pour qui elle va : « 6 ans ✓ · 3 ans ✗ » (une icône et l'âge écrit, jamais la couleur seule). Les sorties sans âge connu restent mélangées aux autres, avec l'étiquette « Âge non précisé ».
@@ -77,7 +77,6 @@ Ce n'est pas une étape du parcours : c'est un écran à part, pour retrouver ce
 ## À tester avec de vrais utilisateurs
 
 - **Le refus de géolocalisation :** combien refusent, et ceux qui refusent trouvent-ils la liste « Autour de Nantes » utile, ou réclament-ils de changer de lieu ? À observer pendant le test du prototype (H3).
-- **« Après-demain » :** est-ce clair, ou faut-il le nom du jour (« Dimanche 6 ») ? À tester sur le prototype.
 - **La fratrie :** la liste « 6 ans ✓ · 3 ans ✗ » est-elle comprise d'un coup d'œil ?
 - **Les pictogrammes de la liste :** itinéraire, partage et favori sont-ils reconnus sans libellé ?
 - **La carte sur téléphone :** laisse-t-elle assez de place à la liste ?

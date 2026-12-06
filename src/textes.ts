@@ -1,8 +1,9 @@
 // Les textes de l'interface. La voix : PRODUCT.md ; les mots à éviter : lexique de docs/parcours.md.
 export const textes = {
   promesse: "On fait quoi aujourd'hui ?",
-  jours: ["Aujourd'hui", "Demain", "Après-demain"],
-  joursCourts: ["Auj.", "Demain", "Ap.-dem."],
+  // Le 3e jour s'affiche par son nom (« Mardi ») : « Après-demain » et « Ap.-dem. » n'étaient pas clairs.
+  jours: ["Aujourd'hui", "Demain"],
+  joursCourts: ["Auj.", "Demain"],
   // Onglets du bas et carte dépliée (DEC-30)
   navigation: "Navigation",
   ongletSorties: "Sorties",
