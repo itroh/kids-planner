@@ -10,6 +10,15 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-36 · 2026-12-06 · Le dépôt GitHub s'appelle `itroh/pousse-dehors`
+
+- **Décision :** Hortense a renommé le dépôt `itroh/kids-planner` en `itroh/pousse-dehors`. Remplace DEC-35 sur le point « le dépôt garde son nom ».
+- **Pourquoi :** ne plus voir « kids-planner » nulle part.
+- **Conséquences :** GitHub redirige l'ancien nom. Le déploiement (GitHub Actions et ses secrets) suit le dépôt. Hors dépôt : le projet Claude pointe sur le nouveau nom ; aucun fichier du dépôt ne citait son adresse.
+- **Source :** Hortense, le 2026-12-06.
+
+---
+
 ### DEC-35 · 2026-12-06 · « Pousse dehors » partout, nouvelle adresse, site ouvert
 
 - **Décision :** le nom technique devient aussi « pousse-dehors » : `package.json`, projet Cloudflare Pages, clé des favoris, tâches planifiées. Un projet Pages ne se renomme pas : un nouveau projet `pousse-dehors` donne une nouvelle adresse. L'ancien projet `kids-planner` reçoit à chaque passage une page qui redirige tout vers la nouvelle adresse (301), en gardant les liens `#/sortie/<id>`. Cloudflare Access est retiré : le site est ouvert à qui a l'adresse, toujours en noindex. Le dépôt GitHub garde son nom `kids-planner`. Remplace DEC-32 sur le point « nom technique », et DEC-29 sur l'accès réservé.
