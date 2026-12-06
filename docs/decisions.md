@@ -10,6 +10,15 @@ Format : **Décision** · **Pourquoi** · **Conséquences** (où ça se voit) ·
 
 ---
 
+### DEC-34 · 2026-12-06 · Une même séance n'apparaît qu'une fois, même venue de deux sources
+
+- **Décision :** deux sorties sont un doublon si elles ont le même jour et la même heure de début, sont à moins de 200 m l'une de l'autre, et si tous les mots d'un titre se retrouvent dans l'autre (sans les petits mots ni le nom du lieu). On garde la fiche des sources ouvertes, puis la première lue. Deux séances d'une même sortie, la même animation dans deux bibliothèques, ou deux sorties différentes au même lieu et à la même heure restent séparées.
+- **Pourquoi :** la règle d'avant (mêmes coordonnées exactes, titre qui commence comme l'autre) laissait passer 3 doublons sur 227 le 2026-12-06 : « Journée (de) Noël au Domaine Delaunay » dans la base régionale, et deux « Contes de Noël » ajoutés par capture alors que la métropole les avait déjà. On préfère laisser passer un doublon rare plutôt que fusionner deux vraies sorties.
+- **Conséquences :** `sansDoublons` dans `scripts/sorties.ts`, testé dans `scripts/sorties.test.ts`.
+- **Source :** session du 2026-12-06, mesure sur les sorties du 6 au 9 décembre.
+
+---
+
 ### DEC-33 · 2026-12-06 · Le logo : « la pousse dehors »
 
 - **Décision :** le symbole de l'appli est une pousse blanche à deux feuilles, qui sort d'un sol en arc, avec un soleil rose à rayons, sur une tuile vert jardin aux coins arrondis. Vert jardin #0F4C3A, rose bonbon #FF8FB8, blanc : aucune couleur ajoutée. En petit (favicon), les rayons et les nervures des feuilles disparaissent. Il devient le favicon et l'icône d'écran d'accueil du téléphone.

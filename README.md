@@ -47,8 +47,7 @@ Je tiens le produit : le problème, la cible, les priorités, les arbitrages, et
 ## Prochaines étapes
 
 - les 5 entretiens avec des parents (H1) ;
-- brancher la mesure de l'activation ;
-- fusionner les doublons de la source.
+- brancher la mesure de l'activation.
 
 Le backlog complet est dans [`docs/now.md`](docs/now.md).
 
