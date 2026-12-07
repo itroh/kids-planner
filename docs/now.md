@@ -1,6 +1,6 @@
 # Maintenant, ensuite, plus tard
 
-Dernière revue : 2026-12-07
+Dernière revue : 2026-12-06
 
 ## Maintenant
 
