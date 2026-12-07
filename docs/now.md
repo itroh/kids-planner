@@ -6,6 +6,8 @@ Dernière revue : 2026-12-06
 
 - **Entretiens parents (H1) :** trouver 5 parents d'enfants de 3 à 9 ans (école, crèche), puis vérifier que le problème est partagé au-delà du vécu personnel. Fait quand : 5 entretiens notés dans [`docs/discovery.md`](discovery.md) §4, et le verdict sur H1 (4 sur 5 décrivent une sortie ratée sans qu'on le leur souffle).
 
+- **Lieux et Activités (DEC-38) :** sources mesurées le 2026-12-07 ([`docs/spike-donnees.md`](spike-donnees.md)). À trancher : les types des lieux, l'âge affiché pour un lieu, et métropole seule ou tout le rayon d'1 h pour le premier pas. Puis : choix Lieux / Activités et premiers lieux depuis les équipements publics de la métropole.
+
 ## En cours de mesure
 
 - **Relevé des stories Instagram (DEC-22) :** du 5 au 11 décembre : à chaque story qui montre une sortie pour enfants, fais une capture et envoie-la depuis « Ajouter des sorties » (DEC-28). Le 12, l'agent lit les captures de `releve-stories/`, vérifie chaque sortie dans les sources pour sa date, et note le résultat dans [`docs/spike-donnees.md`](spike-donnees.md). Seuil : si plus d'une sortie sur trois manque, on passe à la piste « demander aux comptes » ou à l'ajout à la main.

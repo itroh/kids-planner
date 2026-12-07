@@ -6,6 +6,15 @@ Une entrée publiée ne change plus. Pour revenir sur un choix, on écrit une no
 
 ---
 
+### DEC-38 · 2026-12-07 · Deux modes : « Lieux » et « Activités »
+
+- **Décision :** la recherche propose un choix entre deux modes. « Activités » montre les sorties datées d'une programmation, comme aujourd'hui ; « Lieux » montre les lieux ouverts sans programmation (parcs, aires de jeux, musées, ludothèques, médiathèques, cafés pour enfants, piscines, châteaux, fermes). Les filtres restent jour (aujourd'hui par défaut), âge et type ; les types changent selon le mode. Le calendrier attend : on garde les 3 jours (DEC-08).
+- **Pourquoi :** un parent qui ne trouve pas d'activité veut quand même une idée de sortie ; l'interface doit rester claire sur ce qui est programmé et ce qui est ouvert tous les jours.
+- **Conséquences :** sources des lieux dans `docs/spike-donnees.md` (« Les lieux ouverts sans programmation ») ; `docs/parcours.md`, `scripts/sorties.ts`, `src/App.svelte`, la base Supabase et `DESIGN.md` à reprendre quand on construira.
+- **Source :** Hortense, le 2026-12-07.
+
+---
+
 ### DEC-37 · 2026-12-06 · Le 3e jour s'appelle par son nom
 
 - **Décision :** la troisième pilule de jour affiche le nom du jour (« Mardi ») au lieu de « Après-demain » (liste) et « Ap.-dem. » (carte). Remplace DEC-08 sur ce libellé.

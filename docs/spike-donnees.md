@@ -111,6 +111,26 @@ Mesuré le 2026-12-04 sur deux mois (4 décembre au 4 février), dans l'agenda m
 
 **Conclusion :** aucune source ouverte ne couvre ces lieux. La veille passe par leur site, à la main ou par un agent, avec un fichier de sorties ajoutées que le script de la nuit fusionne.
 
+## Les lieux ouverts sans programmation (DEC-38)
+
+Mesuré le 2026-12-07 : parcs, aires de jeux, musées, châteaux, bibliothèques, ludothèques, piscines, fermes. Les comptes portent sur la Loire-Atlantique ; le rayon d'1 h touche aussi la Vendée et le Maine-et-Loire, pas encore comptés.
+
+| Source | Ce qu'elle apporte | Volume utile | Limites |
+|---|---|---|---|
+| Équipements publics de Nantes Métropole (`244400404_equipements-publics-nantes-metropole`), mise à jour chaque jour | nom, adresse, point GPS, site web, fiche nantes.fr, présentation, accès PMR ; les 24 communes | 215 parcs, 20 pataugeoires, 13 musées, 17 châteaux, 33 monuments, 59 bibliothèques et médiathèques, 9 ludothèques, 15 piscines, 2 patinoires, 16 centres équestres, 22 lieux parents-enfants ; 208 « sites de loisirs » à trier | métropole seulement ; pas d'âge |
+| Horaires des équipements publics (`244400404_horaires-equipements-publics-nantes-metropole`), mise à jour chaque jour | jour par jour : heure d'ouverture, de fermeture, fermetures exceptionnelles ; se relie au jeu précédent par l'identifiant | 8 068 lignes | à vérifier : tous les lieux ont-ils des horaires ? |
+| Parcs et jardins de Nantes (`244400404_parcs-jardins-nantes`) | champs jeux pour enfants, pataugeoire, sanitaires, jardin clos, pique-nique | 135 parcs, ville de Nantes seulement | le champ « jeux pour enfants » est vide pour les 135 ; les autres champs `[à vérifier]` |
+| Piscines de Nantes Métropole (`244400404_piscines-nantes-metropole`) | pataugeoire, toboggan, bassin d'apprentissage, bassin de loisir | 15 | |
+| Base touristique régionale, même éditeur que la source 2 : Activités (`070-011`), Patrimoine culturel (`070-012`), Patrimoine naturel (`070-013`) | nom, adresse, point GPS, site web, tarifs, gratuit, ouverture à l'année ; tout le rayon d'1 h | Loire-Atlantique : environ 160 aires de jeux, 12 parcs à thèmes, 7 zoos et parcs animaliers, 4 manèges, 55 « ferme » dans le nom (fermes pédagogiques mêlées aux fermes équestres), 102 musées, 91 parcs et jardins, 536 sites et monuments, 86 médiathèques, 29 piscines, 304 sites naturels | pas d'âge ; les aires de jeux n'ont souvent ni site web ni horaires (« Aire de jeux », Bouvron) |
+| Châteaux, monuments, musées de Loire-Atlantique (`793866443_…@loireatlantique`) | | 99 | dernière mise à jour le 2018-05-29 : à écarter ; même éditeur que la base régionale (Loire-Atlantique Développement) `[à vérifier : repris dans la base régionale]` |
+| OpenStreetMap (`leisure=playground`) | point GPS | 1 443 aires de jeux à moins de 60 km | souvent sans nom ni lien |
+
+**Aucune source pour :** les cafés pour enfants (deux résultats sans rapport dans les restaurants de la base régionale) et les lieux de jeux couverts privés. Ils passeraient par la veille ou l'ajout à la main.
+
+**Pas encore regardé :** la Base permanente des équipements de l'Insee, la liste des Musées de France, DATAtourisme.
+
+**Aucune source ne donne l'âge d'un lieu.** Sans règle, tout s'afficherait « Âge non précisé ».
+
 ## Les types d'activité (pour le filtre de l'étape ②)
 
 Ceux de l'agenda métropole, tels qu'ils sortent sur les sorties pour enfants, du plus au moins fréquent : Exposition · Stage, atelier, activité à partager · Contes, lecture, poésie · Concert, musique · Théâtre, humour · Fête, festival · Visite, balade · Projection · Rencontre, forum · Marché, vide-grenier, brocante · Danse, performance, bal · Événement sportif · Défilé, parade · Conférence, débat · Jeux, jeux vidéo · Cirque, magie, marionnettes.
