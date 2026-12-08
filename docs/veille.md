@@ -15,6 +15,7 @@ Décidé par DEC-24. Le détail des trous vit dans [`docs/spike-donnees.md`](spi
 | Les Machines de l'île | Île de Nantes | https://www.lesmachines-nantes.fr/les-actualites (en décembre : /noel-aux-nefs) | animations datées pour enfants, pas l'ouverture habituelle |
 | Le Cinématographe | Centre-ville | https://www.lecinematographe.com/programmation/cinema-des-enfants et ses sous-pages (/premieres-seances, /pour-les-plus-grands) | ciné-goûters, séances jeune public |
 | Katorza | Centre-ville | https://www.katorza.fr/ (l'accueil n'est qu'un choix de ville : programme de Nantes `[à trouver]`) | ciné-goûters, séances jeune public |
+| Plein Centre (commerçants du centre-ville) | Centre-ville | https://pleincentre.net/evenements/ (une page par sortie) | contes en librairie, déambulations, animations « avec vos enfants » ou « petits et grands » ; pas les vitrines ni les concours |
 
 ## La marche à suivre
 
@@ -51,6 +52,7 @@ La gérante envoie des captures (stories, affiches, posts) depuis « Ajouter des
 ## Dans l'environnement cloud
 
 - Lance le script avec `NODE_USE_ENV_PROXY=1 npm run sorties` : sans ça, Node ne passe pas par le proxy. La connexion aux portails ouverts est parfois instable : réessaie deux ou trois fois.
+- Plein Centre bloque les scripts (`curl` reçoit une 403 « badbots ») : lis-le avec WebFetch. L'heure de la liste peut différer de celle de la page de la sortie : prends celle de la page.
 - Stereolux, le Muséum et le musée Jules Verne ont renvoyé une erreur de certificat le 2026-12-04 : réessaie, et signale-les dans la pull request si ça persiste.
 
 ## Le format

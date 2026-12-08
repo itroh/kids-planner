@@ -14,6 +14,7 @@ Mesuré le 2026-12-04 (un vendredi), sur le samedi 5, le dimanche 6 et le mercre
 | Fêtes et manifestations en Loire-Atlantique (département) | même portail | dernière mise à jour en janvier 2024 | | **abandonnée** : plus à jour |
 | Agrégat public OpenAgenda (`evenements-publics-openagenda`) | API ouverte, sans clé, sur [public.opendatasoft.com](https://public.opendatasoft.com) | toute la France, tous les agendas OpenAgenda (communes, quartiers, musées, associations) ; champs `age_min`, `age_max` | Licence Ouverte | quotidienne ; **peu de gain** : 5 sorties nouvelles sur 4 jours (mesure du 2026-12-04, voir plus bas) |
 | Comptes Instagram de parents (@plein_centre, @momesnantais) | aucune API ; les sorties y passent surtout en story (24 h) | | | **pas exploitable** automatiquement ; reste une source d'inspiration |
+| Agenda de Plein Centre, l'association des commerçants du centre-ville ([pleincentre.net/evenements](https://pleincentre.net/evenements/)) | site WordPress, sans API ni flux ; bloque les scripts | centre-ville de Nantes ; surtout des animations de Noël, une partie pour enfants (contes en librairie, déambulations) | | suivi par la veille du lundi (`docs/veille.md`), ajouté le 2026-12-08 |
 
 ## Source 1 : l'agenda de Nantes Métropole
 
