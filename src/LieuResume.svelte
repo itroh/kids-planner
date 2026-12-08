@@ -12,23 +12,22 @@
 <article id={l.id} class:choisie>
   <span class="vignette"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={picto(l.type)} /></svg></span>
   <div class="texte">
-    <h2>{l.nom}</h2>
+    <h2>{#if l.lien}<a href={l.lien} target="_blank" rel="noopener" data-mesure="voir-lieu" title={textes.voirLieu}>{l.nom}</a>{:else}{l.nom}{/if}</h2>
     <p class="discret">{l.type} · {distance(l.km)}{l.ville ? ` · ${l.ville}` : ""}</p>
     <p class="ouvert">{l.ouverture}</p>
   </div>
-  <a class="picto" href={itineraire} target="_blank" rel="noopener" data-mesure="y-aller-lieu" aria-label={textes.yAller} title={textes.yAller}>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-  </a>
-  {#if l.lien}
-    <a class="bouton" href={l.lien} target="_blank" rel="noopener" data-mesure="voir-lieu" aria-label={textes.voirLieu} title={textes.voirLieu}>{textes.voir}</a>
-  {/if}
+  <span class="pictos">
+    <a href={itineraire} target="_blank" rel="noopener" data-mesure="y-aller-lieu" aria-label={textes.yAller} title={textes.yAller}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+    </a>
+  </span>
 </article>
 
 <style>
   article {
     display: grid;
-    grid-template-columns: 56px minmax(0, 1fr) 44px;
-    gap: 8px 16px;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 16px;
     align-items: center;
     padding: 8px;
     margin: -8px;
@@ -78,31 +77,59 @@
     color: #0f4c3a;
     font-weight: 700;
   }
-  .bouton {
-    grid-column: 2;
-    justify-self: start;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    padding: 0 18px;
-    border-radius: 999px;
-    background: #0f4c3a;
-    color: #fff;
-    font-weight: 700;
+  /* DEC-42 : toute la fiche mène au site du lieu ; les pictogrammes restent au-dessus. */
+  article {
+    position: relative;
+  }
+  h2 a {
+    color: inherit;
     text-decoration: none;
   }
-  .picto {
+  h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .pictos {
+    display: flex;
+    position: relative;
+    z-index: 1;
+  }
+  .pictos a {
+    border-radius: 999px;
+  }
+  @media (hover: hover) {
+    article:has(h2 a):hover::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      border-radius: 2px;
+      background: #0f4c3a;
+    }
+    .pictos a:hover {
+      background: #fff;
+    }
+  }
+  .pictos a {
     width: 44px;
     height: 44px;
     display: grid;
     place-items: center;
     color: #0f4c3a;
   }
-  .picto svg {
+  .pictos svg {
     width: 22px;
     height: 22px;
   }
-  a:focus-visible {
+  h2 a:focus-visible {
+    outline: none;
+  }
+  h2 a:focus-visible::after,
+  .pictos a:focus-visible {
     outline: 3px solid #ff8fb8;
     outline-offset: 2px;
   }

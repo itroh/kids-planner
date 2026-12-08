@@ -18,7 +18,7 @@ Le job : passer de « on fait quoi ? » à « j'ai choisi une sortie », en 2 mi
 
 Réunir en un seul endroit les sorties et animations pour enfants près de chez soi (lectures en médiathèque, ateliers au musée, visites de ferme, marchés de Noël, expositions), avec la date, les horaires, l'adresse, la distance, l'âge conseillé, le type d'activité et le prix.
 
-Succès = un parent touche le bouton principal d'une sortie qui lui donne envie, moins de 2 minutes après son arrivée.
+Succès = un parent ouvre la fiche d'une sortie qui lui donne envie, moins de 2 minutes après son arrivée.
 
 ## Positioning
 

@@ -48,7 +48,7 @@ Un parent de jeunes enfants vit à Nantes. Un mercredi, un week-end ou un jour d
 |---|---|---|---|---|
 | H1 | Les parents nantais d'enfants de 3 à 9 ans vivent ce problème assez fort pour changer d'habitude | valeur | 5 entretiens avec des parents de l'école ou de la crèche | 4 sur 5 décrivent une sortie ratée sans qu'on le leur souffle |
 | H2 | Les événements pour enfants autour de Nantes existent dans des sources exploitables (open data, agendas publics, flux) avec date, horaires, adresse et, au moins en partie, l'âge | faisabilité | spike d'une journée : recenser les sources, mesurer leur couverture et leurs champs | **Validée le 2026-12-04 pour l'existence** ([spike](spike-donnees.md)). Il n'y a pas de seuil de volume : le but est l'exhaustivité. On la mesure par la couverture, la part des sorties pour enfants repérées ailleurs (réseaux, groupes de parents) qu'on a déjà `[à compléter : méthode et fréquence]` |
-| H3 | Avec les filtres par âge, type et distance, on choisit une sortie en 2 minutes | usage | prototype testé par 3 parents | ils touchent le bouton principal d'une sortie en moins de 2 minutes |
+| H3 | Avec les filtres par âge, type et distance, on choisit une sortie en 2 minutes | usage | prototype testé par 3 parents | ils ouvrent le site d'une sortie en moins de 2 minutes |
 
 **Teste ta donnée avant de coder :** H2 en premier.
 
@@ -58,7 +58,7 @@ Faire passer un parent de « on fait quoi ? » à « je vois toutes les possibil
 
 ## 7. La métrique d'activation
 
-- **Activation :** le parent touche le bouton principal d'une sortie (« Site de l'organisateur » ou « Voir sur l'agenda »), DEC-20.
+- **Activation :** le parent ouvre le site d'une sortie (« Site de l'organisateur » ou « Voir sur l'agenda »), DEC-20. Jusqu'au 2026-12-08, c'était le bouton « Voir » ; depuis, toute la fiche (DEC-42) : la cible est plus grande, le taux d'avant ne se compare pas tel quel.
 - **Comment on la mesure :** GoatCounter (`pousse-dehors.goatcounter.com`), événement `activation` ; taux = clics `activation` / visites. Chaque écran compte comme une page (`/#/carte`, `/#/favoris`, `/#/sortie/<id>`…). Les autres événements, comptés par `index.html` sur les éléments marqués `data-mesure` (un filtre ou un favori qu'on retire ne compte pas) :
   - `y-aller`, `partage`, `favori` (sortie) ; `voir-lieu`, `y-aller-lieu` (lieu) ;
   - `filtre-jour-1` à `3`, `filtre-age-<âge>`, `filtre-type-<pilule>`, `filtre-lieu-<type>`, `mode-activites`, `mode-lieux` ;

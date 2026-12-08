@@ -832,7 +832,12 @@
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 12px;
+    gap: 16px;
+  }
+  /* DEC-41 : un filet fin entre deux fiches, pour qu'on voie où chacune finit. */
+  ol > li + li {
+    border-top: 1px solid #d5e2dc;
+    padding-top: 16px;
   }
   a:focus-visible,
   button:focus-visible,

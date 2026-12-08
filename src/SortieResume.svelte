@@ -47,7 +47,8 @@
     {/if}
     <div class="texte">
       <p class="quand">{horaire(s, aujourdhui, heure)}</p>
-      <h2>{s.titre}</h2>
+      <!-- DEC-42 : le titre couvre toute la fiche et mène au site ; il compte l'activation (DEC-20). -->
+      <h2>{#if lien}<a href={lien.href} target="_blank" rel="noopener" data-mesure="activation" title={lien.texte}>{s.titre}</a>{:else}{s.titre}{/if}</h2>
       <p class="discret">{[s.lieu, s.ville].filter(Boolean).join(", ")}{s.lieu || s.ville ? " · " : ""}{distance(s.km)}</p>
     </div>
   </div>
@@ -64,14 +65,6 @@
   {#if s.description && !sansDescription}<p class="description">{s.description}</p>{/if}
 
   <div class="actions">
-    {#if lien}
-      <!-- DEC-30 : « Voir » + mappemonde ; le nom complet reste lu par les lecteurs d'écran. -->
-      <!-- data-mesure : compte l'activation (DEC-20). -->
-      <a class="bouton" href={lien.href} target="_blank" rel="noopener" data-mesure="activation" aria-label={lien.texte} title={lien.texte}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" /></svg>
-        {textes.voir}
-      </a>
-    {/if}
     <span class="pictos">
       <a href={itineraire} target="_blank" rel="noopener" data-mesure="y-aller" aria-label={textes.yAller} title={textes.yAller}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
@@ -161,6 +154,41 @@
     line-height: 1.2;
     margin: 0;
   }
+  /* DEC-42 : toute la fiche mène au site ; les actions restent au-dessus. */
+  article {
+    position: relative;
+  }
+  h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .pictos,
+  .a-revoir a {
+    position: relative;
+    z-index: 1;
+  }
+  @media (hover: hover) {
+    article:has(h2 a):hover::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      border-radius: 2px;
+      background: #0f4c3a;
+    }
+    .pictos a:hover,
+    .pictos button:hover {
+      background: #fff;
+    }
+  }
   .etiquettes {
     display: flex;
     flex-wrap: wrap;
@@ -211,22 +239,6 @@
     justify-content: space-between;
     gap: 8px;
   }
-  .bouton {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 0 18px 0 14px;
-    border-radius: 999px;
-    background: #0f4c3a;
-    color: #fff;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .bouton svg {
-    width: 18px;
-    height: 18px;
-  }
   .pictos {
     display: flex;
     margin-left: auto;
@@ -248,7 +260,10 @@
     fill: #ff8fb8;
     stroke: #ff8fb8;
   }
-  .bouton:focus-visible,
+  h2 a:focus-visible {
+    outline: none;
+  }
+  h2 a:focus-visible::after,
   .pictos a:focus-visible,
   .pictos button:focus-visible {
     outline: 3px solid #ff8fb8;

@@ -38,7 +38,7 @@ Le parcours tient sur trois onglets, en bas de l'écran (DEC-30) : Sorties (la l
 - **On renvoie :** la liste et la carte mises à jour, sans changer d'écran. Avec plusieurs âges, on montre les sorties qui conviennent à **au moins un** enfant. Sur chaque sortie, une courte liste par âge dit pour qui elle va : « 6 ans ✓ · 3 ans ✗ » (une icône et l'âge écrit, jamais la couleur seule). Les sorties sans âge connu restent mélangées aux autres, avec l'étiquette « Âge non précisé ».
 - **Mots bannis :** « critères », « tranche d'âge », « réinitialiser les filtres » (on dit « Tout voir »).
 - **Si rien ne correspond :** « Rien trouvé pour ce jour avec ces filtres. » puis deux boutons : « Voir demain » et « Tout voir » (retire les filtres). En mode Lieux : « Aucun lieu ouvert ce jour avec ce filtre. »
-- **Les lieux :** chacun dit jusqu'à quand il est ouvert ce jour-là (« Ouvert jusqu'à 18 h », « Ouvert 10 h – 12 h 30, 14 h – 19 h »). Un lieu fermé ce jour-là, ou déjà fermé pour aujourd'hui, disparaît ; sans horaires connus, il vient après les autres, sous « Horaires non précisés : vérifie avant d'y aller » (DEC-40). Deux actions : « Voir » (le site du lieu, quand la source en donne un) et « Y aller ».
+- **Les lieux :** chacun dit jusqu'à quand il est ouvert ce jour-là (« Ouvert jusqu'à 18 h », « Ouvert 10 h – 12 h 30, 14 h – 19 h »). Un lieu fermé ce jour-là, ou déjà fermé pour aujourd'hui, disparaît ; sans horaires connus, il vient après les autres, sous « Horaires non précisés : vérifie avant d'y aller » (DEC-40). Toucher la fiche ouvre le site du lieu, quand la source en donne un ; un pictogramme « Y aller » à droite (DEC-42).
 - **Sortie :** une sortie attire l'œil (→ ③).
 
 ## ③ Celle-là a l'air chouette, on y va
@@ -47,8 +47,8 @@ Il n'y a pas d'écran fiche (DEC-19) : tout se passe dans la liste.
 
 - **But :** passer de « ça me plaît » à « c'est calé », sans quitter la liste.
 - **On demande :** un tap sur l'action voulue, directement sur la sortie.
-- **On renvoie :** quatre actions sur chaque sortie. Une seule est un bouton ; les trois autres sont des pictogrammes discrets, chacun avec un nom lisible par les lecteurs d'écran :
-  - **« Voir »** (bouton, avec une mappemonde ; lu « Site de l'organisateur ») : pour réserver ou vérifier s'il reste de la place. Si la source n'a pas de site d'organisateur, le bouton mène, sous le même libellé, à « Voir sur l'agenda » et mène à la page de l'agenda de la métropole ; sans aucun lien, pas de bouton.
+- **On renvoie :** toucher la fiche ouvre le site, et trois pictogrammes discrets à droite, chacun avec un nom lisible par les lecteurs d'écran (DEC-42) :
+  - **La fiche** (le titre est le lien ; bulle « Site de l'organisateur ») : pour réserver ou vérifier s'il reste de la place. Si la source n'a pas de site d'organisateur, elle mène à la page de l'agenda de la métropole (« Voir sur l'agenda ») ; sans aucun lien, la fiche ne s'ouvre pas.
   - **« Y aller »** : ouvre l'itinéraire dans l'appli de plans du téléphone (lien universel Google Maps).
   - **« Partager »** : SMS, WhatsApp, etc. Le lien ouvre la liste sur le bon jour, la sortie encadrée.
   - **« Garder en favori »** : sans compte, enregistré sur l'appareil. Un second tap retire le favori. Un favori dont la date est passée disparaît tout seul.

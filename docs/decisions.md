@@ -6,6 +6,20 @@ Une entrée publiée ne change plus. Pour revenir sur un choix, on écrit une no
 
 ---
 
+### DEC-42 · 2026-12-08 · Toute la fiche mène au site ; plus de bouton « Voir »
+
+- **Décision :** sur une sortie ou un lieu qui a un site, toucher n'importe où sur la fiche ouvre ce site (le titre est un lien étendu à toute la fiche). Les pictogrammes (itinéraire, partage, crayon, cœur) et l'étiquette « À revoir » restent au-dessus et gardent leur action. Le bouton « Voir » des sorties et le pictogramme mappemonde des lieux disparaissent. Sur ordinateur, au survol, une barre verticale vert jardin de 3 px apparaît à gauche de la fiche, et les pictogrammes se posent sur un rond blanc. Le titre n'est pas souligné.
+- **Pourquoi :** le gros bouton vert déséquilibrait les fiches et faisait doublon une fois la fiche entière cliquable. Un fond vert pâle au survol passait mal sur la fiche qui flotte sur la carte (un fond dans un cadre) ; une barre suffit.
+- **Conséquences :** `src/SortieResume.svelte`, `src/LieuResume.svelte`, `src/textes.ts`, `DESIGN.md`, `docs/parcours.md`. L'activation (DEC-20) compte désormais le toucher de la fiche : cible plus grande, donc le taux d'avant le 2026-12-08 ne se compare pas tel quel (`docs/discovery.md` §7). On ne peut plus sélectionner le texte d'une fiche à la souris.
+- **Source :** Hortense, le 2026-12-08.
+
+### DEC-41 · 2026-12-08 · Un filet fin entre les fiches
+
+- **Décision :** dans les listes, un filet fin (#D5E2DC, 1 px) sépare deux fiches, avec 16 px d'air de chaque côté.
+- **Pourquoi :** sans cadre (DEC-39), les sorties flottaient : on ne voyait pas où l'une finit.
+- **Conséquences :** `src/App.svelte`, `DESIGN.md`.
+- **Source :** Hortense, le 2026-12-08.
+
 ### DEC-40 · 2026-12-08 · Les lieux dans la base, horaires saisis à la main, repères regroupés
 
 - **Décision :** les lieux sont rangés chaque nuit dans une table `lieux` de la base, comme les sorties. Pour ceux dont la source ne donne aucun horaire, la gérante saisit les horaires habituels, jour par jour (deux plages au plus, un jour vide = fermé), dans un onglet « Horaires » de « Gérer » ; le script de la nuit ne touche jamais à cette saisie, et un lieu renseigné n'est pas retiré s'il manque un soir à la source. Les horaires de la source passent avant ceux saisis. Dans la liste, les lieux aux horaires inconnus viennent après ceux qu'on sait ouverts, sous « Horaires non précisés : vérifie avant d'y aller ». Sur la carte dépliée, les repères proches se regroupent en une bulle qui dit leur nombre (module Leaflet.markercluster).

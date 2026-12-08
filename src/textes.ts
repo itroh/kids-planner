@@ -17,7 +17,6 @@ export const textes = {
   nbARevoir: (n: number) => `${n} à revoir`,
   deplierCarte: "Déplier la carte",
   recentrer: "Recentrer sur ma position",
-  voir: "Voir",
   filtres: "Filtres",
   filtreAge: "Âge",
   filtreType: "Type",
