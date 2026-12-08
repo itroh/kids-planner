@@ -290,5 +290,43 @@
     "reservation": null,
     "lienOrganisateur": "https://www.fetedulaitdemai.com",
     "description": "Visite guidée d'environ 1 h ; animations de Noël au square du Lait de Mai dès 15 h."
+  },
+  {
+    "titre": "Contes de Noël – Librairie Aladin",
+    "date": "2026-12-16",
+    "debut": "16:00",
+    "fin": "17:00",
+    "lieu": "Librairie Aladin",
+    "adresse": "8 rue Mercœur, Nantes",
+    "ville": "Nantes",
+    "lat": 47.217485,
+    "lon": -1.560198,
+    "ageMin": null,
+    "ageMax": null,
+    "pilule": "Histoires",
+    "gratuit": null,
+    "prix": null,
+    "reservation": true,
+    "lienOrganisateur": "https://pleincentre.net/evenements/contes-de-noel-librairie-aladin-%f0%9f%93%9a-2/",
+    "description": "Lecture de contes de Noël pour les enfants à la librairie, sur réservation par téléphone."
+  },
+  {
+    "titre": "Déambulation de l'ours polaire",
+    "date": "2026-12-19",
+    "debut": "10:30",
+    "fin": "12:30",
+    "lieu": "Quartiers Decré et Bouffay",
+    "adresse": "Place du Bouffay, Nantes",
+    "ville": "Nantes",
+    "lat": 47.214861,
+    "lon": -1.553249,
+    "ageMin": null,
+    "ageMax": null,
+    "pilule": "Fêtes et marchés",
+    "gratuit": null,
+    "prix": null,
+    "reservation": null,
+    "lienOrganisateur": "https://pleincentre.net/evenements/deambulation-ours-polaire-%f0%9f%90%bb%e2%9d%84%ef%b8%8f/",
+    "description": "Un ours polaire géant de 3 m déambule dans les rues du centre-ville, pour petits et grands."
   }
 ]
