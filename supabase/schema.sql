@@ -53,3 +53,6 @@ grant all on public.sorties to service_role;
 
 -- Captures envoyées depuis l'appli (DEC-28) : stockage « captures », tables captures et envois,
 -- règles de la gérante et du compte robot. Le détail est dans supabase/2026-12-05-captures.sql.
+
+-- Lieux ouverts sans programmation et horaires saisis à la main (DEC-38, DEC-40) : table lieux.
+-- Le détail est dans supabase/2026-12-08-lieux.sql.

@@ -29,15 +29,16 @@ Un site web, mobile d'abord, qui montre en un seul endroit les sorties adaptées
 ## Technique
 
 Site statique, sans serveur ; les sorties vivent dans une base Supabase (DEC-16, DEC-26) :
-- **Données :** un script TypeScript, lancé chaque nuit vers 3 h par GitHub Actions, lit l'agenda de Nantes Métropole et la base régionale, applique les règles (3-9 ans, avant 20 h, catégories, 5 pilules), produit `sorties.json` et range les sorties dans la base (avec le secret `SUPABASE_SECRET_KEY`). Les sources sont décrites dans [`docs/spike-donnees.md`](docs/spike-donnees.md).
+- **Données :** un script TypeScript, lancé chaque nuit vers 3 h par GitHub Actions, lit l'agenda de Nantes Métropole et la base régionale, applique les règles (3-9 ans, avant 20 h, catégories, 5 pilules), produit `sorties.json` et range les sorties dans la base (avec le secret `SUPABASE_SECRET_KEY`). Un second script lit les équipements publics de la métropole et leurs horaires, et les range dans la table `lieux` (DEC-38, DEC-40). Les sources sont décrites dans [`docs/spike-donnees.md`](docs/spike-donnees.md).
 - **Site :** Vite + Svelte en TypeScript ; lit la base Supabase ; carte Leaflet + OpenStreetMap ; favoris en stockage local. La gérante se connecte (« Gérer les sorties ») pour corriger l'âge, masquer une sortie et envoyer des captures de sorties (DEC-28).
-- **Hébergement :** Cloudflare Pages, projet `pousse-dehors`, site ouvert et non référencé (DEC-35). `.github/workflows/site.yml` vérifie, récupère les sorties, construit et publie à chaque push sur `main` et chaque nuit vers 3 h. L'ancienne adresse `kids-planner-3xa.pages.dev` redirige vers la nouvelle (retrait prévu : `docs/now.md`). **Mesure :** GoatCounter, plus tard.
+- **Hébergement :** Cloudflare Pages, projet `pousse-dehors`, site ouvert et non référencé (DEC-35). `.github/workflows/site.yml` vérifie, récupère les sorties, construit et publie à chaque push sur `main` et chaque nuit vers 3 h. L'ancienne adresse `kids-planner-3xa.pages.dev` redirige vers la nouvelle (retrait prévu : `docs/now.md`). **Mesure :** GoatCounter (`index.html`, événement `activation` sur le bouton « Voir » de `src/SortieResume.svelte`), voir `docs/discovery.md` §7.
 
 Node.js 24 ou plus.
 
 ```bash
 npm install          # installer les dépendances
 npm run sorties      # récupérer les sorties dans public/sorties.json (non versionné) ; avec SUPABASE_SECRET_KEY dans .env, aussi dans la base
+npm run lieux        # récupérer les lieux et leurs horaires dans public/lieux.json (non versionné) ; avec SUPABASE_SECRET_KEY dans .env, aussi dans la base
 npm run dev          # lancer le site en local (http://localhost:5173) ; il lit la base
 npm run build        # construire le site dans dist/
 npm run check        # vérifier : types (svelte-check) et tests
@@ -50,11 +51,12 @@ Une tâche n'est finie que si `npm run check` passe.
 | Pour… | Regarde… |
 |---|---|
 | Les règles de tri des sorties (âges, 20 h, catégories, pilules) et la lecture des deux sources | `scripts/sorties.ts`, la seule source ; tests dans `scripts/sorties.test.ts` |
+| Les lieux ouverts sans programmation et leurs horaires (DEC-38) | `scripts/lieux.ts` (`npm run lieux`, table `lieux` : `supabase/2026-12-08-lieux.sql`), tests dans `scripts/lieux.test.ts` ; leur ligne d'ouverture dans `src/lib/affichage.ts` ; les horaires saisis à la main (DEC-40) dans `src/HorairesLieux.svelte` (`#/lieux`) et `src/lib/horaires.ts` |
 | Les sorties ajoutées par la veille ou à la main | `donnees/sorties-ajoutees.json`, vérifié par `erreurAjout` (`scripts/sorties.ts`) et par un test |
 | Les captures envoyées depuis l'appli (DEC-28) | `src/MesEnvois.svelte` (`#/envois`), tables `captures` et `envois` (`supabase/2026-12-05-captures.sql`), `scripts/captures.ts` (`npm run captures`, compte robot) ; la consigne de la tâche dans `docs/veille.md` |
 | Les sorties prêtes à afficher | la table `sorties` de Supabase (schéma et règles d'accès : `supabase/schema.sql`), remplie par le script ; `public/sorties.json` en copie pour la veille, jamais édité à la main |
 | Ce que l'écran montre d'une sortie (jours, horaires, âge, distance, tri) | `src/lib/affichage.ts`, testé dans `src/lib/affichage.test.ts` |
-| Les écrans | `src/App.svelte` (liste ; `#/carte` ; `#/favoris` ; `#/gerer`, `#/envois`, `#/masquees` ; `#/sortie/<id>` ouvre la liste sur une sortie), `src/Onglets.svelte` (barre du bas), `src/SortieResume.svelte` (une sortie et ses actions), `src/Correction.svelte` (panneau du crayon), `src/Carte.svelte` (repliée ou dépliée), `src/MesFavoris.svelte`, `src/PourQui.svelte` |
+| Les écrans | `src/App.svelte` (liste ; `#/carte` ; `#/favoris` ; `#/gerer`, `#/envois`, `#/masquees`, `#/lieux` ; `#/sortie/<id>` ouvre la liste sur une sortie), `src/Onglets.svelte` (barre du bas), `src/SortieResume.svelte` (une sortie et ses actions), `src/LieuResume.svelte` (un lieu), `src/lib/pictos.ts` (pictogrammes par type), `src/Correction.svelte` (panneau du crayon), `src/Carte.svelte` (repliée ou dépliée), `src/MesFavoris.svelte`, `src/PourQui.svelte` |
 | Les favoris (stockage local) | `src/lib/favoris.ts`, testé dans `src/lib/favoris.test.ts` |
 | Les corrections d'âge et le statut actif / inactif (DEC-26) | colonnes `corrige` et `statut` de la base ; `src/lib/corrections.ts`, testé dans `src/lib/corrections.test.ts` ; connexion dans `src/lib/base.ts` |
 | Les textes de l'interface | `src/textes.ts` |

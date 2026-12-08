@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0F4C3A" />
+    <meta name="theme-color" content="#ECF1EF" />
     <!-- Pas de référencement tant que le site reste en usage personnel. -->
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -13,11 +13,29 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap"
     />
   </head>
   <body>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
+    <!-- Mesure GoatCounter (DEC-16) : sans cookie ; ignore localhost. -->
+    <script>
+      // Chaque écran (#/carte, #/favoris…) compte comme une page.
+      window.goatcounter = { path: () => location.pathname + location.hash };
+      addEventListener("hashchange", () => window.goatcounter.count?.());
+      // GoatCounter pas encore chargé (refus de localisation immédiat) : on réessaie un peu.
+      const mesurer = (nom, essais = 10) => window.goatcounter.count
+        ? window.goatcounter.count({ path: nom, title: nom, event: true })
+        : essais && setTimeout(() => mesurer(nom, essais - 1), 500);
+      addEventListener("mesure", (e) => mesurer(e.detail));
+      // Un clic sur [data-mesure] compte un événement ; en capture, pour lire aria-pressed avant le clic.
+      // Un bouton déjà enfoncé (on retire un filtre ou un favori) ne compte pas.
+      addEventListener("click", (e) => {
+        const el = e.target.closest?.("[data-mesure]");
+        if (el && el.getAttribute("aria-pressed") !== "true") mesurer(el.dataset.mesure);
+      }, true);
+    </script>
+    <script data-goatcounter="https://pousse-dehors.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>
 </html>

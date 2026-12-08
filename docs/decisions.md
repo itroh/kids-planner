@@ -6,6 +6,24 @@ Une entrée publiée ne change plus. Pour revenir sur un choix, on écrit une no
 
 ---
 
+### DEC-40 · 2026-12-08 · Les lieux dans la base, horaires saisis à la main, repères regroupés
+
+- **Décision :** les lieux sont rangés chaque nuit dans une table `lieux` de la base, comme les sorties. Pour ceux dont la source ne donne aucun horaire, la gérante saisit les horaires habituels, jour par jour (deux plages au plus, un jour vide = fermé), dans un onglet « Horaires » de « Gérer » ; le script de la nuit ne touche jamais à cette saisie, et un lieu renseigné n'est pas retiré s'il manque un soir à la source. Les horaires de la source passent avant ceux saisis. Dans la liste, les lieux aux horaires inconnus viennent après ceux qu'on sait ouverts, sous « Horaires non précisés : vérifie avant d'y aller ». Sur la carte dépliée, les repères proches se regroupent en une bulle qui dit leur nombre (module Leaflet.markercluster).
+- **Pourquoi :** le soir, il ne restait presque que des lieux aux horaires inconnus (11 musées sur 13) ; Hortense veut les repérer et les renseigner elle-même. 226 lieux s'empilaient sur Nantes. Les horaires de saison et les fermetures exceptionnelles attendront : ils compliquent trop le formulaire.
+- **Conséquences :** `supabase/2026-12-08-lieux.sql` (à lancer une fois), `scripts/lieux.ts` (envoi vers la base avec `SUPABASE_SECRET_KEY`), `.github/workflows/site.yml`, `src/HorairesLieux.svelte`, `src/lib/horaires.ts`, `src/lib/affichage.ts`, `src/App.svelte` (le site lit les lieux dans la base, plus dans `lieux.json`), `src/Carte.svelte`, `package.json` (leaflet.markercluster).
+- **Source :** Hortense, le 2026-12-08.
+
+---
+
+### DEC-39 · 2026-12-07 · Style « Douceur », le jour dans les filtres, les lieux de la métropole
+
+- **Décision :** l'interface passe au style « Douceur » : en-tête vert pâle (le vert jardin à 8 %) arrondi en bas avec le soleil du logo, titres plus fins (Bricolage 500 et 600), une vignette par sortie (la photo de la source, sinon le pictogramme du type), plus de cadre autour des sorties, barre du bas blanche. Le choix Activités / Lieux est en tête de la liste et de la carte ; le jour devient le premier filtre (« Aujourd'hui ▾ »), devant Âge et Type. En mode Lieux : pas de filtre d'âge ; quatre types pour l'instant (Parcs et aires de jeux, Musées et châteaux, Bibliothèques et ludothèques, Piscines et patinoires ; Fermes et animaux et Autres viendront avec d'autres sources) ; un lieu fermé ce jour-là disparaît, un lieu sans horaires connus reste avec « Horaires non précisés ». Premier pas : la métropole seule, depuis ses équipements publics et leurs horaires.
+- **Pourquoi :** les pistes A à E (maquettes du 2026-12-07) étaient jugées ternes ou lourdes ; Hortense voulait plus de légèreté et de douceur, et un en-tête qui accroche quand même l'œil. 78 activités de la métropole sur 79 ont une photo : la vignette donne envie sans alourdir. L'âge ne se prête pas aux lieux.
+- **Conséquences :** `DESIGN.md` (section « Refonte DEC-39 »), `docs/parcours.md` (étapes ① et ②), `scripts/lieux.ts` et `public/lieux.json`, `src/App.svelte`, `src/SortieResume.svelte`, `src/LieuResume.svelte`, `src/Carte.svelte`, `src/Onglets.svelte`, `src/lib/pictos.ts`. Remplace DEC-31 sur l'en-tête vert plein et le choix du jour en rangée segmentée.
+- **Source :** Hortense, le 2026-12-07 (maquettes A à F, en-tête vert pâle retenu).
+
+---
+
 ### DEC-38 · 2026-12-07 · Deux modes : « Lieux » et « Activités »
 
 - **Décision :** la recherche propose un choix entre deux modes. « Activités » montre les sorties datées d'une programmation, comme aujourd'hui ; « Lieux » montre les lieux ouverts sans programmation (parcs, aires de jeux, musées, ludothèques, médiathèques, cafés pour enfants, piscines, châteaux, fermes). Les filtres restent jour (aujourd'hui par défaut), âge et type ; les types changent selon le mode. Le calendrier attend : on garde les 3 jours (DEC-08).

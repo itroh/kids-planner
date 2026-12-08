@@ -24,7 +24,7 @@ Le parcours tient sur trois onglets, en bas de l'écran (DEC-30) : Sorties (la l
 
 - **But :** voir tout de suite ce qui existe aujourd'hui autour de soi, sans rien remplir.
 - **On demande :** rien. Le navigateur propose la géolocalisation ; si le parent refuse ou si elle échoue, on centre sur Nantes. Le lieu n'est plus affiché (DEC-31) : il reviendra dans les filtres. Changer de lieu n'est pas dans la V1 (DEC-18).
-- **On renvoie :** la carte repliée en haut, la liste dessous, les sorties du jour. Toucher la carte (ou l'onglet Carte) la déplie : chaque point ouvre la sortie, avec le même résumé et les mêmes actions que dans la liste. Celles qui ont déjà commencé restent, avec leur horaire de fin (« Jusqu'à 17 h ») ; celles qui sont terminées disparaissent. Une sortie qui commence à 20 h ou plus n'apparaît jamais. Chaque sortie montre l'horaire, la distance, l'âge conseillé, le type, et les étiquettes « Gratuit » ou « Réservation nécessaire ».
+- **On renvoie :** en tête, le choix entre **Activités** (les sorties à une heure précise, par défaut) et **Lieux** (parcs, musées, bibliothèques, piscines… ouverts ce jour-là, DEC-38) ; puis la carte repliée, la liste dessous, les sorties du jour. Toucher la carte (ou l'onglet Carte) la déplie : chaque point ouvre la sortie, avec le même résumé et les mêmes actions que dans la liste. Celles qui ont déjà commencé restent, avec leur horaire de fin (« Jusqu'à 17 h ») ; celles qui sont terminées disparaissent. Une sortie qui commence à 20 h ou plus n'apparaît jamais. Chaque sortie montre l'horaire, la distance, l'âge conseillé, le type, et les étiquettes « Gratuit » ou « Réservation nécessaire ».
 - **Mots bannis :** « géolocalisation », « événement », « programmation », « jeune public ».
 - **Sortie :** une sortie attire l'œil (→ ③), ou le parent veut affiner (→ ②).
 
@@ -32,12 +32,13 @@ Le parcours tient sur trois onglets, en bas de l'écran (DEC-30) : Sorties (la l
 
 - **But :** ne garder que ce qui convient à ses enfants, ce jour-là, à cet endroit.
 - **On demande :** au choix, aucun n'est obligatoire :
-  - **le jour**, en pilules : « Aujourd'hui · Demain · Mardi » (le 3e jour par son nom, « Après-demain » n'était pas clair). Trois jours distincts, un tap chacun ;
+  - **le jour**, premier des filtres (DEC-39) : « Aujourd'hui ▾ » déplie « Aujourd'hui · Demain · Mardi » (le 3e jour par son nom, « Après-demain » n'était pas clair) ;
   - **les âges des enfants**, un ou plusieurs (par exemple 3 ans et 6 ans) ;
-  - **le type d'activité**, en 5 pilules : « Spectacles · Ateliers et jeux · Histoires · Expos et visites · Fêtes et marchés ». La correspondance avec les types des sources est dans [`docs/spike-donnees.md`](spike-donnees.md) ;
+  - **le type d'activité**, en 5 pilules : « Spectacles · Ateliers et jeux · Histoires · Expos et visites · Fêtes et marchés ». La correspondance avec les types des sources est dans [`docs/spike-donnees.md`](spike-donnees.md). En mode Lieux, les types de lieux : « Parcs et aires de jeux · Musées et châteaux · Bibliothèques et ludothèques · Piscines et patinoires », et pas d'âge (DEC-39) ;
 - **On renvoie :** la liste et la carte mises à jour, sans changer d'écran. Avec plusieurs âges, on montre les sorties qui conviennent à **au moins un** enfant. Sur chaque sortie, une courte liste par âge dit pour qui elle va : « 6 ans ✓ · 3 ans ✗ » (une icône et l'âge écrit, jamais la couleur seule). Les sorties sans âge connu restent mélangées aux autres, avec l'étiquette « Âge non précisé ».
 - **Mots bannis :** « critères », « tranche d'âge », « réinitialiser les filtres » (on dit « Tout voir »).
-- **Si rien ne correspond :** « Rien trouvé pour ce jour avec ces filtres. » puis deux boutons : « Voir demain » et « Tout voir » (retire les filtres).
+- **Si rien ne correspond :** « Rien trouvé pour ce jour avec ces filtres. » puis deux boutons : « Voir demain » et « Tout voir » (retire les filtres). En mode Lieux : « Aucun lieu ouvert ce jour avec ce filtre. »
+- **Les lieux :** chacun dit jusqu'à quand il est ouvert ce jour-là (« Ouvert jusqu'à 18 h », « Ouvert 10 h – 12 h 30, 14 h – 19 h »). Un lieu fermé ce jour-là, ou déjà fermé pour aujourd'hui, disparaît ; sans horaires connus, il vient après les autres, sous « Horaires non précisés : vérifie avant d'y aller » (DEC-40). Deux actions : « Voir » (le site du lieu, quand la source en donne un) et « Y aller ».
 - **Sortie :** une sortie attire l'œil (→ ③).
 
 ## ③ Celle-là a l'air chouette, on y va

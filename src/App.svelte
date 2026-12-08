@@ -1,7 +1,10 @@
 <script lang="ts">
+  import type { HorairesSemaine } from "../scripts/lieux.ts";
   import type { Sortie } from "../scripts/sorties.ts";
   import { tick } from "svelte";
-  import Carte from "./Carte.svelte";
+  import Carte, { type Repere } from "./Carte.svelte";
+  import HorairesLieux from "./HorairesLieux.svelte";
+  import LieuResume from "./LieuResume.svelte";
   import MesEnvois from "./MesEnvois.svelte";
   import MesFavoris from "./MesFavoris.svelte";
   import Onglets from "./Onglets.svelte";
@@ -11,7 +14,8 @@
   import { SUPABASE_CLE_PUBLIQUE, SUPABASE_URL } from "./lib/base.ts";
   import { motifsARevoir, type Capture } from "./lib/captures.ts";
   import { appliquer, type Correction, type SortieEnBase } from "./lib/corrections.ts";
-  import { dateLongue, filtrer, heureDeParis, resumeAges, sortiesDuJour, troisJours } from "./lib/affichage.ts";
+  import { dateLongue, filtrer, heureDeParis, lieuxDuJour, resumeAges, sansHorairesSource, sortiesDuJour, troisJours, type LieuEnBase } from "./lib/affichage.ts";
+  import { picto } from "./lib/pictos.ts";
   import { NANTES, type Point } from "./lib/geo.ts";
   import { textes } from "./textes.ts";
 
@@ -24,9 +28,15 @@
   let erreur = $state(false);
   let jour = $state(jours[0]!);
   let position = $state<Point>(NANTES);
-  let filtreOuvert = $state<"ages" | "types" | null>(null);
-  const ouvrir = (f: "ages" | "types") => (filtreOuvert = filtreOuvert === f ? null : f);
-  let filtresCarte = $state(false);
+  // DEC-38 : deux modes, les activités datées et les lieux ouverts sans programmation.
+  let mode = $state<"activites" | "lieux">("activites");
+  let lieux = $state<LieuEnBase[] | null>(null);
+  let erreurLieux = $state(false);
+  let typesLieux = $state<string[]>([]);
+  // DEC-39 : le jour est le premier filtre ; chaque filtre déplie ses pastilles dessous, un seul à la fois.
+  let filtreOuvert = $state<"jours" | "ages" | "types" | null>(null);
+  const ouvrir = (f: "jours" | "ages" | "types") => (filtreOuvert = filtreOuvert === f ? null : f);
+  const nomDuJour = (j: string) => textes.jours[jours.indexOf(j)] ?? dateLongue(j).split(" ")[0]!;
   let choisie = $state<string | null>(null);
   let ages = $state<number[]>([]);
   const agesTries = $derived(textes.agesChoisis([...ages].sort((a, b) => a - b)));
@@ -92,13 +102,14 @@
     route = location.hash;
     requestAnimationFrame(() => scrollTo(0, ecran === "liste" ? scrollListe : 0));
   });
-  // DEC-30 : #/carte déplie la carte ; #/gerer, #/envois et #/masquees forment l'onglet « Gérer » (connexion si besoin).
+  // DEC-30 : #/carte déplie la carte ; #/gerer, #/envois, #/masquees et #/lieux (DEC-40) forment l'onglet « Gérer » (connexion si besoin).
   const ecran = $derived.by(() => {
     if (route === "#/favoris" || route === "#/carte") return route.slice(2);
-    if (route === "#/envois" || route === "#/masquees" || route === "#/gerer") return connectee ? (route === "#/masquees" ? "masquees" : "envois") : "connexion";
+    if (route === "#/envois" || route === "#/masquees" || route === "#/lieux" || route === "#/gerer")
+      return connectee ? (route === "#/masquees" ? "masquees" : route === "#/lieux" ? "lieux" : "envois") : "connexion";
     return "liste";
   });
-  const gestion = $derived(ecran === "envois" || ecran === "masquees" || ecran === "connexion");
+  const gestion = $derived(ecran === "envois" || ecran === "masquees" || ecran === "lieux" || ecran === "connexion");
   let carte = $state<Carte>();
 
   $effect(() => {
@@ -108,6 +119,7 @@
     introuvable = !s || !jours.includes(s.date);
     if (introuvable || !s) return;
     jour = s.date;
+    mode = "activites";
     toutVoir(); // les filtres pourraient la cacher
     tick().then(() => choisir(id));
   });
@@ -128,21 +140,52 @@
   }
   charger();
 
+  // Les lieux et leurs horaires, rangés dans la base chaque nuit (DEC-38, DEC-40).
+  base
+    .from("lieux")
+    .select("*")
+    .then(({ data, error }) => {
+      if (error) erreurLieux = true;
+      else lieux = data as LieuEnBase[];
+    });
+  const sansHoraires = $derived((lieux ?? []).filter(sansHorairesSource));
+
+  /** DEC-40 : la gérante saisit les horaires habituels d'un lieu dont la source ne dit rien. */
+  async function renseigner(id: string, h: HorairesSemaine | null): Promise<boolean> {
+    const { error } = await base.from("lieux").update({ horairesManuels: h }).eq("id", id);
+    erreurEcriture = !!error;
+    const l = lieux?.find((x) => x.id === id);
+    if (!error && l) l.horairesManuels = h;
+    return !error;
+  }
+
   // DEC-06 : on demande la position sans bloquer ; sans réponse, on reste centré sur Nantes.
+  // L'événement « mesure » est compté par index.html (GoatCounter).
+  const mesurer = (nom: string) => dispatchEvent(new CustomEvent("mesure", { detail: nom }));
   navigator.geolocation?.getCurrentPosition((p) => {
     position = { lat: p.coords.latitude, lon: p.coords.longitude };
-  });
+    mesurer("localisation-acceptee");
+  }, () => mesurer("localisation-refusee"));
 
   const actives = $derived(appliquer((sorties ?? []).filter((s) => s.statut === "actif")));
   const masquees = $derived((sorties ?? []).filter((s) => s.statut === "inactif"));
   const affichees = $derived(sorties ? filtrer(sortiesDuJour(actives, jour, position, maintenant), ages, pilules) : []);
+  const lieuxAffiches = $derived(lieux ? lieuxDuJour(lieux, jour, position, maintenant, typesLieux) : []);
+  const TYPES_LIEUX = $derived([...new Set((lieux ?? []).map((l) => l.type))].sort());
   const lendemain = $derived(jours[jours.indexOf(jour) + 1]);
-  // Sur la carte dépliée, la sortie touchée (par défaut la plus proche) s'affiche en bas.
+  const reperes = $derived<Repere[]>(
+    mode === "activites"
+      ? affichees.map((s) => ({ id: s.id, lat: s.lat, lon: s.lon, titre: s.titre, image: s.image }))
+      : lieuxAffiches.map((l) => ({ id: l.id, lat: l.lat, lon: l.lon, titre: l.nom, picto: picto(l.type) })),
+  );
+  // Sur la carte dépliée, la sortie ou le lieu touché (par défaut le plus proche) s'affiche en bas.
   const surCarte = $derived(affichees.find((s) => s.id === choisie) ?? affichees[0]);
+  const lieuSurCarte = $derived(lieuxAffiches.find((l) => l.id === choisie) ?? lieuxAffiches[0]);
 
   function toutVoir() {
     ages = [];
     pilules = [];
+    typesLieux = [];
   }
 
   function choisir(id: string) {
@@ -151,38 +194,63 @@
   }
 </script>
 
-<!-- DEC-31 : deux filtres sur une ligne, Âge et Type ; chacun déplie ses pastilles dessous, un seul à la fois.
-     Les mêmes sur la liste et sur la carte ; sur la carte, sans titre visible (illisible sur le fond de carte). -->
+<!-- DEC-38 : le choix entre activités et lieux, en tête de la liste comme de la carte. -->
+{#snippet bascule(ici: "liste" | "carte")}
+  <div class="segments {ici}" role="radiogroup" aria-label={textes.queChercher}>
+    <button role="radio" aria-checked={mode === "activites"} data-mesure="mode-activites" onclick={() => (mode = "activites")}>{textes.activites}</button>
+    <button role="radio" aria-checked={mode === "lieux"} data-mesure="mode-lieux" onclick={() => (mode = "lieux")}>{textes.lieux}</button>
+  </div>
+{/snippet}
+
+<!-- DEC-39 : le jour, puis l'âge (activités seulement) et le type ; chacun déplie ses pastilles dessous, un seul à la fois.
+     Les mêmes sur la liste et sur la carte. -->
 {#snippet filtres(ici: "liste" | "carte")}
-  <section class="filtres {ici}" id="{ici}-filtres" aria-labelledby={ici === "liste" ? "titre-filtres" : undefined} aria-label={ici === "carte" ? textes.filtres : undefined}>
+  <section class="filtres {ici}" aria-label={textes.filtres}>
     <div class="ligne-filtres">
-      {#if ici === "liste"}<h2 id="titre-filtres" class="titre-filtres">{textes.filtres}</h2>{/if}
-      <button class="filtre" class:actif={ages.length} aria-expanded={filtreOuvert === "ages"} aria-controls="{ici}-filtre-ages" onclick={() => ouvrir("ages")} title={ages.length > 3 ? agesTries : undefined}>
-        {textes.filtreAge}{ages.length ? ` · ${resumeAges(ages)}` : ""}
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      <button class="filtre jour" aria-expanded={filtreOuvert === "jours"} aria-controls="{ici}-filtre-jours" onclick={() => ouvrir("jours")}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>
+        {nomDuJour(jour)}
       </button>
-      <button class="filtre" class:actif={pilules.length} aria-expanded={filtreOuvert === "types"} aria-controls="{ici}-filtre-types" onclick={() => ouvrir("types")}>
-        {textes.filtreType}{pilules.length ? ` · ${pilules.length}` : ""}
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      {#if mode === "activites"}
+        <button class="filtre" class:actif={ages.length} aria-expanded={filtreOuvert === "ages"} aria-controls="{ici}-filtre-ages" onclick={() => ouvrir("ages")} title={ages.length > 3 ? agesTries : undefined}>
+          {textes.filtreAge}{ages.length ? ` · ${resumeAges(ages)}` : ""}
+        </button>
+      {/if}
+      <button class="filtre" class:actif={mode === "activites" ? pilules.length : typesLieux.length} aria-expanded={filtreOuvert === "types"} aria-controls="{ici}-filtre-types" onclick={() => ouvrir("types")}>
+        {textes.filtreType}{mode === "activites" && pilules.length ? ` · ${pilules.length}` : mode === "lieux" && typesLieux.length ? ` · ${typesLieux.length}` : ""}
       </button>
     </div>
-    <div class="puces" id="{ici}-filtre-ages" role="group" aria-label={textes.ages} hidden={filtreOuvert !== "ages"}>
-      {#each AGES as a (a)}
-        <button aria-pressed={ages.includes(a)} onclick={() => (ages = basculer(ages, a))}>{textes.ageEnfant(a)}</button>
+    <div class="puces" id="{ici}-filtre-jours" role="group" aria-label={textes.jour} hidden={filtreOuvert !== "jours"}>
+      {#each jours as j, i (j)}
+        <button aria-pressed={jour === j} data-mesure="filtre-jour-{i + 1}" aria-label={textes.jours[i] ? undefined : dateLongue(j)} onclick={() => { jour = j; filtreOuvert = null; }}>{nomDuJour(j)}</button>
       {/each}
     </div>
-    <div class="puces" id="{ici}-filtre-types" role="group" aria-label={textes.types} hidden={filtreOuvert !== "types"}>
-      {#each PILULES as p (p)}
-        <button aria-pressed={pilules.includes(p)} onclick={() => (pilules = basculer(pilules, p))}>{p}</button>
-      {/each}
-    </div>
+    {#if mode === "activites"}
+      <div class="puces" id="{ici}-filtre-ages" role="group" aria-label={textes.ages} hidden={filtreOuvert !== "ages"}>
+        {#each AGES as a (a)}
+          <button aria-pressed={ages.includes(a)} data-mesure="filtre-age-{a}" onclick={() => (ages = basculer(ages, a))}>{textes.ageEnfant(a)}</button>
+        {/each}
+      </div>
+      <div class="puces" id="{ici}-filtre-types" role="group" aria-label={textes.types} hidden={filtreOuvert !== "types"}>
+        {#each PILULES as p (p)}
+          <button aria-pressed={pilules.includes(p)} data-mesure="filtre-type-{p}" onclick={() => (pilules = basculer(pilules, p))}>{p}</button>
+        {/each}
+      </div>
+    {:else}
+      <div class="puces" id="{ici}-filtre-types" role="group" aria-label={textes.typesLieux} hidden={filtreOuvert !== "types"}>
+        {#each TYPES_LIEUX as t (t)}
+          <button aria-pressed={typesLieux.includes(t)} data-mesure="filtre-lieu-{t}" onclick={() => (typesLieux = basculer(typesLieux, t))}>{t}</button>
+        {/each}
+      </div>
+    {/if}
   </section>
 {/snippet}
 
 {#if ecran !== "carte"}
 <header>
   {#if ecran === "liste"}
-    <!-- DEC-31 : « Autour de toi » masqué, le lieu passera dans les filtres. -->
+    <!-- DEC-39 : en-tête vert pâle, le soleil du logo ; « Autour de toi » masqué (DEC-31). -->
+    <svg class="soleil" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="22" /><path d="M60 18v12M60 90v12M18 60h12M90 60h12M30 30l8 8M82 82l8 8M30 90l8-8M82 38l8-8" /></svg>
     <div class="barre">
       <h1>{textes.promesse}</h1>
       {#if !connectee}
@@ -191,13 +259,8 @@
         </a>
       {/if}
     </div>
-    <div class="segments" role="radiogroup" aria-label="Jour">
-      {#each jours as j, i (j)}
-        <button role="radio" aria-checked={jour === j} aria-label={textes.jours[i] ? undefined : dateLongue(j)} onclick={() => (jour = j)}
-          >{textes.jours[i] ?? dateLongue(j).split(" ")[0]}</button
-        >
-      {/each}
-    </div>
+    {@render bascule("liste")}
+    {@render filtres("liste")}
   {:else if ecran === "favoris"}
     <h1>{textes.mesFavoris}</h1>
   {:else}
@@ -212,6 +275,7 @@
       <nav class="segments" aria-label={textes.gerer}>
         <a href="#/envois" aria-current={ecran === "envois" ? "page" : undefined}>{textes.ongletEnvois}{aRevoir.size ? ` · ${textes.nbARevoir(aRevoir.size)}` : ""}</a>
         <a href="#/masquees" aria-current={ecran === "masquees" ? "page" : undefined}>{textes.sortiesMasquees} · {masquees.length}</a>
+        <a href="#/lieux" aria-current={ecran === "lieux" ? "page" : undefined}>{textes.ongletHoraires} · {sansHoraires.filter((l) => !l.horairesManuels).length}</a>
       </nav>
     {/if}
   {/if}
@@ -238,6 +302,10 @@
   <main class="feuille">
     <MesEnvois {base} {captures} recharger={chargerCaptures} />
   </main>
+{:else if ecran === "lieux"}
+  <main class="feuille">
+    <HorairesLieux lieux={sansHoraires} enregistrer={renseigner} />
+  </main>
 {:else if ecran === "masquees"}
   <main class="feuille">
     {#if masquees.length === 0}<p class="info">{textes.aucuneMasquee}</p>{/if}
@@ -252,52 +320,43 @@
   </main>
 {:else if ecran === "carte"}
   <div class="plein-ecran">
-    <Carte bind:this={carte} sorties={affichees} centre={position} choisie={surCarte?.id ?? null} choisir={(id) => (choisie = id)} />
+    <Carte bind:this={carte} {reperes} centre={position} choisie={(mode === "activites" ? surCarte?.id : lieuSurCarte?.id) ?? null} choisir={(id) => (choisie = id)} />
     <div class="dessus">
-      <div class="ligne">
-        <div class="segments clair" role="radiogroup" aria-label="Jour">
-          {#each jours as j, i (j)}
-            <button role="radio" aria-checked={jour === j} aria-label={textes.joursCourts[i] ? textes.jours[i] : dateLongue(j)} onclick={() => (jour = j)}
-              >{textes.joursCourts[i] ?? dateLongue(j).split(" ")[0]}</button
-            >
-          {/each}
-        </div>
-        <!-- Sur la carte, les filtres restent rangés derrière un picto ; le point dit qu'un filtre est appliqué. -->
-        <button class="ouvrir-filtres" class:actif={ages.length || pilules.length} aria-expanded={filtresCarte} aria-controls="carte-filtres" aria-label={ages.length || pilules.length ? textes.filtresAppliques : textes.filtres} title={textes.filtres} onclick={() => (filtresCarte = !filtresCarte)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
-        </button>
-      </div>
-      {#if filtresCarte}{@render filtres("carte")}{/if}
-      <p class="compte-carte">{sorties === null ? textes.chargement : textes.nbSorties(affichees.length)}</p>
+      {@render bascule("carte")}
+      {@render filtres("carte")}
+      <p class="compte-carte">
+        {#if mode === "activites"}{sorties === null ? textes.chargement : textes.nbSorties(affichees.length)}
+        {:else}{lieux === null ? textes.chargementLieux : textes.nbLieux(lieuxAffiches.length)}{/if}
+      </p>
     </div>
     <div class="apercu">
-      <button class="recentrer" onclick={() => carte?.recentrer()} aria-label={textes.recentrer} title={textes.recentrer}>
+      <button class="recentrer" data-mesure="carte-recentrer" onclick={() => carte?.recentrer()} aria-label={textes.recentrer} title={textes.recentrer}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
       </button>
-      {#if surCarte}
-        <SortieResume
+      {#if mode === "lieux" && lieuSurCarte}
+        <div class="fiche"><LieuResume l={lieuSurCarte} choisie={false} /></div>
+      {:else if mode === "activites" && surCarte}
+        <div class="fiche"><SortieResume
           s={surCarte}
           aujourdhui={jours[0]!}
           {heure}
           {ages}
-          choisie={true}
+          choisie={false}
           favori={favoris.some((f) => f.id === surCarte.id)}
           basculerFavori={() => basculerFavori(surCarte)}
           corriger={connectee ? (c) => corriger(surCarte.id, c) : undefined}
           aRevoir={aRevoir.get(surCarte.id)}
           sansDescription
-        />
+        /></div>
       {/if}
     </div>
   </div>
 {/if}
 
 <main class="feuille" hidden={ecran !== "liste"}>
-  {@render filtres("liste")}
-
   {#if ecran === "liste"}
     <a class="mini-carte" href="#/carte" aria-label={textes.deplierCarte}>
-      <Carte sorties={affichees} centre={position} choisir={() => {}} mini />
+      <Carte {reperes} centre={position} choisir={() => {}} mini />
       <span class="deplier" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
         {textes.deplierCarte}
@@ -307,15 +366,43 @@
 
   {#if introuvable}<p class="info" role="status">{textes.introuvable}</p>{/if}
 
-  {#if erreur}
+  {#if mode === "lieux"}
+    {#if erreurLieux}
+      <p class="info">{textes.erreurLieux}</p>
+    {:else if lieux === null}
+      <p class="info">{textes.chargementLieux}</p>
+    {:else if lieuxAffiches.length === 0}
+      <div class="rien">
+        <p class="info">{textes.rienLieux}</p>
+        {#if lendemain}<button class="bouton" data-mesure="vide-voir-demain" onclick={() => (jour = lendemain)}>{textes.voirDemain}</button>{/if}
+        {#if typesLieux.length}<button class="bouton secondaire" data-mesure="vide-tout-voir" onclick={toutVoir}>{textes.toutVoir}</button>{/if}
+      </div>
+    {:else}
+      <p class="compte">{textes.nbLieux(lieuxAffiches.length)}</p>
+      <ol>
+        {#each lieuxAffiches.filter((l) => l.connus) as l (l.id)}
+          <li><LieuResume {l} choisie={choisie === l.id} /></li>
+        {/each}
+      </ol>
+      <!-- DEC-40 : les lieux aux horaires inconnus viennent après, et la liste le dit. -->
+      {#if lieuxAffiches.some((l) => !l.connus)}
+        <h2 class="intertitre">{textes.horairesAVerifier}</h2>
+        <ol>
+          {#each lieuxAffiches.filter((l) => !l.connus) as l (l.id)}
+            <li><LieuResume {l} choisie={choisie === l.id} /></li>
+          {/each}
+        </ol>
+      {/if}
+    {/if}
+  {:else if erreur}
     <p class="info">{textes.erreur}</p>
   {:else if sorties === null}
     <p class="info">{textes.chargement}</p>
   {:else if affichees.length === 0}
     <div class="rien">
       <p class="info">{textes.rien}</p>
-      {#if lendemain}<button class="bouton" onclick={() => (jour = lendemain)}>{textes.voirDemain}</button>{/if}
-      {#if ages.length || pilules.length}<button class="bouton secondaire" onclick={toutVoir}>{textes.toutVoir}</button>{/if}
+      {#if lendemain}<button class="bouton" data-mesure="vide-voir-demain" onclick={() => (jour = lendemain)}>{textes.voirDemain}</button>{/if}
+      {#if ages.length || pilules.length}<button class="bouton secondaire" data-mesure="vide-tout-voir" onclick={toutVoir}>{textes.toutVoir}</button>{/if}
     </div>
   {:else}
     <p class="compte">{textes.nbSorties(affichees.length)}</p>
@@ -343,31 +430,49 @@
 <style>
   :global(body) {
     margin: 0;
-    background: #0f4c3a;
+    background: #fff;
     color: #0f2a22;
     font-family: "Atkinson Hyperlegible", sans-serif;
     font-size: 1rem;
     line-height: 1.45;
   }
+  /* DEC-39 : en-tête vert pâle (le vert jardin à 8 %), arrondi en bas ; le soleil du logo en haut à droite. */
   header {
-    color: #fff;
-    padding: 12px 16px 36px;
+    position: relative;
+    overflow: hidden;
+    color: #0f2a22;
+    background: rgba(15, 76, 58, 0.08);
+    border-radius: 0 0 32px 32px;
+    padding: 24px 20px 20px;
     max-width: 720px;
     margin: 0 auto;
+    box-sizing: border-box;
     display: grid;
-    gap: 10px;
+    gap: 16px;
   }
   header h1 {
     font-family: "Bricolage Grotesque", sans-serif;
-    font-weight: 800;
-    /* une seule ligne, même sur un petit téléphone (DEC-31) */
-    font-size: min(1.75rem, 5.4vw);
+    font-weight: 500;
+    font-size: 1.75rem;
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+    color: #0f4c3a;
     margin: 0;
-    white-space: nowrap;
+    max-width: 300px;
+    text-wrap: balance;
+  }
+  .soleil {
+    position: absolute;
+    right: -18px;
+    top: -22px;
+    width: 92px;
+    height: 92px;
+    fill: #ff8fb8;
+    stroke: #ff8fb8;
+    stroke-width: 4;
   }
   .barre {
+    position: relative; /* au-dessus du soleil */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -382,7 +487,7 @@
     margin: 0;
     padding: 0 12px 0 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
+    background: #fff;
     font-size: 0.875rem;
     font-weight: 700;
   }
@@ -395,7 +500,7 @@
   }
   .lien {
     min-height: 44px;
-    color: #fff;
+    color: #0f4c3a;
     font: inherit;
     font-weight: 700;
     background: none;
@@ -405,15 +510,16 @@
     text-underline-offset: 3px;
     cursor: pointer;
   }
-  /* Le choix du jour et les onglets de la gestion : une rangée segmentée. */
+  /* Le choix Activités / Lieux et les onglets de la gestion : une rangée segmentée, blanche sur le vert pâle. */
   .segments {
+    position: relative;
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
     gap: 4px;
     padding: 4px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
+    background: #fff;
   }
   .segments button,
   .segments a {
@@ -421,10 +527,9 @@
     border: 0;
     border-radius: 999px;
     background: transparent;
-    color: #fff;
+    color: #4a5f57;
     font: inherit;
-    font-weight: 700;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     white-space: nowrap;
     display: grid;
     place-items: center;
@@ -433,34 +538,25 @@
   }
   .segments [aria-checked="true"],
   .segments [aria-current="page"] {
-    background: #fff;
-    color: #0f4c3a;
-  }
-  .segments.clair {
-    background: #fff;
-    box-shadow: 0 4px 14px rgba(15, 42, 34, 0.14);
-  }
-  .segments.clair button {
-    color: #0f4c3a;
-    font-size: 0.875rem;
-  }
-  .segments.clair [aria-checked="true"] {
     background: #0f4c3a;
     color: #fff;
+    font-weight: 700;
+  }
+  .segments.carte {
+    justify-self: stretch;
+    box-shadow: 0 6px 24px rgba(15, 42, 34, 0.1);
   }
   .feuille {
     position: relative;
     background: #fff;
-    border-radius: 28px 28px 0 0;
-    margin: -24px auto 0;
-    min-height: calc(100vh - 120px);
-    padding: 16px 16px 104px;
+    margin: 0 auto;
+    padding: 20px 20px 104px;
     max-width: 720px;
     box-sizing: border-box;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    gap: 16px;
+    gap: 24px;
   }
   .feuille[hidden] {
     display: none;
@@ -470,6 +566,13 @@
   }
   .info {
     margin: 0;
+    color: #4a5f57;
+  }
+  .intertitre {
+    margin: 8px 0 -8px;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
     color: #4a5f57;
   }
   .compte {
@@ -487,44 +590,42 @@
     align-items: center;
     gap: 8px;
   }
-  /* Sur la carte : boutons et pastilles détachés du fond par une ombre, comme les autres éléments posés dessus. */
+  /* Sur la carte : boutons et pastilles détachés du fond par une ombre douce, comme les autres éléments posés dessus. */
   .filtres.carte .filtre,
   .filtres.carte .puces button {
-    box-shadow: 0 4px 14px rgba(15, 42, 34, 0.14);
-  }
-  .titre-filtres {
-    margin: 0 4px 0 0;
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: #4a5f57;
+    border-color: #fff;
+    box-shadow: 0 6px 24px rgba(15, 42, 34, 0.1);
   }
   .filtre {
     min-height: 44px;
-    padding: 0 12px 0 16px;
+    padding: 0 16px;
     border-radius: 999px;
-    border: 2px solid #d5e2dc;
+    border: 1px solid #d5e2dc;
     background: #fff;
     color: #0f2a22;
     font: inherit;
-    font-weight: 700;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     white-space: nowrap;
     cursor: pointer;
   }
-  .filtre.actif {
+  /* Le jour est toujours choisi ; un filtre appliqué prend le même contour vert. */
+  .filtre.jour,
+  .filtre.actif,
+  .filtres.carte .filtre.jour,
+  .filtres.carte .filtre.actif {
     border-color: #0f4c3a;
-    background: #0f4c3a;
-    color: #fff;
+    color: #0f4c3a;
+    font-weight: 700;
+  }
+  .filtre.jour {
+    padding-left: 12px;
   }
   .filtre svg {
     width: 18px;
     height: 18px;
-    transition: transform 0.15s;
-  }
-  .filtre[aria-expanded="true"] svg {
-    transform: rotate(180deg);
+    stroke-width: 1.6;
   }
   .puces {
     display: flex;
@@ -540,7 +641,7 @@
     min-height: 44px;
     padding: 0 16px;
     border-radius: 999px;
-    border: 2px solid #d5e2dc;
+    border: 1px solid #d5e2dc;
     background: #fff;
     color: #0f2a22;
     font: inherit;
@@ -551,6 +652,7 @@
   .bouton {
     border-color: #0f4c3a;
     color: #0f4c3a;
+    font-weight: 700;
   }
   .puces button[aria-pressed="true"],
   .bouton:not(.secondaire) {
@@ -604,46 +706,7 @@
     max-width: 480px;
     margin: 0 auto;
   }
-  .ligne {
-    justify-self: stretch;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .ligne .segments {
-    flex: 1;
-  }
-  .ouvrir-filtres {
-    position: relative;
-    flex: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 999px;
-    border: 0;
-    background: #fff;
-    color: #0f4c3a;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 4px 14px rgba(15, 42, 34, 0.18);
-    cursor: pointer;
-  }
-  .ouvrir-filtres[aria-expanded="true"] {
-    background: #0f4c3a;
-    color: #fff;
-  }
-  .ouvrir-filtres.actif::after {
-    content: "";
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    width: 12px;
-    height: 12px;
-    border-radius: 999px;
-    background: #0f4c3a;
-    border: 2px solid #fff;
-  }
-  .recentrer svg,
-  .ouvrir-filtres svg {
+  .recentrer svg {
     width: 20px;
     height: 20px;
   }
@@ -654,8 +717,7 @@
     background: #fff;
     color: #0f4c3a;
     font-size: 0.875rem;
-    font-weight: 700;
-    box-shadow: 0 4px 14px rgba(15, 42, 34, 0.14);
+    box-shadow: 0 6px 24px rgba(15, 42, 34, 0.1);
   }
   .recentrer {
     justify-self: end;
@@ -681,8 +743,12 @@
     display: grid;
     gap: 10px;
   }
-  .apercu :global(article) {
-    box-shadow: 0 12px 32px rgba(15, 42, 34, 0.22);
+  /* Sur la carte, la sortie ou le lieu touché flotte dans une fiche blanche. */
+  .fiche {
+    background: #fff;
+    border-radius: 26px;
+    padding: 18px 18px 10px;
+    box-shadow: 0 10px 32px rgba(15, 42, 34, 0.14);
   }
   .rien {
     display: flex;
@@ -694,12 +760,13 @@
     flex-basis: 100%;
   }
   .connexion {
+    position: relative;
     flex: none;
     width: 44px;
     height: 44px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
+    background: #fff;
+    color: #0f4c3a;
     display: grid;
     place-items: center;
   }
@@ -755,7 +822,7 @@
   }
   .alerte {
     max-width: 720px;
-    margin: 0 auto 36px;
+    margin: 16px auto 0;
     padding: 12px 16px;
     border-radius: 14px;
     background: #fff;

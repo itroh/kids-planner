@@ -10,6 +10,7 @@
     "build": "vite build",
     "sorties": "node --env-file-if-exists=.env scripts/sorties.ts",
     "captures": "node --env-file-if-exists=.env scripts/captures.ts",
+    "lieux": "node --env-file-if-exists=.env scripts/lieux.ts",
     "test": "node --test",
     "check": "svelte-check --tsconfig ./tsconfig.json && node --test"
   },
@@ -18,6 +19,7 @@
     "@types/leaflet": "^1.9.23",
     "@types/node": "^24.0.0",
     "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^2.0.0",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
     "typescript": "^5.9.0",

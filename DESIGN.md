@@ -87,6 +87,22 @@ Ce qui remplace ou complète les composants ci-dessus :
 - **Carte dépliée :** plein écran ; points ronds vert jardin cerclés de blanc (24 px) ; le point de la sortie touchée grossit (34 px) et passe en rose (DEC-31). Le résumé choisi flotte en bas, au-dessus des onglets. En haut, pas de bouton pour revenir (l'onglet Sorties du bas le fait) : les jours, puis à leur droite un bouton rond de 44 px avec seulement un picto (trois traits) : il déplie dessous les mêmes filtres Âge et Type que la liste (même état partagé), sans le titre « Filtres », avec une ombre. Ouvert, il passe en plein vert ; un point vert cerclé de blanc dans son coin signale qu'un filtre est appliqué.
 - **Panneau de correction :** remonte du bas (coins 28 px), fond assombri ; âges en pastilles qu'on fait défiler.
 
+## Refonte DEC-39 « Douceur » (2026-12-07)
+
+Ce qui remplace ou complète la refonte DEC-30 :
+
+- **Vert pâle** (#0F4C3A à 8 % d'opacité, soit #ECF1EF sur blanc) : le fond de l'en-tête, des vignettes sans photo, de la sortie touchée et de l'onglet actif. Ce n'est pas une couleur de plus : c'est le vert jardin éclairci.
+- **En-tête :** vert pâle, coins de 32 px en bas, le soleil rose du logo qui déborde en haut à droite ; le titre en Bricolage 500 (28 px, sur deux lignes équilibrées), le picto de connexion en rond blanc. Dessous, le choix Activités / Lieux, puis les filtres.
+- **Choix Activités / Lieux :** rangée segmentée blanche ; le mode choisi en vert plein, texte blanc gras ; l'autre en gris #4A5F57. Le même en haut de la carte, avec une ombre douce.
+- **Filtres :** pilules blanches à filet fin (#D5E2DC, 1 px). Le jour vient en premier, avec un picto calendrier, toujours en contour vert et texte vert gras ; un filtre appliqué prend le même style. Chacun déplie ses pastilles dessous, un seul à la fois.
+- **Résumé de sortie :** plus de cadre ; une vignette de 88 px aux coins de 22 px à gauche (la photo de la source, sinon le pictogramme du type sur vert pâle) ; à droite l'horaire (vert, gras), le titre (Bricolage 600, 18 px), le lieu et la distance (gris). Dessous, des étiquettes légères (filet #D5E2DC, texte normal ; « Gratuit » reste rose plein), puis les actions. Touchée, la sortie prend un fond vert pâle.
+- **Résumé de lieu :** un pictogramme au trait fin (1,6 px) sur un carré vert pâle de 56 px, le nom (Bricolage 600), le type et la distance, puis l'ouverture en vert gras ; l'itinéraire à droite ; « Voir » dessous quand le lieu a un site.
+- **Pictogrammes** (`src/lib/pictos.ts`) : un par type d'activité et par type de lieu, tracés fins ; la pousse du logo quand le type est inconnu.
+- **Carte :** une activité avec photo est un rond photo de 44 px cerclé de blanc (60 px et cerclé de rose quand on la touche) ; un lieu, un rond blanc de 30 px avec son pictogramme (48 px, vert plein, quand on le touche). La fiche touchée flotte en bas dans un cadre blanc aux coins de 26 px, ombre douce.
+- **Bulle de repères** (DEC-40) : sur la carte dépliée, les repères proches se regroupent en un rond blanc de 40 px, contour vert jardin de 2 px, le nombre en vert gras ; on zoome ou on la touche pour l'ouvrir.
+- **Barre d'onglets :** blanche et flottante, ombre douce ; onglet actif sur vert pâle, texte vert gras ; les autres en gris.
+- **Ombres :** une seule, douce (0 6px 24px, vert très sombre à 10 %), pour ce qui flotte sur la carte et la barre du bas.
+
 ## Do's and Don'ts
 
 Les « Don't » de départ sont les marqueurs du design fait par une IA : garde-les, sauf raison précise.

@@ -131,7 +131,9 @@ Mesuré le 2026-12-07 : parcs, aires de jeux, musées, châteaux, bibliothèques
 
 **Pas encore regardé :** la Base permanente des équipements de l'Insee, la liste des Musées de France, DATAtourisme.
 
-**Aucune source ne donne l'âge d'un lieu.** Sans règle, tout s'afficherait « Âge non précisé ».
+**Aucune source ne donne l'âge d'un lieu.** Le mode Lieux n'a donc pas de filtre d'âge (DEC-39).
+
+**Ce que le site en garde (DEC-39, `scripts/lieux.ts`) :** 314 lieux de la métropole le 2026-12-07 : 216 parcs, 68 bibliothèques, médiathèques et ludothèques, 17 piscines et patinoires, 13 musées. Écartés : les 17 « châteaux » (des demeures privées pour la plupart ; le Château des ducs est rangé dans les musées) et les 20 pataugeoires (l'été seulement). Horaires connus : 124 parcs sur 216, 38 bibliothèques sur 68, 14 piscines sur 17, mais 2 musées sur 13 seulement. 83 parcs n'ont aucun lien (ni site, ni fiche nantes.fr) : pas de bouton « Voir » pour eux.
 
 ## Les types d'activité (pour le filtre de l'étape ②)
 

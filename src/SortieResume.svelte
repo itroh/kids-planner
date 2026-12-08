@@ -2,6 +2,7 @@
   import Correction from "./Correction.svelte";
   import PourQui from "./PourQui.svelte";
   import { age, distance, horaire, type SortieAffichee } from "./lib/affichage.ts";
+  import { picto } from "./lib/pictos.ts";
   import type { Correction as Changement } from "./lib/corrections.ts";
   import { textes } from "./textes.ts";
 
@@ -37,11 +38,19 @@
 </script>
 
 <article id={s.id} class:choisie>
-  <p class="quand">
-    <span>{horaire(s, aujourdhui, heure)}</span>
-    <span>{distance(s.km)}{s.ville ? ` · ${s.ville}` : ""}</span>
-  </p>
-  <h2>{s.titre}</h2>
+  <!-- DEC-39 : la photo de la source en vignette ; sans photo, le pictogramme du type. -->
+  <div class="haut">
+    {#if s.image}
+      <img class="vignette" src={s.image} alt="" loading="lazy" />
+    {:else}
+      <span class="vignette"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={picto(s.pilule)} /></svg></span>
+    {/if}
+    <div class="texte">
+      <p class="quand">{horaire(s, aujourdhui, heure)}</p>
+      <h2>{s.titre}</h2>
+      <p class="discret">{[s.lieu, s.ville].filter(Boolean).join(", ")}{s.lieu || s.ville ? " · " : ""}{distance(s.km)}</p>
+    </div>
+  </div>
   <ul class="etiquettes">
     <li>{age(s)}</li>
     {#if s.pilule}<li>{s.pilule}</li>{/if}
@@ -57,16 +66,17 @@
   <div class="actions">
     {#if lien}
       <!-- DEC-30 : « Voir » + mappemonde ; le nom complet reste lu par les lecteurs d'écran. -->
-      <a class="bouton" href={lien.href} target="_blank" rel="noopener" aria-label={lien.texte} title={lien.texte}>
+      <!-- data-mesure : compte l'activation (DEC-20). -->
+      <a class="bouton" href={lien.href} target="_blank" rel="noopener" data-mesure="activation" aria-label={lien.texte} title={lien.texte}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" /></svg>
         {textes.voir}
       </a>
     {/if}
     <span class="pictos">
-      <a href={itineraire} target="_blank" rel="noopener" aria-label={textes.yAller} title={textes.yAller}>
+      <a href={itineraire} target="_blank" rel="noopener" data-mesure="y-aller" aria-label={textes.yAller} title={textes.yAller}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
       </a>
-      <button onclick={partager} aria-label={textes.partager} title={textes.partager}>
+      <button onclick={partager} data-mesure="partage" aria-label={textes.partager} title={textes.partager}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" /></svg>
       </button>
       {#if corriger}
@@ -76,6 +86,7 @@
       {/if}
       <button
         onclick={basculerFavori}
+        data-mesure="favori"
         aria-pressed={favori}
         aria-label={favori ? textes.retirerFavori : textes.garderFavori}
         title={favori ? textes.retirerFavori : textes.garderFavori}
@@ -90,19 +101,43 @@
 
 <style>
   article {
-    background: #fff;
-    border: 1px solid #d5e2dc;
-    border-radius: 22px;
-    padding: 12px 14px 4px;
     display: grid;
     gap: 8px;
+    padding: 8px;
+    margin: -8px;
+    border-radius: 22px;
     scroll-margin-top: 16px;
   }
   article.choisie {
-    border: 2px solid #0f4c3a;
+    background: rgba(15, 76, 58, 0.08);
   }
-  .bouton svg,
-  .pictos svg {
+  .haut {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .vignette {
+    width: 88px;
+    height: 88px;
+    border-radius: 22px;
+    object-fit: cover;
+    display: grid;
+    place-items: center;
+    background: rgba(15, 76, 58, 0.08);
+    color: #0f4c3a;
+  }
+  .vignette svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.6;
+  }
+  .texte {
+    display: grid;
+    gap: 4px;
+    padding-top: 2px;
+  }
+  svg {
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
@@ -113,26 +148,17 @@
     width: 22px;
     height: 22px;
   }
-  /* horaire à gauche, distance à droite, sur une ligne (DEC-31) */
   .quand {
     margin: 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     color: #0f4c3a;
   }
-  .quand span:last-child {
-    font-weight: 400;
-    color: #4a5f57;
-    text-align: right;
-  }
   h2 {
     font-family: "Bricolage Grotesque", sans-serif;
-    font-weight: 800;
-    font-size: 1.2rem;
-    line-height: 1.15;
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.2;
     margin: 0;
   }
   .etiquettes {
@@ -144,17 +170,17 @@
     padding: 0;
   }
   .etiquettes li {
-    border: 1.5px solid #0f4c3a;
+    border: 1px solid #d5e2dc;
     border-radius: 999px;
     padding: 2px 10px;
     font-size: 0.8125rem;
-    font-weight: 700;
-    color: #0f4c3a;
+    color: #0f2a22;
   }
   .etiquettes .gratuit {
     background: #ff8fb8;
     border-color: #ff8fb8;
     color: #2a0d18;
+    font-weight: 700;
   }
   .etiquettes .a-revoir {
     border-style: dashed;
@@ -230,6 +256,7 @@
   }
   .discret {
     margin: 0;
+    font-size: 0.875rem;
     color: #4a5f57;
   }
 </style>

@@ -59,7 +59,11 @@ Faire passer un parent de « on fait quoi ? » à « je vois toutes les possibil
 ## 7. La métrique d'activation
 
 - **Activation :** le parent touche le bouton principal d'une sortie (« Site de l'organisateur » ou « Voir sur l'agenda »), DEC-20.
-- **Comment on la mesure :** `[à compléter : outil, nom de l'événement]`
+- **Comment on la mesure :** GoatCounter (`pousse-dehors.goatcounter.com`), événement `activation` ; taux = clics `activation` / visites. Chaque écran compte comme une page (`/#/carte`, `/#/favoris`, `/#/sortie/<id>`…). Les autres événements, comptés par `index.html` sur les éléments marqués `data-mesure` (un filtre ou un favori qu'on retire ne compte pas) :
+  - `y-aller`, `partage`, `favori` (sortie) ; `voir-lieu`, `y-aller-lieu` (lieu) ;
+  - `filtre-jour-1` à `3`, `filtre-age-<âge>`, `filtre-type-<pilule>`, `filtre-lieu-<type>`, `mode-activites`, `mode-lieux` ;
+  - `carte-recentrer`, `vide-voir-demain`, `vide-tout-voir` (liste vide) ;
+  - `localisation-acceptee`, `localisation-refusee` (réponse à la demande de position).
 - **Par canal :** `[à compléter]`
 - **On conclut à partir de :** `[à compléter]`
 

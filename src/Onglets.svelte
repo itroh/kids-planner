@@ -1,7 +1,7 @@
 <script lang="ts">
   import { textes } from "./textes.ts";
 
-  // La barre du bas (DEC-30) ; « Gérer » n'apparaît que pour la gérante connectée.
+  // La barre du bas (DEC-30), blanche et flottante (DEC-39) ; « Gérer » n'apparaît que pour la gérante connectée.
   let { actif, nbFavoris, connectee, nbARevoir }: { actif: string; nbFavoris: number; connectee: boolean; nbARevoir: number } = $props();
 
   const onglets = $derived([
@@ -36,12 +36,12 @@
     box-sizing: border-box;
     padding: 0 6px;
     border-radius: 999px;
-    background: #0f2a22;
+    background: #fff;
     display: grid;
     grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
     gap: 2px;
     align-items: center;
-    box-shadow: 0 10px 30px rgba(15, 42, 34, 0.28);
+    box-shadow: 0 6px 24px rgba(15, 42, 34, 0.12);
     z-index: 1000; /* au-dessus de la carte Leaflet */
   }
   a {
@@ -53,14 +53,14 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    color: #fff;
+    color: #4a5f57;
     font-size: 0.75rem;
-    font-weight: 700;
     text-decoration: none;
   }
   a[aria-current="page"] {
-    background: #fff;
+    background: rgba(15, 76, 58, 0.08);
     color: #0f4c3a;
+    font-weight: 700;
   }
   a:focus-visible {
     outline: 3px solid #ff8fb8;
@@ -71,7 +71,7 @@
     height: 20px;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2.2;
+    stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
@@ -85,17 +85,12 @@
     box-sizing: border-box;
     padding: 0 4px;
     border-radius: 999px;
-    border: 1.5px dashed #fff;
-    background: #0f2a22;
-    color: #fff;
+    border: 1.5px dashed #0f4c3a;
+    background: #fff;
+    color: #0f4c3a;
     font-size: 0.6875rem;
     display: grid;
     place-items: center;
-  }
-  a[aria-current="page"] .nb {
-    border-color: #0f4c3a;
-    background: #fff;
-    color: #0f4c3a;
   }
   .nb.rose {
     border: 0;

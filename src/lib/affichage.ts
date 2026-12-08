@@ -1,4 +1,6 @@
 // Ce que l'écran montre d'une sortie : jours, horaires, âge, distance, tri.
+import type { HorairesSemaine, Lieu, Plage } from "../../scripts/lieux.ts";
+import { jourDe } from "./horaires.ts";
 import type { Sortie } from "../../scripts/sorties.ts";
 import { distanceKm, type Point } from "./geo.ts";
 
@@ -78,6 +80,57 @@ export function filtrer<T extends Sortie>(sorties: T[], ages: number[], pilules:
       (ages.length === 0 || ages.some((a) => convientA(s, a) !== false)) &&
       (pilules.length === 0 || (s.pilule !== null && pilules.includes(s.pilule))),
   );
+}
+
+/**
+ * Ce que la ligne d'un lieu dit de ses horaires ce jour-là (DEC-38). null : fermé ce jour, ou déjà fermé
+ * pour aujourd'hui ; le lieu ne s'affiche pas, comme une sortie terminée (DEC-09).
+ */
+export function ouverture(plages: Plage[] | null | undefined, jour: string, aujourdhui: string, heure: string): string | null {
+  if (!plages) return "Horaires non précisés";
+  const restantes = jour === aujourdhui ? plages.filter((p) => p.fin > heure) : plages;
+  const [p, ...suite] = restantes;
+  if (!p) return null;
+  if (p.debut === "00:00" && p.fin === "24:00") return "Ouvert toute la journée";
+  const plage = (x: Plage) => `${h(x.debut)} – ${h(x.fin)}`;
+  if (jour === aujourdhui && p.debut <= heure) return `Ouvert jusqu'à ${h(p.fin)}${suite.length ? `, puis ${suite.map(plage).join(", ")}` : ""}`;
+  return `Ouvert ${restantes.map(plage).join(", ")}`;
+}
+
+/** Un lieu tel que la base le donne : avec les horaires saisis à la main par la gérante (DEC-40). */
+export interface LieuEnBase extends Lieu {
+  horairesManuels: HorairesSemaine | null;
+}
+
+/** Les plages d'un lieu un jour donné : celles de la source ; quand elle ne dit rien, celles saisies à la main. */
+export function plagesDuJour(l: LieuEnBase, jour: string): Plage[] | null {
+  return l.horaires[jour] ?? l.horairesManuels?.[jourDe(jour)] ?? null;
+}
+
+/** Un lieu dont la source ne donne aucun horaire : la gérante peut le renseigner. */
+export const sansHorairesSource = (l: Lieu): boolean => Object.values(l.horaires).every((p) => p === null);
+
+export interface LieuAffiche extends LieuEnBase {
+  km: number;
+  ouverture: string;
+  connus: boolean; // horaires connus ce jour-là
+}
+
+/**
+ * Les lieux ouverts un jour donné, des types choisis. Ceux qu'on sait ouverts d'abord, puis ceux aux horaires
+ * non précisés (la liste le dit) ; chaque groupe trié par distance (ordre neutre, DEC-03).
+ */
+export function lieuxDuJour(lieux: LieuEnBase[], jour: string, depuis: Point, maintenant: Date, types: string[]): LieuAffiche[] {
+  const [aujourdhui] = troisJours(maintenant);
+  const heure = heureDeParis(maintenant);
+  return lieux
+    .filter((l) => types.length === 0 || types.includes(l.type))
+    .map((l) => {
+      const plages = plagesDuJour(l, jour);
+      return { ...l, km: distanceKm(depuis, l), ouverture: ouverture(plages, jour, aujourdhui!, heure), connus: plages !== null };
+    })
+    .filter((l): l is LieuAffiche => l.ouverture !== null)
+    .sort((a, b) => Number(b.connus) - Number(a.connus) || a.km - b.km);
 }
 
 /** « Samedi 5 décembre » */

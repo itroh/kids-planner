@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Sortie } from "../../scripts/sorties.ts";
-import { age, convientA, dateLongue, estTerminee, filtrer, horaire, resumeAges, sortiesDuJour, troisJours } from "./affichage.ts";
+import type { Lieu } from "../../scripts/lieux.ts";
+import { age, convientA, dateLongue, estTerminee, filtrer, horaire, lieuxDuJour, ouverture, plagesDuJour, resumeAges, sansHorairesSource, sortiesDuJour, troisJours, type LieuEnBase } from "./affichage.ts";
 import { NANTES } from "./geo.ts";
 
 const base = {
@@ -73,4 +74,38 @@ test("bouton Âge : une suite en fourchette, au-delà de 3 âges épars le nombr
   assert.equal(resumeAges([5, 3, 4, 6]), "3-6 ans");
   assert.equal(resumeAges([3, 5, 7]), "3, 5, 7 ans");
   assert.equal(resumeAges([3, 5, 7, 9]), "4 choisis");
+});
+
+test("lieux : ce que dit la ligne des horaires (DEC-38)", () => {
+  const journee = [{ debut: "10:00", fin: "12:30" }, { debut: "14:00", fin: "19:00" }];
+  assert.equal(ouverture(journee, "2026-12-09", "2026-12-07", "15:00"), "Ouvert 10 h – 12 h 30, 14 h – 19 h");
+  assert.equal(ouverture(journee, "2026-12-09", "2026-12-09", "11:00"), "Ouvert jusqu'à 12 h 30, puis 14 h – 19 h");
+  assert.equal(ouverture(journee, "2026-12-09", "2026-12-09", "13:00"), "Ouvert 14 h – 19 h");
+  assert.equal(ouverture(journee, "2026-12-09", "2026-12-09", "19:00"), null); // déjà fermé pour aujourd'hui
+  assert.equal(ouverture([], "2026-12-09", "2026-12-07", "10:00"), null); // fermé ce jour
+  assert.equal(ouverture(null, "2026-12-09", "2026-12-07", "10:00"), "Horaires non précisés");
+  assert.equal(ouverture(undefined, "2026-12-09", "2026-12-07", "10:00"), "Horaires non précisés");
+  assert.equal(ouverture([{ debut: "00:00", fin: "24:00" }], "2026-12-09", "2026-12-09", "23:00"), "Ouvert toute la journée");
+});
+
+const lieu = (id: string, lat: number, type: Lieu["type"], plages: Lieu["horaires"][string], horairesManuels: LieuEnBase["horairesManuels"] = null): LieuEnBase => ({
+  id, nom: id, type, adresse: null, ville: null, lat, lon: -1.554, lien: null, horaires: { "2026-12-09": plages }, horairesManuels,
+});
+
+test("lieux : fermés écartés, filtre de type, ouverts d'abord puis par distance", () => {
+  const journee = [{ debut: "10:00", fin: "18:00" }];
+  const lieux = [lieu("loin", 47.3, "Parcs et aires de jeux", null), lieu("pres", 47.22, "Parcs et aires de jeux", null), lieu("ferme", 47.218, "Musées et châteaux", []), lieu("musee", 47.219, "Musées et châteaux", null), lieu("ouvert", 47.25, "Parcs et aires de jeux", journee)];
+  const midi = new Date("2026-12-07T11:00:00Z");
+  assert.deepEqual(lieuxDuJour(lieux, "2026-12-09", NANTES, midi, []).map((l) => l.id), ["ouvert", "musee", "pres", "loin"]);
+  assert.deepEqual(lieuxDuJour(lieux, "2026-12-09", NANTES, midi, ["Parcs et aires de jeux"]).map((l) => l.id), ["ouvert", "pres", "loin"]);
+});
+
+test("lieux : les horaires saisis à la main comblent le silence de la source, jamais plus (DEC-40)", () => {
+  const manuels = { mercredi: [{ debut: "09:00", fin: "17:00" }], jeudi: [] };
+  // 2026-12-09 est un mercredi
+  assert.deepEqual(plagesDuJour(lieu("a", 47.2, "Musées et châteaux", null, manuels), "2026-12-09"), [{ debut: "09:00", fin: "17:00" }]);
+  assert.deepEqual(plagesDuJour(lieu("a", 47.2, "Musées et châteaux", [], manuels), "2026-12-09"), []); // la source dit fermé
+  assert.equal(plagesDuJour(lieu("a", 47.2, "Musées et châteaux", null, { jeudi: [] }), "2026-12-09"), null); // mercredi non saisi
+  assert.equal(sansHorairesSource(lieu("a", 47.2, "Musées et châteaux", null)), true);
+  assert.equal(sansHorairesSource(lieu("a", 47.2, "Musées et châteaux", [])), false);
 });

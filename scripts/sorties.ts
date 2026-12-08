@@ -149,7 +149,7 @@ const ouiNon = (v: unknown): boolean | null => (v === "oui" ? true : v === "non"
 const texte = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
 const liste = (v: unknown): string[] => (Array.isArray(v) ? v : typeof v === "string" && v ? v.split(", ") : []);
 
-async function lireJson(url: string): Promise<any[]> {
+export async function lireJson(url: string): Promise<any[]> {
   const rep = await fetch(url);
   if (!rep.ok) throw new Error(`${url} → HTTP ${rep.status}`);
   return (await rep.json()) as any[];
