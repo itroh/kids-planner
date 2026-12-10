@@ -24,6 +24,7 @@ Dernière revue : 2026-12-06
 - Planifier à l'avance, à n'importe quelle date, et les alertes (« c'est déjà complet ») : la direction à terme (DEC-08).
 - Élargir les sources automatiques : l'agrégat OpenAgenda apporte peu (mesure du 2026-12-04) ; le vrai trou, ce sont les fêtes des communes (Orvault, Basse-Goulaine, Saint-Julien-de-Concelles…). Piste : sites des mairies, Intramuros, PanneauPocket `[à vérifier]`. Voir [`docs/spike-donnees.md`](spike-donnees.md).
 - **Signaler une sortie qui ne convient pas** (idée du 2026-12-04) : sur la fiche, un pictogramme « Signaler » avec un motif court. Piste préférée : la sortie disparaît tout de suite chez le parent (stockage local), le signalement arrive à qui gère le site (par ex. Google Form pré-rempli), et après validation l'identifiant va dans un fichier d'exclusions que le script de la nuit applique pour tous. Un retrait automatique après N signalements demanderait un serveur (hors DEC-16).
+- **Vannes et Auray** (demande du 2026-12-10) : aucune source branchée ne les couvre (mesure dans [`docs/spike-donnees.md`](spike-donnees.md)). À trancher : mesurer DATAtourisme (clé gratuite à créer), et comment le site choisit la zone (Nantes ou Vannes) quand le parent ne partage pas sa position.
 - Changer de lieu avec un champ « Ville ou code postal » (géocodage par l'API Adresse), sorti de la V1 par DEC-18.
 - Un fournisseur de fonds de carte à la place des tuiles OpenStreetMap, quand le trafic dépassera l'usage personnel.
 - Des comptes, pour retrouver ses favoris sur tous ses appareils.

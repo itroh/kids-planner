@@ -135,6 +135,20 @@ Mesuré le 2026-12-07 : parcs, aires de jeux, musées, châteaux, bibliothèques
 
 **Ce que le site en garde (DEC-39, `scripts/lieux.ts`) :** 314 lieux de la métropole le 2026-12-07 : 216 parcs, 68 bibliothèques, médiathèques et ludothèques, 17 piscines et patinoires, 13 musées. Écartés : les 17 « châteaux » (des demeures privées pour la plupart ; le Château des ducs est rangé dans les musées) et les 20 pataugeoires (l'été seulement). Horaires connus : 124 parcs sur 216, 38 bibliothèques sur 68, 14 piscines sur 17, mais 2 musées sur 13 seulement. 83 parcs n'ont aucun lien (ni site, ni fiche nantes.fr) : leur fiche ne s'ouvre pas.
 
+## Vannes et Auray (mesure du 2026-12-10)
+
+Demande : élargir aux sorties à 45 min de voiture de Vannes et d'Auray (environ 50 km à vol d'oiseau, sur la règle de DEC-16). Vannes est à 103 km de Nantes, Auray à 118 km : hors du rayon actuel. Les deux villes sont à 17 km l'une de l'autre.
+
+| Source | Ce qu'elle donne autour de Vannes et Auray |
+|---|---|
+| Agenda de Nantes Métropole | rien : métropole seulement |
+| Fêtes et manifestations en Pays de la Loire | rien dans le Morbihan (la base ne couvre que la région Pays de la Loire). Seuls 108 entrées de la presqu'île guérandaise (Le Croisic, Mesquer, La Turballe, Piriac, Batz) tombent à moins de 50 km de Vannes ou d'Auray et à plus de 70 km de Nantes, toutes catégories confondues ; par la route, elles sont plutôt à 1 h de Vannes |
+| Agrégat public OpenAgenda | 45 entrées du 10 au 14 décembre à moins de 55 km d'Auray, aucune pour enfants (randonnées entre célibataires, France Travail, transitions, office de tourisme de La Baule) ; 3 avec un âge, toutes 10 ans et plus |
+| Bretagne – Fêtes et manifestations (Région Bretagne, [data.bretagne.bzh](https://data.bretagne.bzh/explore/dataset/bretagne-fetes-et-manifestations/), Licence Ouverte) | l'équivalent breton de la source 2, mais **figé depuis le 2021-11-22** (3 050 entrées, dernières dates en 2022) : inutilisable |
+| DATAtourisme (base nationale, nourrie en Bretagne par Tourinsoft via Tourisme Bretagne et Morbihan Tourisme) | pas encore mesurée : clé gratuite à créer sur datatourisme.fr. La plateforme fermerait en 2027 selon Bercy infos `[à vérifier]` |
+
+**Conclusion :** aucune source déjà branchée ne couvre Vannes et Auray. Élargir le rayon dans `scripts/sorties.ts` n'apporterait presque rien. La seule piste ouverte connue est DATAtourisme ; sinon, la veille et l'ajout à la main (sites des offices de tourisme, médiathèques de Vannes).
+
 ## Les types d'activité (pour le filtre de l'étape ②)
 
 Ceux de l'agenda métropole, tels qu'ils sortent sur les sorties pour enfants, du plus au moins fréquent : Exposition · Stage, atelier, activité à partager · Contes, lecture, poésie · Concert, musique · Théâtre, humour · Fête, festival · Visite, balade · Projection · Rencontre, forum · Marché, vide-grenier, brocante · Danse, performance, bal · Événement sportif · Défilé, parade · Conférence, débat · Jeux, jeux vidéo · Cirque, magie, marionnettes.
