@@ -135,7 +135,7 @@ Mesuré le 2026-12-07 : parcs, aires de jeux, musées, châteaux, bibliothèques
 
 **Ce que le site en garde (DEC-39, `scripts/lieux.ts`) :** 314 lieux de la métropole le 2026-12-07 : 216 parcs, 68 bibliothèques, médiathèques et ludothèques, 17 piscines et patinoires, 13 musées. Écartés : les 17 « châteaux » (des demeures privées pour la plupart ; le Château des ducs est rangé dans les musées) et les 20 pataugeoires (l'été seulement). Horaires connus : 124 parcs sur 216, 38 bibliothèques sur 68, 14 piscines sur 17, mais 2 musées sur 13 seulement. 83 parcs n'ont aucun lien (ni site, ni fiche nantes.fr) : leur fiche ne s'ouvre pas.
 
-## Vannes et Auray (mesure du 2026-12-10)
+## Vannes et Auray (mesures du 2026-12-10 et du 2026-12-12)
 
 Demande : élargir aux sorties à 45 min de voiture de Vannes et d'Auray (environ 50 km à vol d'oiseau, sur la règle de DEC-16). Vannes est à 103 km de Nantes, Auray à 118 km : hors du rayon actuel. Les deux villes sont à 17 km l'une de l'autre.
 
@@ -145,9 +145,23 @@ Demande : élargir aux sorties à 45 min de voiture de Vannes et d'Auray (enviro
 | Fêtes et manifestations en Pays de la Loire | rien dans le Morbihan (la base ne couvre que la région Pays de la Loire). Seuls 108 entrées de la presqu'île guérandaise (Le Croisic, Mesquer, La Turballe, Piriac, Batz) tombent à moins de 50 km de Vannes ou d'Auray et à plus de 70 km de Nantes, toutes catégories confondues ; par la route, elles sont plutôt à 1 h de Vannes |
 | Agrégat public OpenAgenda | 45 entrées du 10 au 14 décembre à moins de 55 km d'Auray, aucune pour enfants (randonnées entre célibataires, France Travail, transitions, office de tourisme de La Baule) ; 3 avec un âge, toutes 10 ans et plus |
 | Bretagne – Fêtes et manifestations (Région Bretagne, [data.bretagne.bzh](https://data.bretagne.bzh/explore/dataset/bretagne-fetes-et-manifestations/), Licence Ouverte) | l'équivalent breton de la source 2, mais **figé depuis le 2021-11-22** (3 050 entrées, dernières dates en 2022) : inutilisable |
-| DATAtourisme (base nationale, nourrie en Bretagne par Tourinsoft via Tourisme Bretagne et Morbihan Tourisme) | pas encore mesurée : clé gratuite à créer sur datatourisme.fr. La plateforme fermerait en 2027 selon Bercy infos `[à vérifier]` |
+| DATAtourisme (base nationale des offices de tourisme, [export quotidien sur data.gouv.fr](https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques), Licence Ouverte, **sans clé**) | voir ci-dessous : la meilleure source pour Auray et la côte, presque rien pour Vannes |
 
-**Conclusion :** aucune source déjà branchée ne couvre Vannes et Auray. Élargir le rayon dans `scripts/sorties.ts` n'apporterait presque rien. La seule piste ouverte connue est DATAtourisme ; sinon, la veille et l'ajout à la main (sites des offices de tourisme, médiathèques de Vannes).
+**DATAtourisme, mesuré le 2026-12-12** sur l'export CSV « fêtes et manifestations » (`datatourisme-fma.csv`, toute la France, 110 000 entrées) et l'export Bretagne (`datatourisme-reg-bre.csv`, lieux et sorties), à moins de 50 km de Vannes ou d'Auray, hors Loire-Atlantique (déjà couverte par la source 2) :
+- **Sorties :** 161 du 12 au 15 décembre, dont 21 pour enfants (catégorie « ChildrensEvent » ou titre) ; 431 sur deux mois, dont 85 pour enfants. Exemples : calèche du Père Noël et maison du Père Noël à Auray, contes de Noël à Sainte-Anne-d'Auray et Plouharnel, « Jouons avec les livres » à Crach, trains du Père Noël à Camors. Les données viennent de Morbihan Tourisme (ADT 56) et des offices de la Baie de Quiberon (Auray, Carnac), de Quimperlé, de Pontivy et de Brocéliande.
+- **Le trou : Vannes.** 3 sorties seulement à Vannes, 0 à Saint-Avé ou Theix : l'office de tourisme du Golfe du Morbihan ne publie pas dans DATAtourisme.
+- **Les limites de l'export CSV :** des dates sans heures, ni âge, ni description pour le Morbihan ; 54 sorties pour enfants sur 85 ont un lien. L'API DATAtourisme (clé gratuite) donne des fiches plus riches `[à vérifier : heures, public]`.
+- **Lieux (export Bretagne) :** 1 315 lieux dans la zone, dont parcs animaliers (Branféré, Tropical Parc), parcs de loisirs (Ludana Parc, Parc du P'tit Délire), fermes pédagogiques (Marianimaux), musées (Préhistoire de Carnac, écomusée de Saint-Dégan), 12 piscines, médiathèques. Pas d'horaires d'ouverture dans le CSV.
+
+**Office de tourisme Golfe du Morbihan Vannes Tourisme** ([golfedumorbihan.bzh](https://www.golfedumorbihan.bzh/explorer-vannes/activites-vannes/agenda/)) : 158 sorties à venir le 2026-12-12, listées dans un plan du site (`kg-agenda-smart-cpt-sitemap.xml`) ; chaque page porte une fiche structurée schema.org « Event » (nom, dates, adresse, image). Une dizaine visent les enfants (atelier 7-10 ans à Ostréapolis, Père Noël à Arzon, balades contées). Pas de licence affichée `[à vérifier : conditions de réutilisation, ou demander un flux à l'office]`.
+
+**Agenda de la mairie de Vannes** ([mairie-vannes.fr/agenda](https://www.mairie-vannes.fr/agenda)) : environ 90 entrées, sans API ; son filtre « Enfants » ne renvoie rien le 2026-12-12. Peu utile.
+
+**Repérage seulement :** Kidiklik [Finistère-Morbihan](https://finistere-morbihan.kidiklik.fr/) (mêmes règles que Kidiklik 44), le festival jeune public Prom'nons-nous des Scènes du Golfe (fin janvier à février).
+
+**Non testés depuis le cloud (connexion refusée) :** aires de jeux OpenStreetMap, liste des Musées de France, Data ES (piscines).
+
+**Conclusion :** DATAtourisme, déjà publié chaque jour sans clé, couvre Auray, la baie de Quiberon et l'arrière-pays ; Vannes passe par l'agenda de son office de tourisme (lecture des fiches ou flux demandé) et par la veille.
 
 ## Les types d'activité (pour le filtre de l'étape ②)
 
